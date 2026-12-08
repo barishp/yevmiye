@@ -1,1 +1,35 @@
-{"taslak": false, "haftalar": [{"tarih": "2026-11-10", "baslik": "10–16 Kasım 2026", "konu": "13 Kasım 1918: Haydarpaşa’dan Karaköy’e bir istimbot ve üç kelime", "dosya": "haftalik/2026-11-10.html"}]}
+{
+  "taslak": false,
+  "haftalar": [
+    {
+      "tarih": "2026-12-08",
+      "baslik": "8–14 Aralık 2026",
+      "konu": "I. Mahmud’un İstanbul’u: suyu Taksim’e çıkaran padişah",
+      "dosya": "haftalik/2026-12-08.html"
+    },
+    {
+      "tarih": "2026-12-01",
+      "baslik": "1–7 Aralık 2026",
+      "konu": "Anna Komnene’nin şehri: mor odadan manastıra",
+      "dosya": "haftalik/2026-12-01.html"
+    },
+    {
+      "tarih": "2026-11-24",
+      "baslik": "24–30 Kasım 2026",
+      "konu": "Ayasofya nasıl müze oldu? 1931–1935",
+      "dosya": "haftalik/2026-11-24.html"
+    },
+    {
+      "tarih": "2026-11-17",
+      "baslik": "17–23 Kasım 2026",
+      "konu": "Sultanahmet: genç ölen padişahın camisi nasıl yapıldı?",
+      "dosya": "haftalik/2026-11-17.html"
+    },
+    {
+      "tarih": "2026-11-10",
+      "baslik": "10–16 Kasım 2026",
+      "konu": "13 Kasım 1918: Haydarpaşa’dan Karaköy’e bir istimbot ve üç kelime",
+      "dosya": "haftalik/2026-11-10.html"
+    }
+  ]
+}
