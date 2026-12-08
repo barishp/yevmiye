@@ -1,6 +1,8 @@
 # REHBER GÜNDEMİ YEVMİYE — TAM TALİMAT
 
-*Güncelleme · 27 Kasım 2026. Belge, yeni claude.ai hesabındaki gerçek duruma göre güncellendi: tek site, bu bilgisayarda çalışan üç zamanlanmış görev, yeni bölüm adları (YEVMİYE Nostaljik, YEVMİYE Gündem), bağımsız yayın kimliği, başlıktaki Lâlâ figürü ve dil penceresi. Eski hesabın adresleri ve görev kimlikleri çıkarıldı. 14 Kasım sürümü aynı klasörde `eski_surum_2026-11-14.md` adıyla duruyor. Değişikliklerin listesi bölüm 9’da, “27 Kasım 2026” başlığı altında. Barış’ın karar vermesi gereken noktalar bölüm 11’de.*
+*Güncelleme · 8 Aralık 2026. Yayın GitHub Pages’e taşındı; canlı adres https://yevmiye.barispartal.com/, kaynak `barishp/yevmiye` deposunun `main:docs/` dizinidir. Yayın usulü `gorevler/YAYIN.md` dosyasındadır. Önceki yayın kararları ve içerik standartları korunur.*
+
+*Önceki güncelleme · 27 Kasım 2026. Belge, yeni claude.ai hesabındaki gerçek duruma göre güncellendi: tek site, bu bilgisayarda çalışan üç zamanlanmış görev, yeni bölüm adları (YEVMİYE Nostaljik, YEVMİYE Gündem), bağımsız yayın kimliği, başlıktaki Lâlâ figürü ve dil penceresi. Eski hesabın adresleri ve görev kimlikleri çıkarıldı. 14 Kasım sürümü aynı klasörde `eski_surum_2026-11-14.md` adıyla duruyor. Değişikliklerin listesi bölüm 9’da, “27 Kasım 2026” başlığı altında. Barış’ın karar vermesi gereken noktalar bölüm 11’de.*
 
 *Birleşik standart · 14 Kasım 2026. Bu belge şu dört belgenin içeriğini eksiksiz olarak tek yerde toplar ve Haftalık Yevmiye ile otomatik görevleri ekler: `Proje_Talimatlari.md`, `Rehber_Gundemi_Yayin_Promptu.md`, `Rehber_Gundemi_Site_Guncelleme.md`, `Yevmiye_Promptu.md`. Bir çelişki olursa bu belge geçerlidir. Barış’ın kendi yazdığı metinler (Yevmiye Promptu, Haftalık Yevmiye Promptu, tırnak içinde verdiği cümleler) değiştirilmez. Yeni bir karar alındığında önce bu belge, sonra otomatik görevlerin talimatları güncellenir.*
 
@@ -41,7 +43,7 @@
 | **YEVMİYE Nostaljik** | Her salı 07.00; gelecek yedi gün (salı–pazartesi) | Haftalık İstanbul tarih, mevsim ve araştırma bülteni: Dünün İstanbulu, mevsimin dili ve balığı, Dosya | 12–15 dk | Ön sayfada Yevmiye’nin altında kutu |
 | **YEVMİYE Gündem** | Her cuma 07.00 | Türkiye’de ve dünyada rehberlik mesleğindeki gelişmeler (haber, karşılaştırma, takvim, analiz) | — | Ön sayfanın ana gövdesi (manşet ve bölümler) |
 
-**Şu anki uygulama (27 Kasım 2026):** Ayrı bir taslak sitesi yok. Üç görev de doğrudan yayındaki siteye yazıyor (bkz. 1.4 ve 11). YEVMİYE Nostaljik, Gündem’e **ektir**; onun yerini tutmaz.
+**Yayın düzeni (8 Aralık 2026):** Herkese açık ayrı bir taslak sitesi yok. Görevlerin onay düzeni 1.4’e tabidir; yeni yayın yeri GitHub Pages’tir (bkz. 1.4 ve 11). YEVMİYE Nostaljik, Gündem’e **ektir**; onun yerini tutmaz.
 
 ### 1.3 Sabit yayın kimliği
 
@@ -59,8 +61,8 @@
 
 ### 1.4 Yetki, onay ve gizlilik
 
-- **Asıl kural (14 Kasım 2026):** Her şey önce taslak sitesine girer. Barış “yayımla” (ya da “kullanalım” gibi açık bir onay) demeden yayındaki site değişmez.
-- **Şu anki uygulama (27 Kasım 2026):** Yeni hesapta taslak sitesi yok. Zamanlanmış görevler sayıyı doğrudan yayındaki siteye ekliyor ve sonunda kısa bir özet veriyor (manşet ya da başlıklar, doğrulanamayan noktalar). Barış düzeltme isterse aynı gün düzeltilir. Bu iki usulden hangisinin geçerli olacağına Barış karar verir (bkz. 11). Karar verilene kadar elle yapılan işlerde, özellikle tasarım değişikliklerinde, yayından önce Barış’a göster ve onayını al.
+- **Asıl kural (14 Kasım 2026):** Her şey önce taslak olarak hazırlanır (yeni sistemde yerel/özel ön izleme). Barış “yayımla” (ya da “kullanalım” gibi açık bir onay) demeden yayındaki site değişmez.
+- **Onay usulünün son uygulaması (27 Kasım 2026, 8 Aralık’ta yayın yeri değişti):** Zamanlanmış görevler sayıyı doğrudan yayındaki siteye ekliyordu; yeni sistemde bu usul ayrıca değiştirilene kadar görevler için korunur ve sonunda kısa bir özet veriyor (manşet ya da başlıklar, doğrulanamayan noktalar). Barış düzeltme isterse aynı gün düzeltilir. Bu iki usulden hangisinin geçerli olacağına Barış karar verir (bkz. 11). Karar verilene kadar elle yapılan işlerde, özellikle tasarım değişikliklerinde, yayından önce Barış’a yerel/özel ön izleme göster ve onayını al. Herkese açık GitHub deposuna onay bekleyen taslak yükleme.
 - Web’de başka yerde yayımlama, sosyal medyada paylaşma ya da e-posta gönderme yalnızca ayrıca yetki verilirse yapılır.
 - Sitelerin paylaşım ayarına asla dokunulmaz; paylaşım yalnızca Barış’a aittir.
 - **E-posta uyarıları:** TKTC için erişilebilen e-posta uyarılarını gözden geçir. Bir uyarıdaki bilgiyi kullanmadan önce hangi uyarıyı ve hangi bilgiyi kullanacağını Barış’a göster ve onayını al. Onay gelmeyen bilgi yayına girmez. Onay beklenirken diğer araştırma ve üretim durdurulmaz.
@@ -69,7 +71,7 @@
 ### 1.5 Çalışma usulü
 
 - Önce bu belgeyi oku ve harfiyen uygula. Barış yeni bir kural ya da tasarım kararı verdiğinde bunu bu belgeye ve otomatik görevlere de işle.
-- Başka bir oturum siteyi değiştirmiş olabilir. Yayımlamadan önce Artifact aracıyla sayfayı oku (`action: "read"`, yalnız `url`), sonra değiştireceğin dosyaları `paths` ile indir. Daha yeni bir çalışmanın üzerine eski dosya yazma. Yalnızca değiştirdiğin dosyaları `files` haritasıyla gönder. `index.html`’i yalnızca kabuk değişikliğinde gönder.
+- Başka bir oturum siteyi değiştirmiş olabilir. Yayımlamadan önce güncel `main` dalını ve `docs/` altındaki ilgili dosyaları oku. Daha yeni bir çalışmanın üzerine eski dosya yazma. Yalnız değişen yetkili dosyaları commit et, `main` dalına normal push yap ve canlı sitede doğrula. `index.html` yalnızca açıkça onaylanmış kabuk değişikliğinde değişir. Ayrıntılar: `gorevler/YAYIN.md`.
 - Tasarım değişikliklerini yayından önce masaüstü ve telefon ekran görüntüsüyle göster. Seçenek istenirse numaralı örnekler hazırla (bir görselde 5 örnek, renk kutucuklarıyla).
 - Yanıtlar kısa ve Türkçe olur: sonuç, taslak ya da yayın adresi ve onay gerektiren noktalar. Yapılan adımlar uzun uzun anlatılmaz.
 
@@ -307,13 +309,16 @@ Kütüphanedeki **“Dünya Rehberlik Haber Ajansı – Takip Edilecek Kaynaklar
 
 ### 5.1 Siteler
 
-- **Yayındaki site (yeni hesap):** “YEVMIYE” · https://claude.ai/artifact/KHk1NvjNZuk6rknFBzpJnR · bağlantıya sahip herkes görebilir. Barış’ın kenar çubuğunda sabitlenmiştir.
-- **Eski taslak:** “YEVMİYE taslak · 17–20 Kasım Yevmiyeleri ve 20 Kasım Gündem” · https://claude.ai/artifact/H87VJwch7rsx6HFhyCDbWU. Son güncellenme 20 Kasım 2026; şu anda hiçbir görev buraya yazmıyor.
-- **Eski hesabın siteleri** (`SBeQWRDWsf8zFgFM9J3fdw` yayındaki, `X5SvaZwTQNDW4x8ZuPTuSR` taslak) artık erişilebilir değil. Bunlara yazılmaz ve bağlantı verilmez.
-- Site çok dosyalı bir claude.ai artifact’idir. Artifact aracıyla güncellenir: önce `action: "read"` (yalnız `url`), sonra `action: "publish"` + aynı `url` + yalnızca değişen dosyaları içeren `files` haritası. Çakışma olursa sayfa yeniden okunur, `liste.json` en güncel sürümün üzerine kurulur ve tekrar yayımlanır. Paylaşım ayarı değiştirilmez.
+- **Yayındaki site:** https://yevmiye.barispartal.com/ — GitHub Pages, herkese açık.
+- **Kaynak deposu:** https://github.com/barishp/yevmiye; yayın kaynağı `main` dalındaki `docs/` klasörüdür. Site kökündeki yolların depodaki karşılığı `docs/` ile başlar; JSON içindeki yollar göreli kalır.
+- **Taslak:** Onay bekleyen içerik yerel/özel ön izleme ortamında tutulur. Herkese açık depoya, farklı bir dalda dahi, taslak yüklenmez.
+- Eski Claude Artifact siteleri artık yayın hedefi değildir.
+- GitHub Pages, `main` dalına push sonrası otomatik yayımlar. Yalnızca ilgili dosyaları commit et; çakışmada güncel kaynağı al ve listeyi yeniden oluştur. Force push yapma. `docs/CNAME`, `docs/.nojekyll` ve paylaşım ayarlarını koru. Ortak usul: `gorevler/YAYIN.md`.
 - `liste.json` dosyalarında `"taslak": true` olursa sayfanın üstünde “Taslak · onay bekliyor, yayımlanmadı” bandı çıkar. Yayındaki sitede bu değer `false` kalır.
 
 ### 5.2 Dosya yapısı
+
+Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bulunur.
 
 | Dosya | İçerik | Kim değiştirir |
 |---|---|---|
@@ -353,7 +358,7 @@ Kabuk tek renkli (açık) temadır, telefon ve masaüstüne uyar, tarayıcı dep
 
 ### 5.4 Sayı parçasının iskeleti
 
-Önceki sayının dosyasını (Artifact aracıyla `read` + `paths`) şablon olarak kullan; sınıf adlarını ve bölüm kimliklerini değiştirme.
+Önceki sayının dosyasını (güncel `main:docs/` üzerinden) şablon olarak kullan; sınıf adlarını ve bölüm kimliklerini değiştirme.
 
 1. **Manşet:** `<article class="lead-story" id="s-manset">`
    - İçinde sırayla: üst etiket `<div class="kicker">… <span class="dt">Tarih türü: tarih</span></div>`, `<h1>` başlık, `<p class="deck">` spot, `<div class="badges">…</div>`.
@@ -411,13 +416,13 @@ Kabuk tek renkli (açık) temadır, telefon ve masaüstüne uyar, tarayıcı dep
 3. Araştırmayı bölüm 2’ye göre yap: kurumların web sayfalarını ve resmî sosyal medya hesaplarını tara, açılamayanları not et; e-posta uyarılarını ayrı tut.
 4. Yeni sayı parçasını yaz. Künyenin ilk satırı “Rehber Gündemi · [tarih]” olur (bkz. 2.5/15).
 5. **Kontroller:** “TÜREB” yok, “TUREB” kullanılmış; tekrar eden bilgi yok; her haberde görsel var; bütün bağlantılar `https` ile başlıyor; HTML etiketleri dengeli. Bölüm kimliklerinin hepsi bulunmalı: `s-manset`, `s-sunus`, `s-turkiye`, `s-dunya`, `s-kuresel`, `s-dijital`, `s-takvim`, `s-analiz`, `s-kaynaklar`, `s-kim`.
-6. **Yayımla (şu anki uygulama):** Yeni `sayilar/YYYY-AA-GG.html` ile güncel `sayilar/liste.json`’u (yeni sayı başta, eski kayıtlar korunur, `"taslak": false`) doğrudan siteye gönder.
+6. **Yayımla (şu anki uygulama):** Yeni `sayilar/YYYY-AA-GG.html` ile güncel `sayilar/liste.json`’u (yeni sayı başta, eski kayıtlar korunur, `"taslak": false`) `gorevler/YAYIN.md` usulüyle GitHub Pages’e yayımla.
 7. **Barış’a bildir:** manşet, bölüm başlıkları, açık kalan doğrulamalar ve onay isteyen e-posta bilgileri (hangi uyarı, hangi bilgi).
-8. Barış taslak usulüne dönmeye karar verirse (bkz. 11), 6. adımın yerine şu adımlar uygulanır: önce taslağa yayımla, Barış’a bildir, dur; “yayımla” gelince yayındaki siteye gönder.
+8. Barış taslak usulüne dönmeye karar verirse (bkz. 11), 6. adımın yerine şu adımlar uygulanır: önce yerel/özel ön izleme hazırla, Barış’a bildir, dur; “yayımla” gelince yayındaki siteye gönder.
 
 ### 5.8 Kabuk değişiklikleri
 
-`index.html`, `css/site.css`, `js/site.js`, `js/dil.js` ve `img/` yalnızca Barış’ın açıkça istediği tasarım değişikliklerinde güncellenir. Değişiklik masaüstü ve telefon ekran görüntüleriyle gösterilir ve Barış’ın “yayımla” onayıyla siteye gönderilir. Gönderirken yalnızca değişen kabuk dosyaları `files` haritasına konur. İçerik dosyaları (`sayilar/`, `yevmiye/`, `haftalik/`, `arsiv/`) gönderilmez, böylece korunur. Görünür her değişiklik onay ister.
+`index.html`, `css/site.css`, `js/site.js`, `js/dil.js` ve `img/` yalnızca Barış’ın açıkça istediği tasarım değişikliklerinde güncellenir. Değişiklik masaüstü ve telefon ekran görüntüleriyle gösterilir ve Barış’ın “yayımla” onayıyla siteye gönderilir. Yayın sırasında yalnızca değişen kabuk dosyaları commit edilir ve GitHub Pages yayını doğrulanır. İçerik dosyaları (`sayilar/`, `yevmiye/`, `haftalik/`, `arsiv/`) gönderilmez, böylece korunur. Görünür her değişiklik onay ister.
 
 ---
 
@@ -563,9 +568,9 @@ HTML parçasıdır; `<script>` içermez. Şablon olarak en yeni gün kullanılı
 
 1. **Hazırlık:** Ertesi gün için araştırma yapılır ve parça yazılır. PDF istenmişse aynı metinden basılır.
 2. **Kontrol:** “TÜREB” geçmediği, bağlantıların `https` ile başladığı, etiketlerin dengeli olduğu denetlenir. Önceki sayıda düzeltilmesi gereken bir bilgi varsa yeni sayıda açıkça düzeltilir. PDF varsa sayfa sayısı, alt bilgiye taşma ve yedek yazı tipi kontrol edilir.
-3. **Yayım (şu anki uygulama):** Yeni `yevmiye/YYYY-AA-GG.html` ile güncel `yevmiye/liste.json`’u (yeni gün başta, eski kayıtlar korunur, `"taslak": false`) doğrudan siteye gönder. Tarih listede zaten varsa yeni kayıt eklenmez, dosya güncellenir.
+3. **Yayım (şu anki uygulama):** Yeni `yevmiye/YYYY-AA-GG.html` ile güncel `yevmiye/liste.json`’u (yeni gün başta, eski kayıtlar korunur, `"taslak": false`) `gorevler/YAYIN.md` usulüyle GitHub Pages’e yayımla. Otomatik görevde tarih listede zaten varsa dur; ancak Barış açıkça düzeltme isterse mevcut dosyayı güncelle ve yeni kayıt ekleme.
 4. **Bildirim:** Hedef tarih, ana başlıklar ve doğrulanamayan noktalar kısaca bildirilir.
-5. **Taslak usulüne dönülürse** (bkz. 11): 3. adımda önce taslağa yayımlanır. Barış’a bildirilir ve mesaj “Yayımlamak için ‘yayımla’ yazman yeterli; düzeltme varsa yaz.” cümlesiyle biter. “Yayımla”dan önce Valilik, MGM, AKOM, Şehir Hatları, İDO, BUDO ve İBB duyuruları yeniden taranır. Onay gelmezse yayındaki sitede bir önceki günün Yevmiye’si kalır.
+5. **Taslak usulüne dönülürse** (bkz. 11): 3. adımda önce yerel/özel ön izleme hazırlanır. Barış’a bildirilir ve mesaj “Yayımlamak için ‘yayımla’ yazman yeterli; düzeltme varsa yaz.” cümlesiyle biter. “Yayımla”dan önce Valilik, MGM, AKOM, Şehir Hatları, İDO, BUDO ve İBB duyuruları yeniden taranır. Onay gelmezse yayındaki sitede bir önceki günün Yevmiye’si kalır.
 
 ---
 
@@ -646,28 +651,25 @@ Her madde:
 1. Siteden `haftalik/liste.json`’u ve en yeni Nostaljik sayısını oku. En yeni sayıyı biçim şablonu olarak kullan.
 2. Araştırmayı yap; yayımlamadan önce tarihleri, yerleri ve kaynakları yeniden kontrol et.
 3. Parçayı yaz; “TÜREB”, `https` ve etiket denetimini yap.
-4. **Yayımla (şu anki uygulama):** Yeni parçayı ve güncel `haftalik/liste.json`’u (yeni hafta başta, eski kayıtlar korunur, `"taslak": false`) doğrudan siteye gönder.
+4. **Yayımla (şu anki uygulama):** Yeni parçayı ve güncel `haftalik/liste.json`’u (yeni hafta başta, eski kayıtlar korunur, `"taslak": false`) `gorevler/YAYIN.md` usulüyle GitHub Pages’e yayımla.
 5. Barış’a bildir: hafta, Dosya konusu ve doğrulanamayan noktalar.
-6. Taslak usulüne dönülürse (bkz. 11): önce taslağa yayımla, Barış’a bildir (“Yayımlamak için ‘yayımla’ yazman yeterli; düzeltme varsa yaz.”), dur. Onay gelmezse yayındaki sitede önceki hafta kalır.
+6. Taslak usulüne dönülürse (bkz. 11): önce yerel/özel ön izleme hazırla, Barış’a bildir (“Yayımlamak için ‘yayımla’ yazman yeterli; düzeltme varsa yaz.”), dur. Onay gelmezse yayındaki sitede önceki hafta kalır.
 
 ---
 
 ## 8. OTOMATİK GÖREVLER
 
-**Şu anki görevler (27 Kasım 2026 akşamından beri).** Görevler claude.ai’nin **bulut görevleridir (routine)**. Bulutta çalışırlar; bilgisayarın açık olması gerekmez. Her çalıştırma talimatları `barishp/yevmiye` deposundan okur, sayıyı yazar ve **claude.ai sitesine (KHk1NvjNZuk6rknFBzpJnR) Artifact aracıyla** yayımlar. Depoya hiçbir şey yazmaz; bu yüzden GitHub yazma izni gerekmez. Barış görevleri telefondan https://claude.ai/code/routines adresinde görebilir.
+**Yeni yayın düzeni (8 Aralık 2026).** Görevlerin talimatları `barishp/yevmiye` deposundadır. Codex üzerinden GitHub Pages’e yayın yapılabildiği doğrulanmıştır. Otomatik görevler için GitHub yazma yetkisi gerekir. Codex’te zamanlanmış görevlerin kurulması ve eski Claude görevlerinin durdurulması ayrıca doğrulanmalıdır; bu belge tek başına görevleri etkinleştirmez.
 
-| Görev | Kimlik | Çalışma (İstanbul saati) | Talimat dosyası |
-|---|---|---|---|
-| Yevmiye günlük sayı | `trig_016fDmEq6yi2kJEnTGGh8FKt` | her gün 16.43; ertesi günün sayısı | `gorevler/yevmiye-gunluk.md` |
-| YEVMİYE Nostaljik haftalık sayı | `trig_01UdrUjDmvxktZYZvDWwp8H4` | salı 05.43 | `gorevler/nostaljik-sali.md` |
-| YEVMİYE Gündem haftalık sayı | `trig_01GDaEp6ntNBujYzvGKYHXcp` | cuma 05.13 | `gorevler/gundem-cuma.md` |
+| Görev | Çalışma (İstanbul saati) | Talimat dosyası |
+|---|---|---|
+| Yevmiye günlük sayı | her gün 16.43; ertesi günün sayısı, en geç 18.00 | `gorevler/yevmiye-gunluk.md` |
+| YEVMİYE Nostaljik haftalık sayı | salı 05.43 | `gorevler/nostaljik-sali.md` |
+| YEVMİYE Gündem haftalık sayı | cuma 05.13 | `gorevler/gundem-cuma.md` |
 
-- Görevin kendi metni kısadır: ilgili `gorevler/*.md` dosyasını ve ortak yayın usulünü (`gorevler/YAYIN.md`) okuyup uygulamasını söyler. **Bir görevin işini değiştirmek için yalnızca depodaki dosyayı düzenlemek yeter.** Bu düzenleme GitHub’dan telefonla da yapılabilir.
-- **Yedekler:** Her gün 19.00’da çalışan ikinci bir bulut görevi (`trig_016tnNeXtMruJnkQmKQubMvF`, “Yevmiye (her akşam, bulut)”) ve bilgisayardaki üç zamanlanmış görev (`yevmiye-gunluk`, `yevmiye-nostaljik-haftalik`, `yevmiye-gundem-cuma`) de aynı siteye yazar. Hepsi önce o tarihin sayısı var mı diye bakar; varsa yayımlamaz. Böylece biri takılırsa öteki çıkarır, sayı iki kez çıkmaz.
-- 27 Kasım 2026’da yayın bir günlüğüne GitHub Pages’e (barishp.github.io/yevmiye) taşınmak istendi. Claude GitHub uygulamasının depoya yazma izni alınamadığı için aynı akşam vazgeçildi. Depodaki `docs/` klasörü o günden kalma eski bir kopyadır.
-- **Eski hesabın bulut görevleri** (`trig_01EqA2pjARnCKqTNPs5hMfLn`, `trig_016KYVq2orUNuZ7G6Q6Bp4Yj`, `trig_019X4jQQwuCnMotrKuJAE4Bo`) erişilemeyen hesapta kaldı. O hesapta görevler bulutta çalıştığı için bilgisayarın açık durması gerekmiyordu.
-- Her görevin talimatı şu sırayla kurulur: görev ve tarih → kaynak belge (bu belge) → siteler ve dokunulacak klasör → içerik özeti (ilgili bölüm) → dosya biçimi → adımlar (oku, araştır, yaz, denetle, taslağa yayımla, Barış’a bildir, dur, onayla yayına al) → yasaklar (onaysız yayın yok, paylaşım ayarına dokunma yok, başka yerde yayımlama/paylaşma/e-posta yok, onaysız e-posta bilgisi yok, kişisel bilgi dışarı yok).
-- Bir görev yeniden kurulacaksa yukarıdaki saat ve bu yapı kullanılır; içerik bu belgenin ilgili bölümünden (cuma: 2 ve 5; akşam: 6; salı: 7) alınır.
+- Her çalıştırmada güncel ana belge, ilgili görev ve `gorevler/YAYIN.md` okunur. Önce hedef tarihin listede bulunup bulunmadığı kontrol edilir; varsa sayı tekrar yayımlanmaz.
+- 27 Kasım 2026’da kurulmuş eski Claude bulut ve yerel görevleri tarihsel yayın düzenine aittir; yeni yayın için Artifact’e yazılmaz. Eski görevlerin durumu doğrulanmadan çalışıyor veya kapatılmış kabul edilmez.
+- Görevlerin içerik ve saat kuralları değişmez; onay usulü 1.4’e, yayın adımları `gorevler/YAYIN.md`’ye tabidir.
 - Yayının adı, tasarımı ya da iş akışı değişirse üç görevin talimatı da güncellenir.
 
 ---
@@ -713,20 +715,23 @@ Her madde:
 - Sitede o gün: 14 Yevmiye (14–27 Kasım), 3 Nostaljik (10, 17, 24 Kasım), 3 Gündem (13, 20, 27 Kasım), eski arşivde 748 yazı.
 - GitHub Pages denemesi aynı akşam bırakıldı (yazma izni alınamadı). Yayın claude.ai sitesinde kaldı; üç bulut görevi bu siteye Artifact aracıyla yazacak şekilde değiştirildi. Talimatlar `barishp/yevmiye` deposunda durmaya devam ediyor.
 
+**8 Aralık 2026**
+- Yayın GitHub Pages’e taşındı, Natro DNS kaydı `barishp.github.io` hedefine yönlendirildi; canlı HTTPS erişimi ve GitHub yazma yetkisi doğrulandı. Kaynak `main:docs/` oldu; önceki arşivler ve taslak ayrımı korundu.
+
 ---
 
 ## 10. PROJE TALİMAT ALANI İÇİN KISA METİN
 
 Projenin özel talimat alanına şu metin yapıştırılır:
 
-claude.ai’de bir Proje açılır (önerilen ad: “RG Yevmiye”). Bu belge Projenin bilgi alanına yüklenir ve aşağıdaki metin Projenin talimat alanına yapıştırılır. Telefondan açılan bütün Yevmiye sohbetleri o Projenin içinde başlatılır.
+Codex çalışma alanında kaynak depo `barishp/yevmiye` kullanılır. Aşağıdaki kısa talimat yeni Yevmiye çalışmalarına başlangıç metnidir.
 
-**Güncel metin (27 Kasım 2026 akşamı):**
+**Güncel metin (8 Aralık 2026):**
 
 ```
 REHBER GÜNDEMİ YEVMİYE — PROJE TALİMATI
 Kullanıcı Barış'tır. Her zaman Türkçe yanıt ver.
-Site: https://claude.ai/artifact/KHk1NvjNZuk6rknFBzpJnR (okurlar yevmiye.barispartal.com adresinden açar). Siteyi Artifact aracıyla oku ve yayımla.
+Site: https://yevmiye.barispartal.com/; GitHub Pages kaynağı barishp/yevmiye deposunun main dalındaki docs/ dizinidir. gorevler/YAYIN.md usulüne göre oku, commit et, push yap ve canlı yayını doğrula.
 Her işten önce projedeki Rehber_Gundemi_Yevmiye_Tam_Talimat.md belgesini oku ve uygula.
 Bir sayıya ekleme ya da düzeltme istendiğinde: siteyi oku, yalnızca ilgili sayının dosyasını (ve gerekirse liste.json'u) değiştir, yayımla. Tasarım dosyalarına (index.html, css, js, img) Barış açıkça istemeden dokunma.
 Barış'ın adı ve kişisel e-postası künyede yer almaz; yayını yapay zekâ robotu Lâlâ hazırlar.
@@ -746,15 +751,15 @@ Yeni bir karar alındığında talimat belgesinin güncel hâlini Barış'a ver;
 
 ---
 
-## 11. KARAR BEKLEYEN NOKTALAR (27 Kasım 2026)
+## 11. KARAR BEKLEYEN NOKTALAR (8 Aralık 2026)
 
 Bunlar Barış’ın kararını bekliyor. Karar verildiğinde ilgili bölüm güncellenir ve madde buradan karar geçmişine (9) taşınır.
 
-1. **Onay usulü:** Eski kurala (önce taslak, “yayımla” onayıyla yayın) dönülecek mi, yoksa şu anki uygulama (görevler doğrudan yayımlar, Barış sonradan düzeltir) mi kalacak? Taslağa dönülürse yeni bir taslak sitesi gerekir; eski taslak (H87VJwch7rsx6HFhyCDbWU) bu iş için kullanılabilir.
-2. **Bilgisayara bağımlılık:** Barış görevlerin buluta taşınmasını istedi. Nasıl taşınacağı 6. maddedeki karara bağlı. Site claude.ai’de kalırsa, bulutta çalışan bir görevin bu siteye yazabildiği önce bir denemeyle doğrulanmalı.
+1. **Onay usulü:** Eski kurala (önce taslak, “yayımla” onayıyla yayın) dönülecek mi, yoksa şu anki uygulama (görevler doğrudan yayımlar, Barış sonradan düzeltir) mi kalacak? Taslaklar yerel/özel ön izleme ortamında tutulur; herkese açık depoya yüklenmez.
+2. **Bilgisayara bağımlılık:** Barış görevlerin buluta taşınmasını istedi. Codex zamanlanmış görevlerinin kurulması, GitHub yazma yetkisi ve eski görevlerin durumu ayrıca doğrulanmalı.
 3. **Lâlâ figürü:** Kodda ve dosyalarda duruyor. Hangi ekranda görünmediği (telefon mu, bilgisayar mı) ve nasıl hareket etmesi gerektiği belirlenmeli.
 4. **Görevlerin bu belgeyi okuması:** Görev talimatları bu belgeye bağlansın mı (her çalıştırmada bu dosyayı okusunlar), yoksa kendi kısa özetleriyle mi kalsınlar?
 5. **Künyedeki ad (karara bağlandı, 27 Kasım 2026):** Yayın Barış’ın kişisel sitesinin altında durduğu için künyede ayrıca “Yayımlayan” satırı ve kişisel e-posta bulunmaz. Künyede yalnızca Lâlâ ibaresi, hedef kitle ve bağımsızlık notu kalır. Yevmiye kendi bağımsız adresine geçtiğinde künyeye bir iletişim e-postası eklenir; hangi adres olacağını Barış belirler.
-6. **Yayının yeri ve adı:** Yevmiye’nin kendi adresi olsun mu (ör. yevmiye.barispartal.com)? Bu, ya WordPress’le ya da görevlerin bulutta çalışabileceği bir GitHub deposuyla kurulabilir.
+6. **Yayının yeri (karara bağlandı, 8 Aralık 2026):** https://yevmiye.barispartal.com/ — GitHub Pages, `barishp/yevmiye` deposunun `main:docs/` dizini.
 
-**Karara bağlananlar (27 Kasım 2026):** künyedeki “Dil: Türkçe … Lâlâ’nın Haftası’ndan ayrı bir yayındır.” satırı kaldırıldı · fotoğraf ve logo kuralı yenilendi (bkz. 2.7) · Lâlâ’nın Haftası artık sürmüyor; yayında yalnızca hazırlayanın Lâlâ olduğu ve hedef kitlenin profesyonel turist rehberleri ile sektör paydaşları olduğu söylenir (bkz. 1.1) · görevlerin buluta taşınması istendi (Barış: “bulutta olması kesinlikle daha doğru”), nasıl yapılacağı 6. maddeye bağlı.
+**Karara bağlananlar (27 Kasım 2026):** künyedeki “Dil: Türkçe … Lâlâ’nın Haftası’ndan ayrı bir yayındır.” satırı kaldırıldı · fotoğraf ve logo kuralı yenilendi (bkz. 2.7) · Lâlâ’nın Haftası artık sürmüyor; yayında yalnızca hazırlayanın Lâlâ olduğu ve hedef kitlenin profesyonel turist rehberleri ile sektör paydaşları olduğu söylenir (bkz. 1.1) · görevlerin buluta taşınması istendi (Barış: “bulutta olması kesinlikle daha doğru”), otomatik görevlerin yeni sistemde kurulması ayrıca doğrulanacaktır.

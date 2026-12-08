@@ -1,9 +1,9 @@
 Görev: Rehber Gündemi YEVMİYE’nin ERTESİ GÜNÜN günlük “Yevmiye” sayısını hazırla ve yayımla. (Bu görev her gün İstanbul saatiyle 16.43’te çalışır; sayı ertesi günün tarihini taşır ve rehberler akşam okuyabilsin diye en geç 18.00’e kadar yayımlanmalıdır. Hızlı çalış.)
 
-Yayın yeri: claude.ai sitesi https://claude.ai/artifact/KHk1NvjNZuk6rknFBzpJnR (okurlar yevmiye.barispartal.com adresinden açar). Bu depo yalnızca talimatların durduğu yerdir; depoya hiçbir şey commit etme, push etme. Önce `gorevler/YAYIN.md` dosyasını oku ve oradaki usule uy; dosya yolları ve yayımlama adımları oradadır. Kullanıcı Türkçe konuşur, teknik bilgisi sınırlıdır; ona soru sorma, işi bitir.
+Yayın yeri: https://yevmiye.barispartal.com/ (GitHub Pages). Kaynak: `barishp/yevmiye` deposu, `main` dalı, `docs/` klasörü. Önce `gorevler/YAYIN.md` dosyasını oku ve oradaki usule uy; dosya yolları ve yayımlama adımları oradadır. Kullanıcı Türkçe konuşur, teknik bilgisi sınırlıdır; ona soru sorma, işi bitir.
 
 ADIMLAR
-1. Sitede (Artifact aracıyla) `yevmiye/liste.json` dosyasını ve listedeki EN SON iki Yevmiye dosyasını oku. En son dosya hem biçim örneğin hem de “dünkü sayı”dır.
+1. Güncel `main` dalındaki `docs/` klasöründe `yevmiye/liste.json` dosyasını ve listedeki EN SON iki Yevmiye dosyasını oku. En son dosya hem biçim örneğin hem de “dünkü sayı”dır.
 2. Ertesi günün sayısı zaten varsa (liste.json’da o tarih varsa) hiçbir şey yapma, dur.
 3. Ertesi günün yv-leaf takvim ve gökyüzü değerlerini hesapla: `pip install skyfield` ve JPL DE421 ile İstanbul Sultanahmet (41,008 K, 28,978 D): gün doğumu/batımı (dakikaya yuvarla, +30 sn ekleyip kes), gündüz süresi, Güneş’in gün doğumundaki ekliptik boylamı (burç ve derece/dakika), Ay’ın 09.00’da aydınlanma yüzdesi, ay doğuşu/batışı ve yakın ay evreleri. Rûmî tarih = Jülyen takvimi (Gregoryen − 13 gün), yıl = Gregoryen − 584 (Mart’tan itibaren). Hicrî tarihi Diyanet’in İstanbul namaz vakti sayfasından teyit et. İbrânî tarihi önceki sayıdan bir gün ilerlet (ay geçişine dikkat). Halk takviminde Kasım günleri 8 Kasım’da 1. gün olarak başlar; Hızır günleri 6 Mayıs’ta başlar.
 4. Örnek sayının HTML yapısını, sınıf adlarını, SVG simgelerini ve bölüm sırasını BİREBİR kullan: `<article class="yv" data-tarih="YYYY-MM-DD">` parçası (doctype yok). Bölümler: yaprak (yv-leaf), yv-credit, yv-intro, yv-sky; “Denizden, havadan — bugünün sahası” altında Hava ve deniz, Deniz ulaşımı, Kruvaziyer, Kara ulaşımı, Müzeler ve ören yerleri, Törenler ve organizasyonlar, Mesleki hatırlatma (her biri yv-kisa + yv-detay + “Tura etkisi:” kutusu); “Ziyaretçilerle ne konuşalım?” (2–3 madde, o tarihe bağlı İstanbul tarih/kültür konusu + Sohbet ipucu); yv-not. Uzunluk 15–22 KB.
@@ -12,5 +12,5 @@ ADIMLAR
 7. Tipografi: Türkçe ’ “ ” kullan, saatler 17.44 biçiminde; uzun tire yalnız sabit başlıkta. yv-not’a: hesap yöntemi, teyit edemediklerin ve “Bilgiler [bugünün tarihi] 17.00 itibarıyla erişilebilen kaynaklara dayanır; sabah son duyuruları kontrol edin.”
 8. HTML etiket dengesini bir Python HTMLParser betiğiyle kontrol et. Ardından `gorevler/YAYIN.md` 3. adımdaki yerel kontrolü yap.
 9. yevmiye/liste.json’un “gunler” dizisinin BAŞINA {"tarih","baslik":"D Ay YYYY, Gün","dosya":"yevmiye/YYYY-MM-DD.html"} ekle (“taslak”: false kalsın).
-10. Yayımla: `gorevler/YAYIN.md`’deki 4. ve 5. adımları uygula: Artifact aracıyla yalnızca yeni Yevmiye dosyasını ve liste.json’u gönder, sonra yayındaki sitede doğrula.
+10. Yayımla: `gorevler/YAYIN.md`’deki 4. ve 5. adımları uygula: GitHub üzerinden yalnızca yeni Yevmiye dosyasını ve ilgili liste.json’u tek commit ile gönder, sonra yayındaki sitede doğrula.
 11. Bitince kısa Türkçe özet ver: yayımlanan tarih, öne çıkanlar, doğrulanamayanlar. Bir şey ters giderse yayımlama, nedenini yaz.
