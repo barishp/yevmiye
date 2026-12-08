@@ -390,3 +390,13 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 .secnav button.to-haftalik { background: var(--mist); }
 
 .issue-tag { font-family: var(--ui); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); margin: 26px 0 -6px; padding-top: 14px; border-top: 3px solid var(--night); }
+
+/* Birleşik günlük sayı */
+.birlesik-kose { margin: 20px 0; padding: 14px 0 0; border-top: 3px solid var(--night); scroll-margin-top: 76px; }
+.birlesik-etiket { font: 800 12px var(--ui); letter-spacing:.11em; text-transform:uppercase; color:var(--saffron-ink); margin:0 0 6px; }
+.birlesik-kose h2 { font: 700 clamp(21px,3vw,28px) var(--display); color:var(--night); margin:0 0 10px; }
+.birlesik-kart { background:#fff; border:1px solid #e7ddc7; border-left:4px solid var(--saffron); padding:15px; }
+.birlesik-kart h3 { margin:8px 0; font:700 20px var(--display); color:var(--night); }
+.birlesik-kart p,.birlesik-tema p { margin:0 0 8px; font-size:16px; line-height:1.55; }
+.birlesik-rozet { font:700 12px var(--ui); color:var(--ink-2); }
+.birlesik-tema { background:#fff; border:1px solid #e7ddc7; padding:14px; }

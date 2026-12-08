@@ -1,3 +1,5 @@
+> **8 Aralık 2026 — tarihsel/editoryal referans.** 9 Aralık akşamından itibaren bağımsız yayın görevi değildir. Etkin talimat: [yevmiye-birlesik.md](yevmiye-birlesik.md). Aşağıdaki içerik standartları korunur, eski saat ve ayrı yayın adımları uygulanmaz.
+
 Görev: Rehber Gündemi’nin bu haftaki “YEVMİYE Gündem” sayısını (turist rehberliği ve tur liderliğini Türkiye’de ve dünyada etkileyen gelişmeleri izleyen haftalık, kaynaklı mesleki gazete) hazırla ve yayımla. Görev her cuma sabahı İstanbul saatiyle 05.13’te çalışır; sayı bugünün (cuma) tarihini taşır ve önceki sayıdan bu yana geçen haftayı kapsar.
 
 Yayın yeri: https://yevmiye.barispartal.com/ (GitHub Pages). Kaynak: `barishp/yevmiye` deposu, `main` dalı, `docs/` klasörü. Önce `gorevler/YAYIN.md` dosyasını oku ve oradaki usule uy; dosya yolları ve yayımlama adımları oradadır. Kullanıcı Türkçe konuşur, teknik bilgisi sınırlıdır; ona soru sorma, işi bitir.

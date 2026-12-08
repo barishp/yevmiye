@@ -1,3 +1,5 @@
+> **8 Aralık 2026 — tarihsel/editoryal referans.** 9 Aralık akşamından itibaren bağımsız yayın görevi değildir. Etkin talimat: [yevmiye-birlesik.md](yevmiye-birlesik.md). Aşağıdaki içerik standartları korunur, eski saat ve ayrı yayın adımları uygulanmaz.
+
 Görev: Rehber Gündemi YEVMİYE’nin bu haftaki “YEVMİYE Nostaljik” sayısını (haftalık İstanbul tarih, mevsim ve araştırma bülteni) hazırla ve yayımla. Görev her salı sabahı İstanbul saatiyle 05.43’te çalışır; sayı bugünün (salı) tarihini taşır ve salı–pazartesi haftasını kapsar.
 
 Yayın yeri: https://yevmiye.barispartal.com/ (GitHub Pages). Kaynak: `barishp/yevmiye` deposu, `main` dalı, `docs/` klasörü. Önce `gorevler/YAYIN.md` dosyasını oku ve oradaki usule uy; dosya yolları ve yayımlama adımları oradadır. Kullanıcı Türkçe konuşur, teknik bilgisi sınırlıdır; ona soru sorma, işi bitir.

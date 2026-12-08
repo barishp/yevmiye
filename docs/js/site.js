@@ -14,7 +14,7 @@
   var issueNav = document.getElementById("issue-nav");
   var dateEl = document.getElementById("issue-date");
   var banner = document.getElementById("draft-banner");
-  var data = null, current = null, cache = {};
+  var data = null, current = null, cache = {}, routeVersion = 0;
   var yvSection = document.getElementById("yevmiye");
   var yvBox = document.getElementById("yv-box");
   var yvToggle = document.getElementById("yv-toggle");
@@ -194,16 +194,18 @@
   }
 
   function showIssue(idx, scrollTarget, keepScroll) {
-    var s = data.sayilar[idx];
+    var s = data.sayilar[idx], version = routeVersion;
     archive.hidden = true; main.hidden = false;
     if (yv.data) yvSection.hidden = false;
     if (hf.data) hfSection.hidden = false;
     if (current === s.tarih && main.querySelector("#s-manset")) {
+      dateEl.textContent = todayLabel();
       document.title = "Rehber Gündemi Yevmiye · " + s.baslik.replace(/,.*$/, "");
-      jump(scrollTarget); return;
+      renderIssueNav(idx); jump(scrollTarget); return;
     }
     main.innerHTML = '<p class="loading">Sayı yükleniyor…</p>';
     getText(s.dosya).then(function (html) {
+      if (version !== routeVersion) return;
       main.innerHTML = html;
       insertArchiveStrip();
       current = s.tarih;
@@ -225,9 +227,29 @@
     var el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }
+  function unifiedMode(on) {
+    document.querySelectorAll(".secnav button").forEach(function(b) {
+      var go=b.getAttribute("data-go");
+      if (b.classList.contains("unified-nav")) b.hidden=!on;
+      else if (go !== "yevmiye" && go !== "arsiv") b.hidden=on || (go==="haftalik"&&!hf.data);
+    });
+  }
+  function showUnified(g, scrollTarget) {
+    unifiedMode(true); archive.hidden=true; main.hidden=true; hfSection.hidden=true; issueNav.innerHTML="";
+    showYevmiye(g.tarih, false);
+    if (!scrollTarget) window.scrollTo(0, 0);
+    dateEl.textContent=g.baslik;
+    document.title="Rehber Gündemi Yevmiye · "+g.baslik;
+    if (scrollTarget) setTimeout(function(){jump(scrollTarget);},100);
+  }
   function route(scrollTarget) {
     if (!data) return;
+    routeVersion++;
     var h = (location.hash || "").slice(1);
+    var selected=yv.data && yv.data.gunler.find(function(g){return h==="yevmiye-"+g.tarih;});
+    var latest=yv.data && yv.data.gunler[0];
+    if ((selected && selected.birlesik) || (!h && latest && latest.birlesik)) { showUnified(selected||latest, scrollTarget); return; }
+    unifiedMode(false);
     if (h === "arsiv") { renderArchive(); return; }
     if (h === "arsiv-yevmiye") { renderArchive(null, "yv-arsiv"); return; }
     if (h === "arsiv-haftalik") { renderArchive(null, "hf-arsiv"); return; }
@@ -257,7 +279,7 @@
   function setYvOpen(open) {
     yvSection.classList.toggle("yv-open", open);
     yvToggle.setAttribute("aria-expanded", open ? "true" : "false");
-    yvToggle.textContent = open ? "Kısalt" : "Yevmiye’nin tamamını oku · 4–5 dk";
+    yvToggle.textContent = open ? "Kısalt" : (yvBox.querySelector("#gunun-gundemi") ? "Günün saha ayrıntılarını oku" : "Yevmiye’nin tamamını oku · 4–5 dk");
   }
   function showYevmiye(tarih, scrollTo) {
     if (!yv.data) { yvSection.hidden = true; return; }
@@ -428,6 +450,7 @@
       var go = b.getAttribute("data-go");
       if (go === "arsiv") { if (location.hash === "#arsiv") renderArchive(); else location.hash = "arsiv"; return; }
       if (go === "yevmiye" && !yv.data) return;
+      if (go === "yevmiye" && location.hash && yv.data && yv.data.gunler[0].birlesik) {location.hash="";return;}
       if (go === "haftalik" && !hf.data) return;
       if (!archive.hidden) {
         var target = current ? "sayi-" + current : "";

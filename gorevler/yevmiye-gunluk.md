@@ -1,3 +1,5 @@
+> **8 Aralık 2026 — tarihsel/editoryal referans.** 9 Aralık akşamından itibaren bağımsız yayın görevi değildir. Etkin talimat: [yevmiye-birlesik.md](yevmiye-birlesik.md). Aşağıdaki içerik standartları korunur, eski saat ve ayrı yayın adımları uygulanmaz.
+
 Görev: Rehber Gündemi YEVMİYE’nin ERTESİ GÜNÜN günlük “Yevmiye” sayısını hazırla ve yayımla. (Bu görev her gün İstanbul saatiyle 16.43’te çalışır; sayı ertesi günün tarihini taşır ve rehberler akşam okuyabilsin diye en geç 18.00’e kadar yayımlanmalıdır. Hızlı çalış.)
 
 Yayın yeri: https://yevmiye.barispartal.com/ (GitHub Pages). Kaynak: `barishp/yevmiye` deposu, `main` dalı, `docs/` klasörü. Önce `gorevler/YAYIN.md` dosyasını oku ve oradaki usule uy; dosya yolları ve yayımlama adımları oradadır. Kullanıcı Türkçe konuşur, teknik bilgisi sınırlıdır; ona soru sorma, işi bitir.

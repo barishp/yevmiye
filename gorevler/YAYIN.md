@@ -1,4 +1,6 @@
-# Yayın usulü (üç görev için ortak)
+# Yayın usulü (tek günlük YEVMİYE)
+
+**9 Aralık 2026 akşamından itibaren etkin görev:** `gorevler/yevmiye-birlesik.md`. Yalnızca birleşik günlük sayı ve `docs/yevmiye/liste.json` güncellenir; yeni kayıtta `"birlesik": true` bulunur. Eski haftalık dosyalar arşivdir.
 
 8 Aralık 2026 itibarıyla yayın yeri **https://yevmiye.barispartal.com/**, kaynak deposu **https://github.com/barishp/yevmiye** ve GitHub Pages yayın kaynağı `main` dalındaki `docs/` klasörüdür. Ana dala yapılan başarılı push otomatik olarak yayın oluşturur. Claude Artifact'e yazılmaz. Depo herkese açıktır; onay bekleyen taslaklar, kişisel bilgiler ve gizli anahtarlar depoya hiçbir dalda yüklenmez.
 

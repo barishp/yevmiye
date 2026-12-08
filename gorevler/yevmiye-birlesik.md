@@ -1,0 +1,38 @@
+# Tek günlük YEVMİYE — etkin otomatik yayın görevi
+
+**Yürürlük:** 9 Aralık 2026 akşamı, 10 Aralık tarihli ilk birleşik sayı. İstanbul saatiyle her gün 16.43’te çalış; ertesi günün sayısını hazırla ve en geç 19.00’a kadar yayımlamayı hedefle. Tek yayın dosyası ve tek yayın işlemi; bağımsız salı Nostaljik ve cuma Gündem sayıları artık üretilmez. Eski sayılar arşivde kalır.
+
+## Önce oku
+- AGENTS.md, CLAUDE.md, Rehber_Gundemi_Yevmiye_Tam_Talimat.md, gorevler/YAYIN.md.
+- `gorevler/yevmiye-gunluk.md`, `gorevler/nostaljik-sali.md`, `gorevler/gundem-cuma.md` eski biçim ve araştırma standartlarıdır; yalnız içerik ilkelerinden yararlan. Eski zamanlama ve ayrı yayın adımlarını uygulama.
+- Güncel `main:docs/yevmiye/liste.json` ve son iki günlük sayıyı, gerekirse eski Gündem ve Nostaljik sayılarının izleme konularını oku. Hedef tarih zaten varsa dur, tekrar sayı üretme.
+
+## Günlük iskelet
+- Mevcut `<article class="yv" data-tarih="YYYY-MM-DD">` yapısı, Lâlâ ibaresi, takvim yaprağı ve astronomik hesap/çapraz kontrol (Skyfield DE421 + PyEphem, Diyanet ve İbrânî takvim) korunur.
+- Giriş ve gökyüzünün ardından **YEVMİYE Gündem**: `<section class="birlesik-kose" id="gunun-gundemi" aria-labelledby="gundem-baslik">`. Bölüm içinde `p.birlesik-etiket`, `h2#gundem-baslik`, her haber için `div.birlesik-kart`, `span.birlesik-rozet` (konu), `h3` başlık, kısa kaynaklı metin ve rehbere etkisi. 2–4 güncel haber; yoksa açıkça belirt, uydurma.
+- **YEVMİYE Nostaljik**: `section.birlesik-kose#gunun-nostaljigi` içinde `h2#nostaljik-baslik`, bir kısa tarih/kültür, meslek tarihi ya da mevsim yazısı; somut tarih, yer ve doğrulanmış kaynak. Daha uzun dosyaları ardışık günlere böl; aynı konuyu gereksiz tekrarlama.
+- **Günün teması**: `section.birlesik-kose.birlesik-tema#gunun-temasi` içinde günün niteliğine uygun kısa dosya veya değerlendirme; Gündem/Nostaljik haberini tekrarlamak yerine tamamla.
+- Eski günlük görevdeki “Denizden, havadan — bugünün sahası” (yedi başlık, SVG ikonlar, kısa özet, ayrıntı ve tura etkisi), ziyaretçilerle konuşulacak 2–3 konu ve doğrulama notu kalır. Hava, deniz, liman, ulaşım, müze ve etkinlik koşullarını yayın öncesi güncelle.
+- Uzun haftalık metinleri topluca ekleme. Okunabilir günlük hacim hedefle (yaklaşık 7–10 dakika; haber yoksa kısalt). Sırf kotayı doldurmak için haber yazma. Önemli/acil haber tematik günü beklemez.
+
+| Sayı tarihi | Günün esnek ağırlığı |
+|---|---|
+| Pazartesi | Türkiye'de rehberlik gündemi |
+| Salı | İstanbul tarihi ve kültürü |
+| Çarşamba | Dünyada rehberlik |
+| Perşembe | Teknoloji, yapay zekâ, sürdürülebilirlik |
+| Cuma | Meslek mevzuatı ve analiz |
+| Cumartesi | Mevsim, gastronomi ve İstanbul yaşamı |
+| Pazar | Haftanın değerlendirmesi ve gelecek hafta |
+
+## Kaynak ve onay
+- Kamuya açık her olgusal bilgi için gerçekten okunmuş, doğrulanmış URL ve tutarlı sayı numarası: `<a class="src" href="https://...">Kurum<span class="n">[N]</span></a>`. Sayı genelinde numaralar tek sıra; aynı kaynak aynı numara. Kaynak uydurma; doğrulanamadığını yaz. Tahmin/plan/öneri ile gerçekleşmiş olayı ayır.
+- Yalnızca bağlı TKTC/Cemiyet, Barış HP ve Hasan Barış Partal Gmail hesaplarından gelen mesleki haber adaylarını değerlendir. Kullanıcıya özel olarak gönderen kurum, tarih, konu ve önerilen bilgi özeti sun; her yeni e-posta haberi için açık onay iste. Onaysız bilgi, alıntı veya ek yayımlama. Diğer kamusal içerikle görevi zamanında tamamla.
+- Açıkça onaylanmış e-posta kaynakları kamuya açık bağlantı varsa o bağlantıyla, yoksa kurum, duyuru/belge niteliği ve tarihiyle kaynak gösterilir; `<span class="src">Kurum, tarih ve duyuru<span class="n">[N]</span></span>`. Özel adres, mesaj bağlantısı, erişim bilgisi, gizli yazışma veya belge paylaşma. İletiyi değiştirme, gönderme veya silme.
+- Önceden onaylanmış haber adaylarını yeni formatın ilgili günlerine dağıt; daha önce yayımlanan içeriği tekrar etme ve gelişmeleri güncelle. Kurum içi/gizli bilgilerin yayımlanmaya uygunluğunu ayrıca gözet.
+
+## Yayın
+1. Yeni sayı yalnızca `docs/yevmiye/YYYY-MM-DD.html`; listeye en başta `{"tarih":"YYYY-MM-DD","baslik":"D Ay YYYY, Gün","dosya":"yevmiye/YYYY-MM-DD.html","birlesik":true}` ekle. Önceki kayıtları ve `taslak:false` değerini koru.
+2. HTML etiket dengesi, bölüm kimlikleri, numaralı kaynaklar, tarih, tüm liste bağlantıları ve benzersiz kayıtları denetle. Statik sunucuda masaüstü ve mobilde yeni sayı, Gündem/Nostaljik/tema ve arşiv bağlantılarını test et; JS hatası olmamalı.
+3. `gorevler/YAYIN.md` usulüyle yalnızca ilgili dosyaları tek commit ve normal push ile yayımla; GitHub Pages dağıtımını ve canlı dosya/listenin eşleşmesini doğrula. Eski arşiv, haftalık listeler, CNAME, tasarım dosyaları değiştirilmez.
+4. Türkçe kısa bildirim: tarih, ana başlıklar, kaynak belirsizlikleri, varsa onay bekleyen e-posta haberleri, canlı adres. Yayın doğrulanmadıysa yayımlandı deme.

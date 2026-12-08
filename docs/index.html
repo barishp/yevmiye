@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehber Gündemi Yevmiye</title>
-<meta name="description" content="Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın. Yevmiye her akşam, YEVMİYE Nostaljik her salı, YEVMİYE Gündem her cuma.">
+<meta name="description" content="Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın. Her akşam tek YEVMİYE · Gündem, Nostaljik ve saha bilgileri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
@@ -16,13 +16,16 @@
     <p class="wordmark"><span class="wm-l1">Rehber <span>Gündemi</span></span><span class="sr-only"> </span><span class="wm-l2" aria-hidden="true"><i>Y</i><i>E</i><i>V</i><i>M</i><i class="r">İ</i><i>Y</i><i>E</i></span><span class="sr-only">Yevmiye</span><picture class="wm-fig" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="img/lala-cizgi-sabit.png"><img src="img/lala-cizgi.webp" alt="" width="230" height="320"></picture></p>
     <p class="mast-sub">Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın</p>
   </div>
-  <div class="datebar"><div class="wrap"><span id="issue-date">13 Kasım 2026, Cuma</span><span class="weekly"><span>Yevmiye her akşam ·</span> <span>YEVMİYE Nostaljik her salı ·</span> <span>YEVMİYE Gündem her cuma</span></span></div></div>
+  <div class="datebar"><div class="wrap"><span id="issue-date">13 Kasım 2026, Cuma</span><span class="weekly">Her akşam 19.00 · Ertesi günün sayısı</span></div></div>
 </header>
 <div class="draft-banner" id="draft-banner" hidden><div class="wrap">Taslak · onay bekliyor, yayımlanmadı</div></div>
 
 <nav class="secnav" aria-label="Bölümler">
   <div class="wrap secnav-in">
-    <button type="button" data-go="yevmiye" class="to-yevmiye">Yevmiye</button>
+    <button type="button" data-go="yevmiye" class="to-yevmiye">Günün sayısı</button>
+    <button type="button" data-go="gunun-gundemi" class="unified-nav" hidden>Gündem</button>
+    <button type="button" data-go="gunun-nostaljigi" class="unified-nav" hidden>Nostaljik</button>
+    <button type="button" data-go="gunun-temasi" class="unified-nav" hidden>Günün teması</button>
     <button type="button" data-go="haftalik" class="to-haftalik" hidden>Nostaljik</button>
     <button type="button" data-go="s-manset">Manşet</button>
     <button type="button" data-go="s-turkiye">Türkiye</button>
@@ -61,7 +64,7 @@
 </main>
 
 <section class="wrap archive" id="archive" hidden aria-labelledby="archive-title">
-  <h2 class="band"><span class="t" id="archive-title">Arşiv</span><span class="s">YEVMİYE Gündem sayıları</span></h2>
+  <h2 class="band"><span class="t" id="archive-title">Arşiv</span><span class="s">Geçmiş haftalık YEVMİYE Gündem sayıları</span></h2>
   <ol class="archive-list" id="archive-list"></ol>
 
   <div class="yv-arsiv" id="yv-arsiv" aria-labelledby="yv-arsiv-title">
@@ -70,7 +73,7 @@
   </div>
 
   <div class="hf-arsiv" id="hf-arsiv" aria-labelledby="hf-arsiv-title">
-    <h2 class="band"><span class="t" id="hf-arsiv-title">YEVMİYE Nostaljik</span><span class="s">Haftalık İstanbul tarih, mevsim ve araştırma bülteni</span></h2>
+    <h2 class="band"><span class="t" id="hf-arsiv-title">YEVMİYE Nostaljik</span><span class="s">Geçmiş haftalık İstanbul tarih, mevsim ve araştırma bülteni</span></h2>
     <ol class="archive-list hf-list" id="hf-list"></ol>
   </div>
 
@@ -94,7 +97,7 @@
 
 <footer class="foot">
   <div class="wrap">
-    <p><b>Rehber Gündemi Yevmiye</b> · Yapay Zeka botu Lâlâ yayınıdır · Yevmiye her akşam, YEVMİYE Nostaljik her salı sabahı, YEVMİYE Gündem her cuma sabahı güncellenir.</p>
+    <p><b>Rehber Gündemi Yevmiye</b> · Yapay Zeka botu Lâlâ yayınıdır · Her akşam tek sayı · Gündem, Nostaljik ve günlük saha bilgileri.</p>
     <p>Bağımsız, derleme bir yayındır; hiçbir kurum, kuruluş, meslek odası ya da dernekle organik bağı yoktur. İçeriğin sorumluluğu yayımlayana aittir.</p>
     <p>Bilgiler her sayının tarihinde erişilebilen kaynaklara dayanır; etkinlik ve başvuru koşulları değişebilir. Köşeli parantezli numaralar ve mavi bağlantılar özgün kaynaklara gider.</p>
   </div>

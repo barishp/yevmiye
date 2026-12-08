@@ -1,5 +1,7 @@
 # REHBER GÜNDEMİ YEVMİYE — TAM TALİMAT
 
+**Geçiş kararı · 8 Aralık 2026:** 9 Aralık akşamından (10 Aralık tarihli sayıyla) itibaren tek günlük yayın. Etkin görev `gorevler/yevmiye-birlesik.md` belgesidir; aşağıdaki geçmiş haftalık iş akışları yalnız editoryal referanstır. Yeni görev ve bu karar, eski ayrı sayı ve saat kurallarının yerine geçer. Editoryal doğruluk, onay ve gizlilik ilkeleri değişmez.
+
 *Güncelleme · 8 Aralık 2026. Yayın GitHub Pages’e taşındı; canlı adres https://yevmiye.barispartal.com/, kaynak `barishp/yevmiye` deposunun `main:docs/` dizinidir. Yayın usulü `gorevler/YAYIN.md` dosyasındadır. Önceki yayın kararları ve içerik standartları korunur.*
 
 *Önceki güncelleme · 27 Kasım 2026. Belge, yeni claude.ai hesabındaki gerçek duruma göre güncellendi: tek site, bu bilgisayarda çalışan üç zamanlanmış görev, yeni bölüm adları (YEVMİYE Nostaljik, YEVMİYE Gündem), bağımsız yayın kimliği, başlıktaki Lâlâ figürü ve dil penceresi. Eski hesabın adresleri ve görev kimlikleri çıkarıldı. 14 Kasım sürümü aynı klasörde `eski_surum_2026-11-14.md` adıyla duruyor. Değişikliklerin listesi bölüm 9’da, “27 Kasım 2026” başlığı altında. Barış’ın karar vermesi gereken noktalar bölüm 11’de.*
@@ -37,13 +39,19 @@
 
 ### 1.2 Yayın ailesi
 
-| Bölüm | Ne zaman | Kapsam | Okuma | Sitede yeri |
-|---|---|---|---|---|
-| **Yevmiye** | Her akşam 19.00; ertesi gün için | Günlük İstanbul rehber bülteni: takvim ve gökyüzü, saha (hava, deniz, ulaşım, kruvaziyer, müze, tören), ziyaretçilerle konuşulacaklar | 4–5 dk | Ön sayfada manşetin üstünde, sürmanşet |
-| **YEVMİYE Nostaljik** | Her salı 07.00; gelecek yedi gün (salı–pazartesi) | Haftalık İstanbul tarih, mevsim ve araştırma bülteni: Dünün İstanbulu, mevsimin dili ve balığı, Dosya | 12–15 dk | Ön sayfada Yevmiye’nin altında kutu |
-| **YEVMİYE Gündem** | Her cuma 07.00 | Türkiye’de ve dünyada rehberlik mesleğindeki gelişmeler (haber, karşılaştırma, takvim, analiz) | — | Ön sayfanın ana gövdesi (manşet ve bölümler) |
+**Tek günlük YEVMİYE**: Her akşam ertesi günün tarihini taşıyan tek sayı, hedef 19.00 (İstanbul). Gündem ve Nostaljik adları günlük sayıda bölüm kimliği olarak korunur. 16.43’te başlayan tek görev araştırma ve üretim yapar. Günlük takvim/gökyüzü, Gündem, Nostaljik, günün teması, saha bilgileri, ziyaretçilerle sohbet ve kaynaklar aynı sayıda yer alır. Eski haftalık sayılar arşivde korunur.
 
-**Yayın düzeni (8 Aralık 2026):** Herkese açık ayrı bir taslak sitesi yok. Görevlerin onay düzeni 1.4’e tabidir; yeni yayın yeri GitHub Pages’tir (bkz. 1.4 ve 11). YEVMİYE Nostaljik, Gündem’e **ektir**; onun yerini tutmaz.
+| Sayı günü | Esnek editoryal tema |
+|---|---|
+| Pazartesi | Türkiye’de rehberlik gündemi |
+| Salı | İstanbul tarihi ve kültürü |
+| Çarşamba | Dünyada rehberlik |
+| Perşembe | Teknoloji, yapay zekâ ve sürdürülebilirlik |
+| Cuma | Meslek mevzuatı ve analiz |
+| Cumartesi | Mevsim, gastronomi ve İstanbul yaşamı |
+| Pazar | Haftanın değerlendirmesi ve gelecek hafta |
+
+Önemli gelişmeler tema gününü beklemez. İlk birleşik sayı 10 Aralık 2026'dır. Ayrıntılar: `gorevler/yevmiye-birlesik.md`.
 
 ### 1.3 Sabit yayın kimliği
 
@@ -226,7 +234,7 @@ Kütüphanedeki **“Dünya Rehberlik Haber Ajansı – Takip Edilecek Kaynaklar
   - **Alt satır:** “YEVMİYE”, safran şeridin içinde lacivert harflerle. Boyutu üst satırın 7/6’sıdır. Harfler şerit boyunca iki yana yaslanır; şerit üst satırla aynı genişliktedir. **İ harfi kırmızıdır** (bayrak kırmızısı `#E30A17`, noktası dahil). Kırmızı başka yerde kullanılmaz.
 - Boyutlar: sitede üst satır `clamp(26.4px, 5.4vw, 50.4px)` (masaüstünde 50 px, telefonda 26 px), alt satır 59 px / 31 px; PDF’te 30 pt ve 35 pt.
 - Altında açık mavi (`#D7E5F7`) Inter alt satır: “Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın”.
-- İnce mavi (`#4A79B8`) bir çizginin altında, ortalanmış ve aralıklı büyük harflerle tarih (ör. “20 KASIM 2026, CUMA”). Sitede yanında: “Yevmiye her akşam · YEVMİYE Nostaljik her salı · YEVMİYE Gündem her cuma”.
+- İnce mavi (`#4A79B8`) bir çizginin altında, ortalanmış ve aralıklı büyük harflerle tarih (ör. “20 KASIM 2026, CUMA”). Sitede yanında: “Her akşam 19.00 · Ertesi günün sayısı”.
 - Bandın hemen altında safran şerit (sitede 6 px, PDF’te 2,6 mm).
 - Başlığa “AI” ya da başka bir yazı eklenmez.
 - **Lâlâ figürü:** Sitede başlık yazısının hemen sağında hareketli bir Lâlâ çizimi bulunur. Bu bir logo değil, yayının maskotudur.
@@ -338,6 +346,8 @@ Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bul
 
 ### 5.3 Kabuğun yapısı ve görünümler
 
+**Yeni düzen (10 Aralık 2026 itibarıyla):** `yevmiye/liste.json` içindeki yeni günlük kayıtta `"birlesik": true` bulunur. Bu sayı açılışta tek başına gösterilir; Gündem, Nostaljik ve Günün teması aynı HTML parçasındadır. Eski haftalık Gündem ve Nostaljik sayıları arşivde ve eski adreslerinde erişilebilir kalır. Aşağıdaki eski düzen geçmiş sayıların görünümünü açıklar.
+
 Ön sayfa yukarıdan aşağıya:
 1. Başlık bandı (bkz. 3.1) ve tarih şeridi.
 2. Taslak bandı (herhangi bir `liste.json` dosyasında `"taslak": true` varsa).
@@ -409,7 +419,7 @@ Kabuk tek renkli (açık) temadır, telefon ve masaüstüne uyar, tarayıcı dep
 
 İkon beyaz dairenin içine (yaklaşık x 15–85, y 11–81) basit çizgilerle çizilir: kontur `#0E1C38`, kalınlık 2,6; vurgu renkleri `#1E5AA8` ve `#F2A900`.
 
-### 5.7 YEVMİYE Gündem iş akışı (her cuma)
+### 5.7 YEVMİYE Gündem iş akışı (eski haftalık düzen; editoryal referans)
 
 1. Bu belgeyi oku. Sitenin `sayilar/liste.json` dosyasını ve en yeni sayı dosyasını oku. En yeni sayıyı biçim şablonu olarak kullan.
 2. Önceki sayının İzleme listesini kontrol et.
@@ -564,7 +574,7 @@ HTML parçasıdır; `<script>` içermez. Şablon olarak en yeni gün kullanılı
 - Kaynaklar `<a class="src" href="URL">Kurum/Yayın<span class="n">[n]</span></a>` biçimindedir. Yaprakta yalnızca Hicrî kaynak için `<a class="ref">[1]</a>` kullanılır. Numaralar parça içinde sırayla ilerler; aynı kaynak tekrar kullanıldığında aynı numarayı alır.
 - Sitede başlangıçta yalnızca saha maddelerinin özetleri görünür; yalnızca en yeni gün sürmanşettedir, önceki günler arşivdedir.
 
-### 6.4 Günlük iş akışı (her akşam)
+### 6.4 Günlük iş akışı (eski günlük biçim; birleşik görevle birlikte editoryal referans)
 
 1. **Hazırlık:** Ertesi gün için araştırma yapılır ve parça yazılır. PDF istenmişse aynı metinden basılır.
 2. **Kontrol:** “TÜREB” geçmediği, bağlantıların `https` ile başladığı, etiketlerin dengeli olduğu denetlenir. Önceki sayıda düzeltilmesi gereken bir bilgi varsa yeni sayıda açıkça düzeltilir. PDF varsa sayfa sayısı, alt bilgiye taşma ve yedek yazı tipi kontrol edilir.
@@ -646,7 +656,7 @@ Her madde:
 - Hafta iki aya yayılıyorsa `hf-range` “29–5”, `hf-month` “Aralık 2026 – Ocak 2027” biçiminde yazılır.
 - Ön sayfadaki kısa görünüm `h3` ve `h5` başlıklarından kabuk tarafından kurulur; başlıklar kısa ve bilgi verici tutulur.
 
-### 7.4 İş akışı (her salı)
+### 7.4 İş akışı (eski haftalık düzen; editoryal referans)
 
 1. Siteden `haftalik/liste.json`’u ve en yeni Nostaljik sayısını oku. En yeni sayıyı biçim şablonu olarak kullan.
 2. Araştırmayı yap; yayımlamadan önce tarihleri, yerleri ve kaynakları yeniden kontrol et.
@@ -659,18 +669,15 @@ Her madde:
 
 ## 8. OTOMATİK GÖREVLER
 
-**Yeni yayın düzeni (8 Aralık 2026).** Görevlerin talimatları `barishp/yevmiye` deposundadır. Codex üzerinden GitHub Pages’e yayın yapılabildiği doğrulanmıştır. Otomatik görevler için GitHub yazma yetkisi gerekir. Codex’te zamanlanmış görevlerin kurulması ve eski Claude görevlerinin durdurulması ayrıca doğrulanmalıdır; bu belge tek başına görevleri etkinleştirmez.
+**Etkin düzen (9 Aralık 2026 akşamından itibaren):** Tek otomatik görev `gorevler/yevmiye-birlesik.md` dosyasını izler.
 
-| Görev | Çalışma (İstanbul saati) | Talimat dosyası |
+| Görev | Çalışma (İstanbul saati) | Talimat |
 |---|---|---|
-| Yevmiye günlük sayı | her gün 16.43; ertesi günün sayısı, en geç 18.00 | `gorevler/yevmiye-gunluk.md` |
-| YEVMİYE Nostaljik haftalık sayı | salı 05.43 | `gorevler/nostaljik-sali.md` |
-| YEVMİYE Gündem haftalık sayı | cuma 05.13 | `gorevler/gundem-cuma.md` |
+| Tek günlük YEVMİYE | Her gün 16.43; hedef en geç 19.00 yayın, ertesi günün sayısı | `gorevler/yevmiye-birlesik.md` |
 
-- Her çalıştırmada güncel ana belge, ilgili görev ve `gorevler/YAYIN.md` okunur. Önce hedef tarihin listede bulunup bulunmadığı kontrol edilir; varsa sayı tekrar yayımlanmaz.
-- 27 Kasım 2026’da kurulmuş eski Claude bulut ve yerel görevleri tarihsel yayın düzenine aittir; yeni yayın için Artifact’e yazılmaz. Eski görevlerin durumu doğrulanmadan çalışıyor veya kapatılmış kabul edilmez.
-- Görevlerin içerik ve saat kuralları değişmez; onay usulü 1.4’e, yayın adımları `gorevler/YAYIN.md`’ye tabidir.
-- Yayının adı, tasarımı ya da iş akışı değişirse üç görevin talimatı da güncellenir.
+- Eski ayrı salı 05.43 Nostaljik ve cuma 05.13 Gündem görevleri durdurulur; günlük görev birleşik göreve dönüştürülür. Geçmiş görev belgeleri yalnız içerik standardı ve arşiv başvurusu olarak korunur.
+- Her çalıştırmada güncel ana belge, birleşik görev dosyası ve ortak yayın usulü okunur. Hedef tarih zaten listede varsa dur.
+- E-posta onayları, kaynak doğruluğu ve gizlilik kuralları aynen geçerlidir. Yayın GitHub Pages üzerinden doğrulanır; Claude Artifact'e yazılmaz.
 
 ---
 
@@ -720,6 +727,11 @@ Her madde:
 
 ---
 
+**8 Aralık 2026 — tek günlük yayın kararı**
+- Barış tek günlük modele geçişi onayladı; 10 Aralık tarihinden itibaren tek sayı, hedef 19.00. Eski sayılar ve kaynak/onay ilkeleri korunur.
+
+---
+
 ## 10. PROJE TALİMAT ALANI İÇİN KISA METİN
 
 Projenin özel talimat alanına şu metin yapıştırılır:
@@ -732,7 +744,7 @@ Codex çalışma alanında kaynak depo `barishp/yevmiye` kullanılır. Aşağıd
 REHBER GÜNDEMİ YEVMİYE — PROJE TALİMATI
 Kullanıcı Barış'tır. Her zaman Türkçe yanıt ver.
 Site: https://yevmiye.barispartal.com/; GitHub Pages kaynağı barishp/yevmiye deposunun main dalındaki docs/ dizinidir. gorevler/YAYIN.md usulüne göre oku, commit et, push yap ve canlı yayını doğrula.
-Her işten önce projedeki Rehber_Gundemi_Yevmiye_Tam_Talimat.md belgesini oku ve uygula.
+Her işten önce projedeki Rehber_Gundemi_Yevmiye_Tam_Talimat.md belgesini oku ve uygula. Etkin yayın görevi: gorevler/yevmiye-birlesik.md; tek günlük sayıyı 19.00 hedefiyle yayımla.
 Bir sayıya ekleme ya da düzeltme istendiğinde: siteyi oku, yalnızca ilgili sayının dosyasını (ve gerekirse liste.json'u) değiştir, yayımla. Tasarım dosyalarına (index.html, css, js, img) Barış açıkça istemeden dokunma.
 Barış'ın adı ve kişisel e-postası künyede yer almaz; yayını yapay zekâ robotu Lâlâ hazırlar.
 ```
