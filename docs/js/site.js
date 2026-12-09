@@ -288,6 +288,7 @@
     yvSection.hidden = false;
     getText(g.dosya).then(function (html) {
       yvBox.innerHTML = html;
+      yvBox.querySelectorAll(".yv-credit").forEach(function(el){el.remove();});
       yv.current = g.tarih;
       renderYvArch();
       yvSection.classList.toggle("yv-eski", g.tarih !== list[0].tarih);

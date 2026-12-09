@@ -1,5 +1,5 @@
 /* Rehber Gündemi Yevmiye · dil penceresi
-   Tarayıcı dili Türkçe olmayan okura, siteyi kendi dilinde okumak isteyip istemediğini kendi dilinde sorar.
+   Sayfa altındaki dil seçeneği, okurun tercih ettiği dilde okumayı sağlar.
    Çeviriyi tarayıcının yerleşik çevirmeni (Translator API, cihaz üzerinde) yapar; desteklemeyen tarayıcıda
    okura tarayıcısının çeviri özelliğini önerir. Özgün metin değişmez; "Türkçe" düğmesi her şeyi geri alır. */
 (function () {
@@ -65,9 +65,9 @@
   // ---------- Stil ----------
   var css = document.createElement("style");
   css.textContent =
-    ".ydil-yuzen{position:fixed;left:16px;bottom:16px;z-index:9998;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:999px;background:#0E1C38;color:#fff;font:600 14px/1 Inter,'Helvetica Neue',Arial,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(14,28,56,.3)}" +
-    ".ydil-yuzen:hover,.ydil-yuzen:focus-visible{background:#1E5AA8}" +
-    ".ydil{position:fixed;right:20px;bottom:20px;z-index:9999;width:360px;max-width:calc(100vw - 24px);background:#fff;color:#1C2430;border-top:4px solid #F2A900;border-radius:8px;box-shadow:0 12px 40px rgba(14,28,56,.28);padding:22px 22px 16px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;box-sizing:border-box}" +
+    ".ydil-yuzen{position:static;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:999px;background:#fff;color:#0E1C38;font:600 14px/1 Inter,'Helvetica Neue',Arial,sans-serif;cursor:pointer;box-shadow:none}" +
+    ".ydil-yuzen:hover,.ydil-yuzen:focus-visible{background:#DCE8F6}" +
+    ".ydil{position:relative;margin:12px 0 0;width:360px;max-width:100%;background:#fff;color:#1C2430;border-top:4px solid #F2A900;border-radius:8px;box-shadow:0 12px 40px rgba(14,28,56,.28);padding:22px 22px 16px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;box-sizing:border-box}" +
     ".ydil *{box-sizing:border-box}" +
     ".ydil-q{font-family:Lora,Georgia,serif;font-size:20px;line-height:1.3;font-weight:700;color:#0E1C38;margin:0 30px 14px 0}" +
     ".ydil[dir=rtl] .ydil-q{margin:0 0 14px 30px;font-family:Inter,Arial,sans-serif}" +
@@ -86,7 +86,7 @@
     ".ydil-hayir:hover,.ydil-hayir:focus-visible{border-color:#0E1C38}" +
     ".ydil-not{font-size:12.5px;line-height:1.45;color:#4E5A68;margin:12px 0 0}" +
     ".ydil-uyari{font-size:14px;line-height:1.45;color:#8A5E00;background:#FFF5DC;border-radius:6px;padding:10px 12px;margin:0 0 12px}" +
-    "@media (max-width:600px){.ydil{left:12px;right:12px;bottom:12px;width:auto;max-width:none}.ydil-yuzen{left:12px;bottom:12px}}" +
+    "@media (max-width:600px){.ydil{width:100%;max-width:100%}}" +
     "@media print{.ydil,.ydil-yuzen{display:none!important}}";
   document.head.appendChild(css);
 
@@ -191,7 +191,7 @@
     var sec = "";
     for (var i = 0; i < DILLER.length; i++) sec += '<option value="' + DILLER[i][0] + '"' + (DILLER[i][0] === secili ? " selected" : "") + ">" + DILLER[i][1] + "</option>";
     kutu.innerHTML = '<button type="button" class="ydil-x"><span aria-hidden="true">×</span></button><p class="ydil-q" id="ydil-q"></p><p class="ydil-uyari" hidden></p><label class="ydil-etiket"><span class="ydil-o"></span><select>' + sec + '</select></label><div class="ydil-dugmeler"><button type="button" class="ydil-evet"></button><button type="button" class="ydil-hayir"></button></div><p class="ydil-not"></p>';
-    document.body.appendChild(kutu);
+    document.getElementById("dil-alani").appendChild(kutu);
     var s = kutu.querySelector("select"), evet = kutu.querySelector(".ydil-evet"), uyari = kutu.querySelector(".ydil-uyari");
     var aktifMetin = metinDili;
     function yazdir(m) {
@@ -241,7 +241,7 @@
       yuzen.setAttribute("aria-label", "Türkçe (orijinal)");
       yuzen.title = "Türkçe (orijinal)";
     } else {
-      yuzen.innerHTML = GLOBE;
+      yuzen.innerHTML = GLOBE + "<span>Siteyi hangi dilde okumak istersiniz? · Language</span>";
       yuzen.setAttribute("aria-label", "Dil · Language");
       yuzen.title = "Dil · Language";
     }
@@ -252,7 +252,7 @@
     else ac(tarayici, tarayici, true);
   });
   dugme();
-  document.body.appendChild(yuzen);
+  document.getElementById("dil-alani").appendChild(yuzen);
 
   // ---------- Açılış ----------
   var karar = oku();
@@ -260,9 +260,7 @@
     var dil = karar.slice(6);
     Translator.availability({ sourceLanguage: "tr", targetLanguage: API[dil] || dil }).then(function (d) {
       if (d === "available") baslat(dil).catch(function () {});
-      else ac(T[dil] ? dil : "en", dil, false);
+      else yaz("hayir");
     }).catch(function () {});
-  } else if (!karar && tarayici !== "tr") {
-    setTimeout(function () { ac(T[tarayici] ? tarayici : "en", varMi(tarayici) ? tarayici : "en", false); }, 1200);
   }
 })();

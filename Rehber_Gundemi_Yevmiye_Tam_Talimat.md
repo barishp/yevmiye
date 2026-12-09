@@ -57,12 +57,12 @@
 
 - Yayın adı her yerde **Rehber Gündemi Yevmiye** olarak geçer. Başlıkta iki satır hâlinde yazılır: üstte “Rehber Gündemi”, altta safran şerit içinde “YEVMİYE” (bkz. bölüm 3).
 - 2010–2023 arşivinden söz ederken o dönemin adı, “Rehber Gündemi”, kullanılır. 13 Kasım 2026 sayısının künyesi de çıktığı günkü adla kalır.
-- Başlık bandının alt satırı: **Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın**
+- Başlık bandının alt satırı: **Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın**
 - Başlık bandında yalnızca tarih bulunur. Sayı numarası, “Araştırma tarihi” ibaresi, logo, dernek adı satırı ya da “AI” gibi bir ek yer almaz.
 - Yayımlayanın adı ve iletişim bilgisi yalnızca künyede yer alır.
 - Birlik adı her zaman **TUREB** olarak yazılır (“TÜREB” değil).
 - Lâlâ ibaresi (sitede bugün kullanılan biçim):
-  - Yevmiye: “Günlük İstanbul rehber bülteni · Profesyonel rehberler için yapay zekâ botu Lâlâ tarafından hazırlanmıştır.”
+  - Günlük Yevmiye içinde ayrıca Lâlâ kredi satırı gösterilmez; yayın tanımı logo altındadır. (9 Aralık 2026)
   - YEVMİYE Nostaljik: “Haftalık İstanbul tarih, mevsim ve araştırma bülteni · Profesyonel rehberler için yapay zekâ botu Lâlâ tarafından hazırlanmıştır.”
   - Alt bilgi: “Rehber Gündemi Yevmiye · Yapay Zeka botu Lâlâ yayınıdır · …”
   - Eski ibare (“Cemiyet rehberleri için yapay zekâ botumuz Lâlâ…”) Barış’ın 6.1’deki özgün metninde durur. O metin değiştirilmez, ama sitede yeni ibare kullanılır.
@@ -233,7 +233,7 @@ Kütüphanedeki **“Dünya Rehberlik Haber Ajansı – Takip Edilecek Kaynaklar
   - **Üst satır:** “Rehber” beyaz, “Gündemi” safran (`#F2A900`).
   - **Alt satır:** “YEVMİYE”, safran şeridin içinde lacivert harflerle. Boyutu üst satırın 7/6’sıdır. Harfler şerit boyunca iki yana yaslanır; şerit üst satırla aynı genişliktedir. **İ harfi kırmızıdır** (bayrak kırmızısı `#E30A17`, noktası dahil). Kırmızı başka yerde kullanılmaz.
 - Boyutlar: sitede üst satır `clamp(26.4px, 5.4vw, 50.4px)` (masaüstünde 50 px, telefonda 26 px), alt satır 59 px / 31 px; PDF’te 30 pt ve 35 pt.
-- Altında açık mavi (`#D7E5F7`) Inter alt satır: “Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın”.
+- Altında açık mavi (`#D7E5F7`) Inter alt satır: “Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın”.
 - İnce mavi (`#4A79B8`) bir çizginin altında, ortalanmış ve aralıklı büyük harflerle tarih (ör. “20 KASIM 2026, CUMA”). Sitede yanında: “Her akşam 19.00 · Ertesi günün sayısı”.
 - Bandın hemen altında safran şerit (sitede 6 px, PDF’te 2,6 mm).
 - Başlığa “AI” ya da başka bir yazı eklenmez.
@@ -331,7 +331,8 @@ Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bul
 | Dosya | İçerik | Kim değiştirir |
 |---|---|---|
 | `index.html`, `css/site.css`, `js/site.js` | Kabuk | Yalnızca Barış’ın açıkça istediği tasarım değişikliklerinde |
-| `js/dil.js` | Dil penceresi: tarayıcı dili Türkçe olmayan okura siteyi kendi dilinde okumak isteyip istemediğini sorar; çeviriyi tarayıcının cihaz üzerindeki çevirmeni yapar, özgün metin değişmez, “Türkçe” düğmesi geri alır (30 dil) | Kabuk gibi |
+| `js/dil.js` | Dil seçeneği sayfanın altında, kullanıcı isteğiyle açılır; çeviriyi tarayıcının cihaz üzerindeki çevirmeni yapar, özgün metin değişmez, “Türkçe” düğmesi geri alır (30 dil) | Kabuk gibi |
+| `js/lala.js` | Lâlâ’ya Sor; yayımlanmış içerik ve arşiv araması, tarihli alıntılar ve bağlantılar | Kabuk gibi |
 | `img/lala-cizgi.webp`, `img/lala-cizgi-sabit.png` | Başlıktaki Lâlâ figürü (bkz. 3.1) | Kabuk gibi |
 | `img/feg-porto/…` | 20 Kasım Gündem’inde kullanılan FEG Porto fotoğrafları | Dokunulmaz |
 | `sayilar/liste.json` | `{"taslak": bool, "sayilar": [{"tarih": "YYYY-AA-GG", "baslik": "20 Kasım 2026, Cuma", "manset": "…", "dosya": "sayilar/YYYY-AA-GG.html"}, …]}` — en yeni başta | Cuma görevi |
@@ -358,7 +359,8 @@ Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bul
 7. Sayılar arası gezinme (“← Önceki sayı”, “Sonraki sayı →”, “Bütün sayılar →”).
 8. Arşiv görünümü (`section#archive`): YEVMİYE Gündem sayıları listesi; Yevmiye listesi (`#yv-arsiv`); YEVMİYE Nostaljik listesi (`#hf-arsiv`, dosya konusuyla); Eski Rehber Gündemi (yıllara göre açılır kapanır listeler, arama kutusu, “Bütün yılları aç/kapat”, arşiv notu; başlıklar Wayback Machine kayıtlarına gider).
 9. Alt bilgi (27 Kasım 2026’daki metin): “**Rehber Gündemi Yevmiye** · Yapay Zeka botu Lâlâ yayınıdır · Yevmiye her akşam, YEVMİYE Nostaljik her salı sabahı, YEVMİYE Gündem her cuma sabahı güncellenir.” Ardından bağımsızlık notu (“Bağımsız, derleme bir yayındır; hiçbir kurum, kuruluş, meslek odası ya da dernekle organik bağı yoktur. İçeriğin sorumluluğu yayımlayana aittir.”) ve kaynak notu gelir.
-10. Dil penceresi (`js/dil.js`): yalnızca tarayıcı dili Türkçe olmayan okura görünür.
+10. Dil seçeneği (`js/dil.js`): sayfanın altında, tüm okurlara görünür; kullanıcı seçince açılır.
+11. Lâlâ’ya Sor (`js/lala.js`): başlıkta logonun yanında, mobilde altında; yayımlanmış günlük ve eski haftalık sayıları, eski arşivin başlık kayıtlarını kaynak bağlantıları ve tarihleriyle tarar. İlk sürüm cihaz üzerinde metin eşleştirmesidir; yeni yanıt uydurmaz, dış servise soru göndermez.
 
 Kutu düğmelerinin metinleri: “Yevmiye’nin tamamını oku · 4–5 dk”, “YEVMİYE Nostaljik’in tamamını oku · 12–15 dk”; arşiv bağlantıları “Yevmiye arşivi →” ve “Nostaljik arşivi →”.
 
@@ -554,7 +556,7 @@ HTML parçasıdır; `<script>` içermez. Şablon olarak en yeni gün kullanılı
 - `<article class="yv" data-tarih="YYYY-AA-GG">`
   - `<div class="yv-leaf">` takvim yaprağı: `yv-label`, `yv-day`, `yv-when` (`yv-month` ile `yv-wd`), `<dl class="yv-cal">` (Rûmî, Hicrî, İbrânî).
   - `<div class="yv-body">` sırayla:
-    - `yv-credit`: Lâlâ ibaresi (“Günlük İstanbul rehber bülteni · Profesyonel rehberler için yapay zekâ botu Lâlâ tarafından hazırlanmıştır.”).
+    - `yv-credit` artık yeni sayılara eklenmez; logo altı yayın tanımı kullanılır. Eski sayılarda bulunan öğe yalnız görünümde kaldırılır.
     - `yv-intro`: Saatli Maarif havasında giriş paragrafı.
     - `<ul class="yv-sky">`: gün doğumu, gün batımı, gündüz süresi, Güneş burcu, Ay. Burada aylık ortalama tablolara kaynak verilmez.
     - `<h3 class="yv-h">Denizden, havadan — bugünün sahası</h3>`

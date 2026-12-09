@@ -13,8 +13,21 @@
 <body>
 <header class="mast">
   <div class="wrap mast-in">
+    <div class="mast-brand">
     <p class="wordmark"><span class="wm-l1">Rehber <span>Gündemi</span></span><span class="sr-only"> </span><span class="wm-l2" aria-hidden="true"><i>Y</i><i>E</i><i>V</i><i>M</i><i class="r">İ</i><i>Y</i><i>E</i></span><span class="sr-only">Yevmiye</span><picture class="wm-fig" aria-hidden="true"><source media="(prefers-reduced-motion: reduce)" srcset="img/lala-cizgi-sabit.png"><img src="img/lala-cizgi.webp" alt="" width="230" height="320"></picture></p>
-    <p class="mast-sub">Türkiye’de ve dünyada rehberlikte gelişmeler · kaynaklı mesleki yayın</p>
+    <p class="mast-sub">Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın</p>
+    </div>
+    <section class="lala-ask" aria-labelledby="lala-heading">
+      <h2 id="lala-heading">Lâlâ’ya Sor</h2>
+      <p>Mesleğinizle ilgili ne öğrenmek istersiniz?</p>
+      <form id="lala-form" role="search">
+        <label class="sr-only" for="lala-query">Sorunuz</label>
+        <div class="lala-input"><input id="lala-query" type="search" placeholder="Örn. 2027 rehber taban ücreti" required maxlength="180"><button type="submit">Sor</button></div>
+      </form>
+      <p class="lala-note">Güncel sayılarda ve arşivde kaynaklı arama.</p>
+      <div class="lala-examples" aria-label="Örnek sorular"><button type="button" data-lala="Çalışma kartı">Çalışma kartı</button><button type="button" data-lala="Müze ziyaret koşulları">Müzeler</button><button type="button" data-lala="Ayasofya">Ayasofya</button></div>
+      <div id="lala-results" class="lala-results" aria-live="polite" hidden></div>
+    </section>
   </div>
   <div class="datebar"><div class="wrap"><span id="issue-date">13 Kasım 2026, Cuma</span><span class="weekly">Her akşam 19.00 · Ertesi günün sayısı</span></div></div>
 </header>
@@ -99,10 +112,12 @@
   <div class="wrap">
     <p><b>Rehber Gündemi Yevmiye</b> · Yapay Zeka botu Lâlâ yayınıdır · Her akşam tek sayı · Gündem, Nostaljik ve günlük saha bilgileri.</p>
     <p>Bağımsız, derleme bir yayındır; hiçbir kurum, kuruluş, meslek odası ya da dernekle organik bağı yoktur. İçeriğin sorumluluğu yayımlayana aittir.</p>
+    <div id="dil-alani" class="footer-language" aria-label="Dil seçeneği"></div>
     <p>Bilgiler her sayının tarihinde erişilebilen kaynaklara dayanır; etkinlik ve başvuru koşulları değişebilir. Köşeli parantezli numaralar ve mavi bağlantılar özgün kaynaklara gider.</p>
   </div>
 </footer>
 <script src="js/site.js"></script>
 <script src="js/dil.js"></script>
+<script src="js/lala.js"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 - Güncel `main:docs/yevmiye/liste.json` ve son iki günlük sayıyı, gerekirse eski Gündem ve Nostaljik sayılarının izleme konularını oku. Hedef tarih zaten varsa dur, tekrar sayı üretme.
 
 ## Günlük iskelet
-- Mevcut `<article class="yv" data-tarih="YYYY-MM-DD">` yapısı, Lâlâ ibaresi, takvim yaprağı ve astronomik hesap/çapraz kontrol (Skyfield DE421 + PyEphem, Diyanet ve İbrânî takvim) korunur.
+- Mevcut `<article class="yv" data-tarih="YYYY-MM-DD">` yapısı, takvim yaprağı ve astronomik hesap/çapraz kontrol (Skyfield DE421 + PyEphem, Diyanet ve İbrânî takvim) korunur. Günlük sayıda `yv-credit` veya ayrı Lâlâ kredi satırı eklenmez; logo altındaki yeni yayın tanımı Lâlâ’yı belirtir.
 - Giriş ve gökyüzünün ardından **YEVMİYE Gündem**: `<section class="birlesik-kose" id="gunun-gundemi" aria-labelledby="gundem-baslik">`. Bölüm içinde `p.birlesik-etiket`, `h2#gundem-baslik`, her haber için `div.birlesik-kart`, `span.birlesik-rozet` (konu), `h3` başlık, kısa kaynaklı metin ve rehbere etkisi. 2–4 güncel haber; yoksa açıkça belirt, uydurma.
 - **YEVMİYE Nostaljik**: `section.birlesik-kose#gunun-nostaljigi` içinde `h2#nostaljik-baslik`, bir kısa tarih/kültür, meslek tarihi ya da mevsim yazısı; somut tarih, yer ve doğrulanmış kaynak. Daha uzun dosyaları ardışık günlere böl; aynı konuyu gereksiz tekrarlama.
 - **Günün teması**: `section.birlesik-kose.birlesik-tema#gunun-temasi` içinde günün niteliğine uygun kısa dosya veya değerlendirme; Gündem/Nostaljik haberini tekrarlamak yerine tamamla.
