@@ -292,7 +292,7 @@
       yv.current = g.tarih;
       renderYvArch();
       yvSection.classList.toggle("yv-eski", g.tarih !== list[0].tarih);
-      setYvOpen(g.tarih !== list[0].tarih);
+      setYvOpen(!!g.birlesik || g.tarih !== list[0].tarih);
       if (scrollTo) jump("yevmiye");
     }).catch(function () {
       yvBox.innerHTML = '<p class="error">Yevmiye yüklenemedi.</p>';

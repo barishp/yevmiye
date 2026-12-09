@@ -401,6 +401,25 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 .birlesik-rozet { font:700 12px var(--ui); color:var(--ink-2); }
 .birlesik-tema { background:#fff; border:1px solid #e7ddc7; padding:14px; }
 
+/* Tek sayıda üç ayrı yayın kimliği; eski arşiv sayfaları etkilenmez. */
+.yv-birlesik { background:#fff; grid-template-columns:minmax(0,1fr); }
+@media(min-width:820px) { .yv-birlesik .yv-leaf { grid-template-columns:auto minmax(0,1fr) minmax(240px,1fr); grid-template-areas:"label label cal" "day when cal"; text-align:left; border-right:0; border-bottom:1px dashed #DCC27E; align-content:center; } .yv-birlesik .yv-cal { border-top:0; border-left:1px solid #E6CF8F; padding:0 0 0 18px; margin:0; } .yv-birlesik .yv-cal div { flex-direction:row; align-items:baseline; gap:8px; } }
+.yv-birlesik .yv-body { padding:16px 18px; }
+.birlesik-gun-baslik { background:var(--saffron); color:var(--night); margin:0 0 16px; padding:13px 16px; border-left:6px solid var(--night); }
+.birlesik-gun-baslik h2 { font:800 clamp(22px,4vw,34px)/1.15 var(--ui); letter-spacing:.045em; margin:0; }
+.birlesik-gun-baslik p { font:600 13px/1.5 var(--ui); margin:4px 0 0; }
+#gunun-gundemi,#gunun-nostaljigi { padding:0 0 16px; margin:30px 0 24px; border:0; }
+#gunun-gundemi > .birlesik-etiket,#gunun-nostaljigi > .birlesik-etiket { display:block; padding:15px 16px; margin:0 0 16px; font:800 clamp(20px,3.5vw,29px)/1.2 var(--ui); letter-spacing:.035em; overflow-wrap:break-word; }
+#gunun-gundemi > .birlesik-etiket { background:var(--night); color:#fff; border-left:6px solid var(--saffron); }
+#gunun-nostaljigi > .birlesik-etiket { background:#DCE8F6; color:var(--night); border-left:6px solid #1E5AA8; }
+#gunun-gundemi .birlesik-kart { border-color:#D5DDE6; border-left:4px solid #1E5AA8; margin:0 0 12px; }
+#gunun-gundemi .birlesik-kart:first-of-type { border-left:4px solid var(--saffron); }
+#gunun-nostaljigi { background:#F1F6FC; }
+#gunun-nostaljigi > h2,#gunun-nostaljigi > p:not(.birlesik-etiket) { margin-left:16px; margin-right:16px; }
+.secnav button[data-go="gunun-gundemi"] { background:var(--night); color:#fff; border-color:var(--night); }
+.secnav button[data-go="gunun-nostaljigi"] { background:#DCE8F6; color:var(--night); border-color:#A8C4E3; }
+@media(max-width:480px) { .yv-birlesik .yv-body { padding:12px; } .birlesik-gun-baslik, #gunun-gundemi > .birlesik-etiket,#gunun-nostaljigi > .birlesik-etiket { padding:12px; } }
+
 /* Başlıkta Lâlâ’ya Sor; dil seçeneği sayfanın altında. */
 .mast .mast-in { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,420px); gap: 24px; align-items: start; }
 .mast-brand { min-width: 0; }

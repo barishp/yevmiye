@@ -39,7 +39,7 @@
 
 ### 1.2 Yayın ailesi
 
-**Tek günlük YEVMİYE**: Her akşam ertesi günün tarihini taşıyan tek sayı, hedef 19.00 (İstanbul). Gündem ve Nostaljik adları günlük sayıda bölüm kimliği olarak korunur. 16.43’te başlayan tek görev araştırma ve üretim yapar. Günlük takvim/gökyüzü, bugünün sahası, Gündem, Nostaljik, günün teması, ziyaretçilerle sohbet ve kaynaklar bu sırayla aynı sayıda yer alır. Saha bilgileri sayfanın üstünde, gökyüzünün hemen ardından gösterilir. Eski haftalık sayılar arşivde korunur.
+**Tek günlük YEVMİYE**: Her akşam ertesi günün tarihini taşıyan tek sayı, hedef 19.00 (İstanbul). Gündem ve Nostaljik adları günlük sayıda bölüm kimliği olarak korunur. 16.43’te başlayan tek görev araştırma ve üretim yapar. Günlük takvim/gökyüzü, bugünün sahası, Gündem, Nostaljik, günün teması, ziyaretçilerle sohbet ve kaynaklar bu sırayla aynı sayıda yer alır. Saha bilgileri sayfanın üstünde, gökyüzünün hemen ardından gösterilir. Tek sayı içinde üç yayın kimliği belirgin tam genişlikte bantlarla korunur: YEVMİYE safran, YEVMİYE GÜNDEM lacivert ve YEVMİYE NOSTALJİK açık mavi. Menüde üçüne doğrudan erişilir. Eski haftalık araştırmaların konu çeşitliliği günlük bölümlere dağıtılır. Eski haftalık sayılar arşivde korunur.
 
 | Sayı günü | Esnek editoryal tema |
 |---|---|
