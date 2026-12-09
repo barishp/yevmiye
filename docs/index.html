@@ -24,8 +24,9 @@
         <label class="sr-only" for="lala-query">Sorunuz</label>
         <div class="lala-input"><input id="lala-query" type="search" placeholder="Örn. 2027 rehber taban ücreti" required maxlength="180"><button type="submit">Sor</button></div>
       </form>
-      <p class="lala-note">Güncel sayılarda ve arşivde kaynaklı arama.</p>
+      <p class="lala-note">Tüm dönemler · Yevmiye, arşiv ve özgün kaynaklar.</p>
       <div class="lala-examples" aria-label="Örnek sorular"><button type="button" data-lala="Çalışma kartı">Çalışma kartı</button><button type="button" data-lala="Müze ziyaret koşulları">Müzeler</button><button type="button" data-lala="Ayasofya">Ayasofya</button></div>
+      <label class="lala-scope"><span>Arama kapsamı</span><select id="lala-scope"><option value="all">Tüm zamanlar ve kaynaklar</option><option value="source">Özgün kurum ve yayın kaynakları</option><option value="issue">Yevmiye ve eski arşiv</option></select></label>
       <div id="lala-results" class="lala-results" aria-live="polite" hidden></div>
     </section>
   </div>

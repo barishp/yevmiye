@@ -427,3 +427,8 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 @media(max-width: 960px) { .mast .mast-in { grid-template-columns: minmax(0,1fr); gap:16px; } .lala-ask { max-width: 580px; } }
 @media(max-width: 480px) { .mast .mast-in { padding-top:18px; padding-bottom:14px; } .lala-ask { padding:13px; } .lala-input input { font-size:16px; } .lala-input button { padding:10px 14px; } }
 @media print { .lala-ask,.footer-language { display:none!important; } .mast .mast-in { display:block; } }
+.lala-scope { display:flex; align-items:center; gap:6px; margin-top:10px; color:var(--band-sub); font:12px var(--ui); }
+.lala-scope select { min-width:0; flex:1; color:var(--ink); background:#fff; border:1px solid var(--rule); border-radius:4px; font:12px var(--ui); padding:6px; }
+.lala-results .lala-coverage { font-weight:700; color:#fff; }
+.lala-result-heading { color:#fff; font:700 15px var(--ui); margin:12px 0 8px; }
+.lala-results .lala-attribution { display:block; margin-top:7px; font-size:11px; }

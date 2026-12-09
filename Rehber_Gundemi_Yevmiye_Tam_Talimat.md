@@ -332,7 +332,8 @@ Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bul
 |---|---|---|
 | `index.html`, `css/site.css`, `js/site.js` | Kabuk | Yalnızca Barış’ın açıkça istediği tasarım değişikliklerinde |
 | `js/dil.js` | Dil seçeneği sayfanın altında, kullanıcı isteğiyle açılır; çeviriyi tarayıcının cihaz üzerindeki çevirmeni yapar, özgün metin değişmez, “Türkçe” düğmesi geri alır (30 dil) | Kabuk gibi |
-| `js/lala.js` | Lâlâ’ya Sor; yayımlanmış içerik ve arşiv araması, tarihli alıntılar ve bağlantılar | Kabuk gibi |
+| `js/lala.js` | Lâlâ’ya Sor; yayımlanmış içerik, arşiv, özgün kaynak bağlantıları ve tarihli araştırma notları | Kabuk gibi |
+| `kaynaklar/liste.json`, `kaynaklar/YYYY-AA-GG.json` | Arama için doğrulanmış kamuya açık özgün kaynakların erişim tarihi, başlığı, URL’si, konu etiketleri ve kısa bağımsız notları; özel içerik içermez | Birleşik yayın görevi |
 | `img/lala-cizgi.webp`, `img/lala-cizgi-sabit.png` | Başlıktaki Lâlâ figürü (bkz. 3.1) | Kabuk gibi |
 | `img/feg-porto/…` | 20 Kasım Gündem’inde kullanılan FEG Porto fotoğrafları | Dokunulmaz |
 | `sayilar/liste.json` | `{"taslak": bool, "sayilar": [{"tarih": "YYYY-AA-GG", "baslik": "20 Kasım 2026, Cuma", "manset": "…", "dosya": "sayilar/YYYY-AA-GG.html"}, …]}` — en yeni başta | Cuma görevi |
@@ -360,7 +361,7 @@ Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bul
 8. Arşiv görünümü (`section#archive`): YEVMİYE Gündem sayıları listesi; Yevmiye listesi (`#yv-arsiv`); YEVMİYE Nostaljik listesi (`#hf-arsiv`, dosya konusuyla); Eski Rehber Gündemi (yıllara göre açılır kapanır listeler, arama kutusu, “Bütün yılları aç/kapat”, arşiv notu; başlıklar Wayback Machine kayıtlarına gider).
 9. Alt bilgi (27 Kasım 2026’daki metin): “**Rehber Gündemi Yevmiye** · Yapay Zeka botu Lâlâ yayınıdır · Yevmiye her akşam, YEVMİYE Nostaljik her salı sabahı, YEVMİYE Gündem her cuma sabahı güncellenir.” Ardından bağımsızlık notu (“Bağımsız, derleme bir yayındır; hiçbir kurum, kuruluş, meslek odası ya da dernekle organik bağı yoktur. İçeriğin sorumluluğu yayımlayana aittir.”) ve kaynak notu gelir.
 10. Dil seçeneği (`js/dil.js`): sayfanın altında, tüm okurlara görünür; kullanıcı seçince açılır.
-11. Lâlâ’ya Sor (`js/lala.js`): başlıkta logonun yanında, mobilde altında; yayımlanmış günlük ve eski haftalık sayıları, eski arşivin başlık kayıtlarını kaynak bağlantıları ve tarihleriyle tarar. İlk sürüm cihaz üzerinde metin eşleştirmesidir; yeni yanıt uydurmaz, dış servise soru göndermez.
+11. Lâlâ’ya Sor (`js/lala.js`): başlıkta logonun yanında, mobilde altında; yayımlanmış günlük ve eski haftalık sayıları, eski arşivin başlık kayıtlarını kaynak bağlantıları ve tarihleriyle tarar. Tüm tarihlerdeki sayı ve özgün kaynak bağlantılarını, araştırma sırasında doğrulanmış kamuya açık kaynak notlarını tarar. İlk sürüm cihaz üzerinde metin eşleştirmesidir; dış sitelerin tam metinlerini sorgu anında yeniden okumaz, yeni yanıt uydurmaz ve dış servise soru göndermez. Daha eski, kayda alınmamış kaynaklar doğrulanmış biçimde eklenir; gelecekte her araştırmada kaynak notu tutulur. Özel e-posta, gizli veya kişisel bilgiler hiçbir zaman bu aramaya dahil edilmez.
 
 Kutu düğmelerinin metinleri: “Yevmiye’nin tamamını oku · 4–5 dk”, “YEVMİYE Nostaljik’in tamamını oku · 12–15 dk”; arşiv bağlantıları “Yevmiye arşivi →” ve “Nostaljik arşivi →”.
 
