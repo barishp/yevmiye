@@ -420,6 +420,22 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 .secnav button[data-go="gunun-nostaljigi"] { background:#DCE8F6; color:var(--night); border-color:#A8C4E3; }
 @media(max-width:480px) { .yv-birlesik .yv-body { padding:12px; } .birlesik-gun-baslik, #gunun-gundemi > .birlesik-etiket,#gunun-nostaljigi > .birlesik-etiket { padding:12px; } }
 
+/* Günün inanç takvimi ve tıklanabilir başlık dizini */
+.yv-inanc { border:1px solid #D5DDE6; border-left:5px solid var(--blue); background:#F1F6FC; padding:14px 16px; margin:16px 0; }
+.yv-inanc h3 { margin:0 0 10px; font:800 15px var(--ui); color:var(--night); }
+.yv-inanc-gun + .yv-inanc-gun { border-top:1px solid #D5DDE6; padding-top:10px; margin-top:10px; }
+.yv-inanc-gun h4 { font:700 18px var(--display); margin:0 0 5px; color:var(--night); }
+.yv-inanc-gun p { font-size:14px; line-height:1.55; margin:5px 0; }
+.yv-icindekiler { background:#fff; border:1px solid #D5DDE6; border-top:4px solid var(--saffron); padding:14px 16px; margin:18px 0 20px; }
+.yv-icindekiler h3 { font:800 17px var(--ui); color:var(--night); margin:0 0 12px; }
+.yv-icindekiler-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.yv-icindekiler-grup { color:var(--night); font:800 12px/1.35 var(--ui); margin:0 0 5px; }
+.yv-icindekiler ul { margin:0; padding:0; list-style:none; }
+.yv-icindekiler li { margin:4px 0; font:600 13px/1.45 var(--ui); }
+.yv-icindekiler a { display:block; color:var(--link); text-decoration:underline; text-underline-offset:2px; }
+.yv-icindekiler-hedef { scroll-margin-top:88px; }
+@media(max-width:700px) { .yv-icindekiler-grid { grid-template-columns:1fr; gap:12px; } .yv-icindekiler li {margin:6px 0;} }
+
 /* Başlıkta Lâlâ’ya Sor; dil seçeneği sayfanın altında. */
 .mast .mast-in { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,420px); gap: 24px; align-items: start; }
 .mast-brand { min-width: 0; }

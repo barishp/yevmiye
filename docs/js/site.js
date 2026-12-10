@@ -281,6 +281,39 @@
     yvToggle.setAttribute("aria-expanded", open ? "true" : "false");
     yvToggle.textContent = open ? "Kısalt" : (yvBox.querySelector("#gunun-gundemi") ? "Günün saha ayrıntılarını oku" : "Yevmiye’nin tamamını oku · 4–5 dk");
   }
+  // İçindekiler: yalnız birleşik sayının gerçek başlıklarından üretilir.
+  function buildYvContents() {
+    var article=yvBox.querySelector(".yv-birlesik");
+    if (!article) return;
+    var saha=Array.from(article.querySelectorAll(".yv-h")).find(function(h){return h.textContent.indexOf("bugünün sahası")!==-1;});
+    if (!saha) return;
+    var nav=document.createElement("nav"); nav.className="yv-icindekiler"; nav.setAttribute("aria-label","Bu sayıda");
+    var title=document.createElement("h3"); title.textContent="İçindekiler · Bu sayıda"; nav.appendChild(title);
+    var groups=document.createElement("div");groups.className="yv-icindekiler-grid";nav.appendChild(groups);
+    var count=0;
+    function group(label, nodes) {
+      if (!nodes.length) return;
+      var block=document.createElement("div"), heading=document.createElement("p"), list=document.createElement("ul");
+      heading.className="yv-icindekiler-grup"; heading.textContent=label; block.appendChild(heading);block.appendChild(list);
+      nodes.forEach(function(node){
+        if(!node.id)node.id="yv-baslik-"+(++count);
+        node.classList.add("yv-icindekiler-hedef");
+        var li=document.createElement("li"),a=document.createElement("a");a.href="#"+node.id;a.textContent=node.textContent.trim();
+        a.addEventListener("click",function(e){
+          e.preventDefault();
+          if(node.closest(".yv-detay"))setYvOpen(true);
+          if(!node.hasAttribute("tabindex"))node.setAttribute("tabindex","-1");
+          node.focus({preventScroll:true});jump(node.id);
+        });
+        li.appendChild(a);list.appendChild(li);
+      });groups.appendChild(block);
+    }
+    var all=function(q){return Array.from(article.querySelectorAll(q));};
+    group("YEVMİYE",all(".yv-inanc h4").concat(saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item h4")) : []));
+    group("YEVMİYE GÜNDEM",all("#gunun-gundemi .birlesik-kart h3"));
+    group("YEVMİYE NOSTALJİK · DİĞER",all("#nostaljik-baslik, #tema-baslik, .yv-detay > .yv-items .yv-item h4"));
+    saha.parentNode.insertBefore(nav,saha);
+  }
   function showYevmiye(tarih, scrollTo) {
     if (!yv.data) { yvSection.hidden = true; return; }
     var list = yv.data.gunler, g = list[0];
@@ -289,6 +322,7 @@
     getText(g.dosya).then(function (html) {
       yvBox.innerHTML = html;
       yvBox.querySelectorAll(".yv-credit").forEach(function(el){el.remove();});
+      if (g.birlesik) buildYvContents();
       yv.current = g.tarih;
       renderYvArch();
       yvSection.classList.toggle("yv-eski", g.tarih !== list[0].tarih);
