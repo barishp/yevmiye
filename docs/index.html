@@ -78,20 +78,27 @@
 </main>
 
 <section class="wrap archive" id="archive" hidden aria-labelledby="archive-title">
-  <h2 class="band"><span class="t" id="archive-title">Arşiv</span><span class="s">Geçmiş haftalık YEVMİYE Gündem sayıları</span></h2>
-  <ol class="archive-list" id="archive-list"></ol>
-
-  <div class="yv-arsiv" id="yv-arsiv" aria-labelledby="yv-arsiv-title">
-    <h2 class="band"><span class="t" id="yv-arsiv-title">Yevmiye</span><span class="s">Günlük İstanbul rehber bülteni</span></h2>
-    <ol class="archive-list yv-list" id="yv-list"></ol>
+  <h2 class="band"><span class="t" id="archive-title">Yayın arşivi</span><span class="s">Tarih ve başlıkla üç ayrı yayın</span></h2>
+  <nav class="archive-tabs" aria-label="Arşiv bölümleri">
+    <a href="#arsiv">Tüm yayınlar</a><a href="#arsiv-yevmiye">YEVMİYE · Saha</a><a href="#arsiv-gundem">YEVMİYE GÜNDEM</a><a href="#arsiv-haftalik">YEVMİYE NOSTALJİK</a><a href="#arsiv-eski">2010–2023 arşivi</a>
+  </nav>
+  <div class="archive-filter"><label for="archive-filter-input">Başlık veya tarih ara</label><input type="search" id="archive-filter-input" placeholder="Örn. Hipodrom, müze, 10 Aralık" autocomplete="off"><p id="archive-filter-status" aria-live="polite"></p></div>
+  <div class="archive-columns" id="archive-columns">
+    <section class="archive-category archive-saha" id="yv-arsiv" aria-labelledby="yv-arsiv-title">
+      <h2 id="yv-arsiv-title">YEVMİYE <small>Günlük saha</small></h2>
+      <ol class="archive-compact" id="yv-list"></ol><a class="archive-more" href="#arsiv-yevmiye">Bütün saha kayıtları →</a>
+    </section>
+    <section class="archive-category archive-gundem" id="gundem-arsiv" aria-labelledby="gundem-arsiv-title">
+      <h2 id="gundem-arsiv-title">YEVMİYE GÜNDEM</h2>
+      <ol class="archive-compact" id="archive-list"></ol><a class="archive-more" href="#arsiv-gundem">Bütün Gündem haberleri →</a>
+    </section>
+    <section class="archive-category archive-nostaljik" id="hf-arsiv" aria-labelledby="hf-arsiv-title">
+      <h2 id="hf-arsiv-title">YEVMİYE NOSTALJİK</h2>
+      <ol class="archive-compact" id="hf-list"></ol><a class="archive-more" href="#arsiv-haftalik">Bütün Nostaljik yazıları →</a>
+    </section>
   </div>
 
-  <div class="hf-arsiv" id="hf-arsiv" aria-labelledby="hf-arsiv-title">
-    <h2 class="band"><span class="t" id="hf-arsiv-title">YEVMİYE Nostaljik</span><span class="s">Geçmiş haftalık İstanbul tarih, mevsim ve araştırma bülteni</span></h2>
-    <ol class="archive-list hf-list" id="hf-list"></ol>
-  </div>
-
-  <div class="old" aria-labelledby="old-title">
+  <div class="old" id="archive-old" aria-labelledby="old-title">
     <h2 class="band"><span class="t" id="old-title">Eski Rehber Gündemi</span><span class="s">rehbergundemi.com · 2010–2023</span></h2>
     <p class="old-intro">Rehber Gündemi 2010’dan 2023’e kadar rehbergundemi.com adresinde yayımlandı. O dönemin yazı ve haberleri aşağıda yayın yılına göre, en yenisi üstte olacak biçimde sıralı. Eski site artık açık olmadığı için başlıklar Internet Archive’daki (Wayback Machine) kayıtlara gider.</p>
     <div class="old-tools">
