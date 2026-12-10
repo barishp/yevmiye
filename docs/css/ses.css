@@ -29,3 +29,5 @@
 .sesli-dinle[data-ses-durum="idle"] #ses-durdur,
 .sesli-dinle[data-ses-durum="ended"] .ses-atlama { display:none; }
 .sesli-dinle[data-ses-durum="idle"] .ses-durum { margin-top:6px; }
+
+.sesli-dinle .ses-not a { color:#D7E5F7; text-decoration:underline; }

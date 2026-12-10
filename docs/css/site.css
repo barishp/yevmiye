@@ -47,6 +47,7 @@ a:hover { text-decoration: underline; }
 .datebar { border-top: 1px solid #4A79B8; }
 .datebar .wrap { display: flex; flex-wrap: wrap; gap: 4px 18px; justify-content: center; padding-top: 9px; padding-bottom: 9px;
   font-family: var(--ui); font-size: 12.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.datebar .datebar-sub { flex:0 0 100%; margin:0 0 4px; text-align:center; font-size:14px; font-weight:500; letter-spacing:0; text-transform:none; line-height:1.45; color:var(--band-sub); }
 .datebar .weekly { color: var(--band-sub); font-weight: 500; letter-spacing: .06em; }
 .datebar .weekly span { white-space: nowrap; }
 .draft-banner { background: var(--saffron); color: var(--night); font-family: var(--ui); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
@@ -439,7 +440,6 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 /* Başlıkta Lâlâ’ya Sor; dil seçeneği sayfanın altında. */
 .mast .mast-in { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,420px); gap: 24px; align-items: start; }
 .mast-brand { min-width: 0; }
-.mast-brand .mast-sub { max-width: 46em; line-height: 1.6; }
 .lala-ask { padding: 16px 18px; background: #162A4A; border: 1px solid #4A79B8; border-top: 3px solid var(--saffron); border-radius: 8px; font-family: var(--ui); }
 .lala-ask h2 { color: #fff; font: 700 23px/1.2 var(--display); margin: 0 0 6px; }
 .lala-ask p { color: var(--band-sub); font-size: 13px; margin: 0 0 9px; line-height: 1.45; }

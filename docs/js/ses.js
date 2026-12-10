@@ -14,12 +14,16 @@
     var status = document.getElementById("ses-durum");
     var progress = document.getElementById("ses-ilerleme");
     var voiceSelect = document.getElementById("ses-voice");
+    var attribution = document.getElementById("ses-kayit-attribution");
     var box = document.getElementById("yv-box");
     var issueSection = document.getElementById("yevmiye");
     if (!panel || !start || !pause || !stop || !prev || !next || !speed || !selection || !status || !box) return;
 
     var synth = window.speechSynthesis;
     var supported = !!(synth && typeof window.SpeechSynthesisUtterance === "function");
+    var audioSupported = typeof window.Audio === "function";
+    var recording = null, recordingLoading = false, checkedArticle = null, manifestRun = 0, manifestController = null;
+    var recordedMode = false, activeAudio = null, activeAudioChapter = -1;
     var state = "idle";
     var chapters = [], chapterIndex = 0, chunkIndex = 0, offset = 0;
     var generation = 0, activeUtterance = null, readingArticle = null, voices = [];
@@ -50,7 +54,7 @@
 
     function cleanText(node) {
       var copy = node.cloneNode(true);
-      copy.querySelectorAll("svg, img, picture, script, style, nav, button, input, select, [aria-hidden='true'], a.src, a.ref, .n, .yv-credit, .birlesik-rozet, .yv-icindekiler").forEach(function (el) { el.remove(); });
+      copy.querySelectorAll("svg, img, picture, script, style, nav, button, input, select, [aria-hidden='true'], a.src, a.ref, .n, .yv-credit, .birlesik-rozet, .birlesik-etiket, .yv-icindekiler").forEach(function (el) { el.remove(); });
       copy.querySelectorAll("br").forEach(function (el) { el.replaceWith(" "); });
       return copy.textContent
         .replace(/\[\s*\d+\s*\]/g, "")
@@ -79,7 +83,7 @@
       var result = [];
       var candidates = node.matches(selector) ? [node] : Array.from(node.querySelectorAll(selector));
       candidates.forEach(function (el) {
-        if (el.closest("nav, .yv-icindekiler, .yv-credit, .birlesik-rozet, [aria-hidden='true']")) return;
+        if (el.closest("nav, .yv-icindekiler, .yv-credit, .birlesik-rozet, .birlesik-etiket, [aria-hidden='true']")) return;
         // İç içe paragraf/liste varsa aynı metni iki defa okuma.
         if (el.querySelector(selector)) return;
         var value = cleanText(el);
@@ -140,11 +144,7 @@
       var body = article.querySelector(".yv-body");
       if (!body) return [];
       var sections = [];
-      var front = [{ text: asSentence("Rehber Gündemi Yevmiye. " + dateLabel(article)), heading: true }];
-      article.querySelectorAll(".yv-cal > div").forEach(function (row) {
-        var label = row.querySelector("dt"), value = row.querySelector("dd");
-        if (label && value) front.push({ text: asSentence(cleanText(label) + ": " + cleanText(value)), heading: false });
-      });
+      var front = [{ text: asSentence(dateLabel(article)), heading: true }];
       var current = { label: "Takvim ve gökyüzü", kind: "saha", blocks: front };
       function flush() {
         if (current && current.blocks.length) sections.push(current);
@@ -162,16 +162,17 @@
         } else if (node.matches(".yv-inanc")) {
           add("İnanç takvimi", "saha", blocks(node));
         } else if (node.matches("#gunun-gundemi")) {
-          add("Yevmiye Gündem", "gundem", blocks(node));
+          add("Gündem", "gundem", blocks(node));
         } else if (node.matches("#gunun-nostaljigi")) {
-          add("Yevmiye Nostaljik", "nostaljik", blocks(node));
+          add("Nostalji", "nostaljik", blocks(node));
         } else if (node.matches("#gunun-temasi")) {
           add("Günün teması", "tema", blocks(node));
         } else if (node.matches(".yv-h")) {
           flush();
           current = { label: cleanText(node), kind: "saha", blocks: blocks(node) };
         } else if (node.matches(".yv-not")) {
-          add("Doğrulama ve kaynak notu", "not", [{ text: "Doğrulama ve kaynak notu.", heading: true }].concat(blocks(node)));
+          // Standart kaynak/doğrulama dipnotlarını sesli sayıdan çıkar.
+          flush();
         } else if (node.matches(".yv-detay")) {
           var heading = node.querySelector(".yv-h, h3, h4");
           add(heading ? cleanText(heading) : "Saha ayrıntıları", "saha", blocks(node));
@@ -201,7 +202,12 @@
       voices = Array.from(available || []).filter(function (voice) {
         return /^tr(?:[-_]|$)/i.test(voice.lang || "");
       }).sort(function (a, b) {
-        return Number(b.localService) - Number(a.localService) ||
+        // Bazı Türkçe motorlar adında Ahmet, Cem vb. sunar. Bu bir
+        // tercih sırasıdır; cihaz seslerinin yaşı veya cinsiyeti garanti değildir.
+        var preferred = function (v) {
+          return /(?:^|[\s_-])(?:ahmet(?:neural)?|cem|mustafa)(?:$|[\s_(-])/i.test(v.name || "") ? 1 : 0;
+        };
+        return preferred(b) - preferred(a) || Number(b.localService) - Number(a.localService) ||
           Number(b.default) - Number(a.default) || a.name.localeCompare(b.name, "tr");
       });
       if (voiceSelect) {
@@ -217,7 +223,7 @@
           voiceSelect.appendChild(option);
         });
         if (voices.some(function (voice) { return (voice.voiceURI || voice.name) === previous; })) voiceSelect.value = previous;
-        voiceSelect.disabled = !voices.length;
+        voiceSelect.disabled = !!recording || !voices.length;
       }
     }
 
@@ -228,6 +234,18 @@
 
     function updateProgress() {
       if (!progress) return;
+      if (recordedMode) {
+        var duration = chapters.reduce(function (sum, part) { return sum + part.duration_seconds; }, 0);
+        var elapsed = chapters.slice(0, chapterIndex).reduce(function (sum, part) { return sum + part.duration_seconds; }, 0);
+        if (activeAudio && activeAudioChapter === chapterIndex && chapters[chapterIndex] &&
+            (!activeAudio.currentSrc || activeAudio.currentSrc === new URL(chapters[chapterIndex].file, document.baseURI).href)) {
+          elapsed += Math.min(Number(activeAudio.currentTime) || 0, chapters[chapterIndex].duration_seconds);
+        }
+        progress.max = 100;
+        progress.value = state === "ended" && duration ? 100 : duration ? Math.round(100 * Math.min(elapsed, duration) / duration) : 0;
+        progress.setAttribute("aria-valuetext", duration ? "yüzde " + progress.value : "Henüz başlamadı");
+        return;
+      }
       var total = chapters.reduce(function (n, part) {
         return n + part.chunks.reduce(function (m, chunk) { return m + chunk.text.length; }, 0);
       }, 0);
@@ -248,15 +266,21 @@
     function controls() {
       var hasIssue = !!currentArticle();
       var engaged = state === "playing" || state === "paused";
-      start.disabled = !supported || !hasIssue || engaged;
+      start.disabled = (!supported && !recording) || !hasIssue || engaged || recordingLoading;
       pause.disabled = !engaged;
       stop.disabled = !engaged;
       prev.disabled = !engaged || chapterIndex < 1;
       next.disabled = !engaged || chapterIndex >= chapters.length - 1;
       pause.textContent = state === "paused" ? "Devam et" : "Duraklat";
-      speed.disabled = !supported;
-      selection.disabled = !hasIssue;
+      speed.disabled = !supported && !recording;
+      selection.disabled = !hasIssue || recordingLoading;
+      if (voiceSelect) {
+        voiceSelect.disabled = !!recording || !voices.length;
+        if (voiceSelect.parentElement) voiceSelect.parentElement.hidden = !!recording;
+      }
+      if (attribution) attribution.hidden = !recording;
       panel.setAttribute("data-ses-durum", state);
+      panel.setAttribute("data-ses-kaynak", recording ? "kayit" : "cihaz");
       updateProgress();
     }
 
@@ -267,14 +291,29 @@
         gundem: !!(article && article.querySelector("#gunun-gundemi")),
         nostaljik: !!(article && article.querySelector("#gunun-nostaljigi")),
         tema: !!(article && article.querySelector("#gunun-temasi")) };
+      if (recording) {
+        ["saha", "gundem", "nostaljik", "tema"].forEach(function (kind) {
+          supportedKinds[kind] = recording.chapters.some(function (part) { return part.kind === kind; });
+        });
+      }
       Array.from(selection.options).forEach(function (option) {
         option.disabled = Object.prototype.hasOwnProperty.call(supportedKinds, option.value) && !supportedKinds[option.value];
       });
       if (supportedKinds[selected] === false) selection.value = "all";
     }
 
+    function disposeAudio() {
+      var audio = activeAudio;
+      activeAudio = null;
+      activeAudioChapter = -1;
+      if (!audio) return;
+      audio.onended = audio.onerror = audio.ontimeupdate = audio.onloadedmetadata = null;
+      try { audio.pause(); audio.removeAttribute("src"); audio.load(); } catch (_) {}
+    }
+
     function invalidate() {
       generation++;
+      disposeAudio();
       if (activeUtterance) {
         activeUtterance = null;
         try { synth.cancel(); } catch (_) { /* tarayıcı sesi sona ermiş olabilir */ }
@@ -283,28 +322,32 @@
 
     function reset(message) {
       invalidate();
-      state = "idle"; chapters = []; chapterIndex = 0; chunkIndex = 0; offset = 0; readingArticle = null;
+      state = "idle"; recordedMode = false; chapters = []; chapterIndex = 0; chunkIndex = 0; offset = 0; readingArticle = null;
       controls();
       if (message) setStatus(message);
     }
 
     function readyMessage() {
       var article = currentArticle();
-      if (!supported) return "Bu tarayıcı sesli okumayı desteklemiyor.";
       if (!article) return "Dinlemek için bir Yevmiye sayısı açın.";
-      if (!voices.length) return "Türkçe ses aranıyor. Dinle düğmesine basarak yeniden kontrol edebilirsiniz.";
-      return dateLabel(article) + " · Sesli okumaya hazır.";
+      if (recordingLoading) return "Bu sayının anlatıcı kaydı kontrol ediliyor…";
+      if (recording) return dateLabel(article) + " · Türkçe anlatıcı kaydı hazır.";
+      if (!supported) return "Kayıt bulunamadı; bu tarayıcı cihazdan sesli okumayı da desteklemiyor.";
+      if (!voices.length) return "Anlatıcı kaydı yok. Cihazın Türkçe sesi aranıyor.";
+      return dateLabel(article) + " · Anlatıcı kaydı yok; cihazın Türkçe sesi kullanılacak (sesin yaşı ve cinsiyeti garanti değildir).";
     }
 
     function chapterStatus() {
       var part = chapters[chapterIndex];
       if (!part) return;
       var label = part.label + " · " + (chapterIndex + 1) + "/" + chapters.length;
-      setStatus((state === "paused" ? "Duraklatıldı: " : "Dinleniyor: ") + label);
+      setStatus((state === "paused" ? "Duraklatıldı: " : "Dinleniyor: ") + label +
+        (recordedMode ? " · Anlatıcı kaydı" : " · Cihaz sesi"));
     }
 
     function finished() {
       activeUtterance = null;
+      disposeAudio();
       state = "ended";
       chapterIndex = chapters.length; chunkIndex = 0; offset = 0;
       controls();
@@ -313,7 +356,7 @@
 
     function fail(message) {
       invalidate();
-      state = "idle"; chapters = []; chapterIndex = 0; chunkIndex = 0; offset = 0; readingArticle = null;
+      state = "idle"; recordedMode = false; chapters = []; chapterIndex = 0; chunkIndex = 0; offset = 0; readingArticle = null;
       controls();
       setStatus(message);
     }
@@ -347,7 +390,7 @@
       utterance.voice = voice;
       utterance.lang = voice.lang || "tr-TR";
       utterance.rate = rate;
-      utterance.pitch = chunk.heading ? 1.04 : 1.0;
+      utterance.pitch = chunk.heading ? 1.015 : /\?["'”’)]?$/.test(remaining) ? 1.025 : 1.0;
       utterance.volume = 1;
       var token = ++generation;
       activeUtterance = utterance;
@@ -378,10 +421,138 @@
       catch (_) { fail("Sesli okuma başlatılamadı. Tarayıcınızın Türkçe konuşma sesini kontrol edin."); }
     }
 
-    function begin() {
-      if (!supported) return;
+    function rateValue() {
+      return Math.max(0.65, Math.min(1.5, parseFloat(speed.value) || 1));
+    }
+
+    function playRecording() {
+      if (!recordedMode || state !== "playing") return;
+      if (currentArticle() !== readingArticle) { reset(readyMessage()); return; }
+      if (chapterIndex >= chapters.length) { finished(); return; }
+      var part = chapters[chapterIndex];
+      var audio = activeAudio;
+      if (!audio) {
+        try { audio = new window.Audio(); } catch (_) { fail("Kayıtlı sesi başlatamadım."); return; }
+        activeAudio = audio;
+        activeAudioChapter = -1;
+        audio.preload = "auto";
+      }
+      if (activeAudioChapter !== chapterIndex) {
+        // iOS'ta ilk kullanıcı dokunuşuyla başlayan medya öğesini sonraki
+        // bölümlerde de kullan; yeni Audio nesnesi otomatik devamı engelleyebilir.
+        var index = chapterIndex, token = ++generation;
+        activeAudioChapter = index;
+        audio.onended = audio.onerror = audio.ontimeupdate = audio.onloadedmetadata = null;
+        var expected = new URL(part.file, document.baseURI).href;
+        function isCurrent() {
+          return token === generation && activeAudio === audio && activeAudioChapter === index &&
+            (!audio.currentSrc || audio.currentSrc === expected);
+        }
+        audio.ontimeupdate = function () {
+          if (isCurrent()) updateProgress();
+        };
+        audio.onended = function (event) {
+          if (!isCurrent() || state !== "playing" || (event && event.isTrusted && !audio.ended)) return;
+          chapterIndex++;
+          if (chapterIndex >= chapters.length) { finished(); return; }
+          chapterStatus(); controls(); playRecording();
+        };
+        audio.onerror = function () {
+          if (!isCurrent()) return;
+          recording = null;
+          fail("Anlatıcı kaydı açılamadı. Dinle düğmesine yeniden dokunursanız cihazınızın Türkçe sesi kullanılabilir.");
+          syncSelection();
+        };
+        audio.onloadedmetadata = function () {
+          if (isCurrent()) audio.playbackRate = rateValue();
+        };
+        audio.src = part.file;
+      }
+      audio.playbackRate = rateValue();
+      var playToken = generation;
+      try {
+        var playing = audio.play();
+        if (playing && typeof playing.catch === "function") {
+          playing.catch(function (error) {
+            if (playToken !== generation || activeAudio !== audio || state !== "playing") return;
+            if (error && error.name === "AbortError") return;
+            if (error && error.name === "NotAllowedError") {
+              state = "paused"; controls();
+              setStatus("Ses kaydını sürdürmek için Devam et düğmesine dokunun.");
+            } else {
+              recording = null;
+              fail("Anlatıcı kaydı oynatılamadı. Dinle düğmesine yeniden dokunursanız cihazınızın Türkçe sesi kullanılabilir.");
+              syncSelection();
+            }
+          });
+        }
+      } catch (_) {
+        recording = null;
+        fail("Kayıtlı ses açılamadı; cihaz sesiyle yeniden deneyebilirsiniz.");
+        syncSelection();
+      }
+      controls();
+    }
+
+    function findRecording() {
       var article = currentArticle();
-      if (!article) { setStatus(readyMessage()); controls(); return; }
+      if (article === checkedArticle) return;
+      checkedArticle = article;
+      var run = ++manifestRun;
+      if (manifestController) { manifestController.abort(); manifestController = null; }
+      recording = null;
+      recordingLoading = false;
+      if (!article || !audioSupported || typeof window.fetch !== "function") return;
+      var date = article.getAttribute("data-tarih");
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
+      recordingLoading = true;
+      if (typeof window.AbortController === "function") manifestController = new AbortController();
+      var params = { cache: "no-cache" };
+      if (manifestController) params.signal = manifestController.signal;
+      window.fetch("audio/" + date + ".json", params)
+        .then(function (response) {
+          if (!response.ok) return null;
+          return response.json();
+        }).then(function (manifest) {
+          if (run !== manifestRun || currentArticle() !== article) return;
+          if (!manifest || manifest.tarih !== date || typeof manifest.voice !== "string" ||
+              !Array.isArray(manifest.chapters) || !manifest.chapters.length || manifest.chapters.length > 80) return;
+          var files = new Set();
+          var safe = manifest.chapters.every(function (part) {
+            if (!part || !/^(saha|gundem|nostaljik|tema|not)$/.test(part.kind) ||
+                typeof part.label !== "string" || !part.label.trim() || part.label.length > 250 ||
+                typeof part.file !== "string" || !part.file.startsWith("audio/" + date + "-") ||
+                !/^\d{2,3}\.mp3$/.test(part.file.slice(("audio/" + date + "-").length)) ||
+                typeof part.duration_seconds !== "number" || !Number.isFinite(part.duration_seconds) ||
+                !(part.duration_seconds > 0 && part.duration_seconds < 3600) || files.has(part.file)) return false;
+            files.add(part.file);
+            return true;
+          });
+          if (safe && manifest.chapters.some(function (part) { return part.kind !== "not"; })) recording = manifest;
+        }).catch(function () { /* Kayıt henüz yok veya geçici bağlantı sorunu; cihaz sesi yedek. */ })
+        .finally(function () {
+          if (run !== manifestRun || currentArticle() !== article) return;
+          manifestController = null; recordingLoading = false;
+          syncSelection(); controls();
+          if (state === "idle") setStatus(readyMessage());
+        });
+    }
+
+    function begin() {
+      var article = currentArticle();
+      if (!article || recordingLoading) { setStatus(readyMessage()); controls(); return; }
+      if (recording) {
+        invalidate();
+        var selected = selection.value;
+        chapters = recording.chapters.filter(function (part) {
+          return part.kind !== "not" && (selected === "all" || part.kind === selected);
+        });
+        if (!chapters.length) { fail("Bu sayıda seçilen kayıtlı bölüm bulunamadı."); return; }
+        recordedMode = true; readingArticle = article; chapterIndex = 0; chunkIndex = 0; offset = 0; state = "playing";
+        chapterStatus(); controls(); playRecording();
+        return;
+      }
+      if (!supported) return;
       refreshVoices();
       if (!chosenVoice()) {
         awaitingStart = true;
@@ -400,18 +571,23 @@
       if (!chapters.length) {
         fail("Bu sayıda seçilen bölüm bulunamadı."); return;
       }
-      readingArticle = article; chapterIndex = 0; chunkIndex = 0; offset = 0; state = "playing";
+      recordedMode = false; readingArticle = article; chapterIndex = 0; chunkIndex = 0; offset = 0; state = "playing";
       chapterStatus(); controls(); speakChunk();
     }
 
     start.addEventListener("click", begin);
     pause.addEventListener("click", function () {
       if (state === "playing") {
+        if (recordedMode) {
+          if (activeAudio) activeAudio.pause();
+          state = "paused"; chapterStatus(); controls(); return;
+        }
         // Native pause/resume bazı mobil motorlarda takılabiliyor; son güvenilir
         // sözcük sınırından yeniden başlatılacak şekilde durdur.
         invalidate(); state = "paused"; chapterStatus(); controls();
       } else if (state === "paused") {
-        state = "playing"; chapterStatus(); controls(); speakChunk();
+        state = "playing"; chapterStatus(); controls();
+        if (recordedMode) playRecording(); else speakChunk();
       }
     });
     stop.addEventListener("click", function () { reset("Sesli okuma durduruldu."); });
@@ -421,27 +597,41 @@
       if (target < 0 || target >= chapters.length) return;
       invalidate(); chapterIndex = target; chunkIndex = 0; offset = 0;
       chapterStatus(); controls();
-      if (state === "playing") speakChunk();
+      if (state === "playing") {
+        if (recordedMode) playRecording(); else speakChunk();
+      }
     }
     prev.addEventListener("click", function () { skip(-1); });
     next.addEventListener("click", function () { skip(1); });
     selection.addEventListener("change", function () { reset(readyMessage()); });
+    speed.addEventListener("change", function () {
+      if (activeAudio) activeAudio.playbackRate = rateValue();
+    });
     if (voiceSelect) voiceSelect.addEventListener("change", function () {
-      if (state === "playing") { invalidate(); speakChunk(); }
+      if (state === "playing" && !recordedMode) { invalidate(); speakChunk(); }
       else if (state !== "paused") setStatus(readyMessage());
     });
 
     function issueChanged() {
       if (readingArticle && currentArticle() !== readingArticle) reset();
+      findRecording();
       syncSelection();
       controls();
       if (state === "idle") setStatus(readyMessage());
     }
     window.addEventListener("hashchange", function () {
       if (state === "playing" || state === "paused") reset("Sayı değişti; yeniden dinleyebilirsiniz.");
+      checkedArticle = null;
+      manifestRun++;
+      if (manifestController) { manifestController.abort(); manifestController = null; }
+      recording = null; recordingLoading = false;
       window.setTimeout(issueChanged, 0);
     });
-    window.addEventListener("pagehide", function () { reset(); });
+    window.addEventListener("pagehide", function () {
+      manifestRun++;
+      if (manifestController) manifestController.abort();
+      reset();
+    });
     if (typeof MutationObserver === "function") {
       var observer = new MutationObserver(issueChanged);
       observer.observe(box, { childList: true });

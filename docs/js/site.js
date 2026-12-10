@@ -394,9 +394,9 @@
       });groups.appendChild(block);
     }
     var all=function(q){return Array.from(article.querySelectorAll(q));};
-    group("YEVMİYE",all(".yv-inanc h4").concat(saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item h4")) : []));
-    group("YEVMİYE GÜNDEM",all("#gunun-gundemi .birlesik-kart h3"));
-    group("YEVMİYE NOSTALJİK · DİĞER",all("#nostaljik-baslik, #tema-baslik, .yv-detay > .yv-items .yv-item h4"));
+    group("GÜNCEL",all(".yv-inanc h4").concat(saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item h4")) : [], all("#tema-baslik, .yv-detay > .yv-items .yv-item h4")));
+    group("GÜNDEM",all("#gunun-gundemi .birlesik-kart h3"));
+    group("NOSTALJİ",all("#nostaljik-baslik"));
     saha.parentNode.insertBefore(nav,saha);
   }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
@@ -408,6 +408,10 @@
       yvBox.innerHTML = html;
       yvBox.querySelectorAll(".yv-credit").forEach(function(el){el.remove();});
       if (g.birlesik) {
+        // Bölüm adları güncel yayın kimliğidir; geçmiş sayı metnini değiştirmeden göster.
+        [[".birlesik-gun-baslik h2","GÜNCEL"],["#gunun-gundemi > .birlesik-etiket","GÜNDEM"],["#gunun-nostaljigi > .birlesik-etiket","NOSTALJİ"]].forEach(function(pair){
+          var heading=yvBox.querySelector(pair[0]); if(heading)heading.textContent=pair[1];
+        });
         var sahaHeading=Array.from(yvBox.querySelectorAll(".yv-h")).find(function(h){return h.textContent.indexOf("bugünün sahası")!==-1;});
         if(sahaHeading){sahaHeading.id="gunun-sahasi";sahaHeading.classList.add("yv-icindekiler-hedef");}
         assignArchiveTargets(yvBox,"gundem");assignArchiveTargets(yvBox,"nostaljik");
@@ -447,8 +451,8 @@
         return '<a href="#yevmiye-' + g.tarih + '" title="' + esc(g.baslik) + '">' + esc(kisaTarih(g)) + "</a>";
       }).join("");
     }
-    html += '<a class="yv-arch-go" href="#arsiv-yevmiye" title="Arşivde ' + list.length + ' günlük Yevmiye">Yevmiye arşivi →</a>';
-    if(list[0].birlesik)html += '<a class="yv-arch-go" href="#arsiv-gundem">Gündem arşivi →</a> <a class="yv-arch-go" href="#arsiv-haftalik">Nostaljik arşivi →</a>';
+    html += '<a class="yv-arch-go" href="#arsiv-yevmiye" title="Arşivde ' + list.length + ' günlük Yevmiye">Güncel arşivi →</a>';
+    if(list[0].birlesik)html += '<a class="yv-arch-go" href="#arsiv-gundem">Gündem arşivi →</a> <a class="yv-arch-go" href="#arsiv-haftalik">Nostalji arşivi →</a>';
     yvArch.innerHTML = html;
   }
   yvToggle.addEventListener("click", function () { setYvOpen(!yvSection.classList.contains("yv-open")); });
@@ -525,7 +529,7 @@
         return '<a href="#haftalik-' + w.tarih + '" title="' + esc(w.baslik) + '">' + esc(String(w.baslik).replace(/ \d{4}$/, "")) + "</a>";
       }).join("");
     }
-    html += '<a class="hf-arch-go" href="#arsiv-haftalik" title="Arşivde ' + list.length + ' YEVMİYE Nostaljik">Nostaljik arşivi →</a>';
+    html += '<a class="hf-arch-go" href="#arsiv-haftalik" title="Arşivde ' + list.length + ' YEVMİYE Nostaljik">Nostalji arşivi →</a>';
     hfArch.innerHTML = html;
   }
   hfToggle.addEventListener("click", function () { setHfOpen(!hfSection.classList.contains("hf-open")); });

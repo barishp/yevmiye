@@ -39,7 +39,7 @@
 
 ### 1.2 Yayın ailesi
 
-**Tek günlük YEVMİYE**: Her akşam ertesi günün tarihini taşıyan tek sayı, hedef 19.00 (İstanbul). Gündem ve Nostaljik adları günlük sayıda bölüm kimliği olarak korunur. 16.43’te başlayan tek görev araştırma ve üretim yapar. Günlük takvim/gökyüzü, inanç takvimi (varsa), tıklanabilir içindekiler, bugünün sahası, Gündem, Nostaljik, günün teması, ziyaretçilerle sohbet ve kaynaklar bu sırayla aynı sayıda yer alır. Saha bilgileri sayfanın üstünde, gökyüzü, inanç takvimi ve içindekilerin hemen ardından gösterilir. Anadolu coğrafyasındaki farklı din ve inanç geleneklerine ait doğrulanmış bayram, kandil, yortu, kutsal gün, oruç ve anmalar günün takviminde tarafsız ve kaynaklı biçimde yer alır; farklı dinî takvimler ve gün batımı ayrımları korunur. Tek sayı içinde üç yayın kimliği belirgin tam genişlikte bantlarla korunur: YEVMİYE safran, YEVMİYE GÜNDEM lacivert ve YEVMİYE NOSTALJİK açık mavi. Menüde üçüne doğrudan erişilir. Eski haftalık araştırmaların konu çeşitliliği günlük bölümlere dağıtılır. Arşivde günlük saha, Gündem ve Nostaljik üç bağımsız başlık dizini olarak gösterilir; yeni birleşik sayılar bölümlerine göre ve eski haftalık sayılar kendi türlerine göre otomatik indekslenir. Başlıklardan özgün sayı ve ilgili yazıya gidilir; eski 2010–2023 arşivi korunur. Eski haftalık sayılar arşivde korunur.
+**Tek günlük YEVMİYE**: Her akşam ertesi günün tarihini taşıyan tek sayı, hedef 19.00 (İstanbul). Birleşik sayının üç bölüm adı GÜNCEL, GÜNDEM ve NOSTALJİ olarak kullanılır. 16.43’te başlayan tek görev araştırma ve üretim yapar. Günlük takvim/gökyüzü, inanç takvimi (varsa), tıklanabilir içindekiler, bugünün sahası, Gündem, Nostaljik, günün teması, ziyaretçilerle sohbet ve kaynaklar bu sırayla aynı sayıda yer alır. Saha bilgileri sayfanın üstünde, gökyüzü, inanç takvimi ve içindekilerin hemen ardından gösterilir. Anadolu coğrafyasındaki farklı din ve inanç geleneklerine ait doğrulanmış bayram, kandil, yortu, kutsal gün, oruç ve anmalar günün takviminde tarafsız ve kaynaklı biçimde yer alır; farklı dinî takvimler ve gün batımı ayrımları korunur. Tek sayı içinde üç yayın kimliği belirgin tam genişlikte bantlarla korunur: GÜNCEL safran, GÜNDEM lacivert ve NOSTALJİ açık mavi. Menüde üçüne doğrudan erişilir. Eski haftalık araştırmaların konu çeşitliliği günlük bölümlere dağıtılır. Arşivde GÜNCEL, GÜNDEM ve NOSTALJİ üç bağımsız başlık dizini olarak gösterilir; yeni birleşik sayılar bölümlerine göre ve eski haftalık sayılar kendi türlerine göre otomatik indekslenir. Başlıklardan özgün sayı ve ilgili yazıya gidilir; eski 2010–2023 arşivi korunur. Eski haftalık sayılar arşivde korunur.
 
 | Sayı günü | Esnek editoryal tema |
 |---|---|
@@ -57,12 +57,12 @@
 
 - Yayın adı her yerde **Rehber Gündemi Yevmiye** olarak geçer. Başlıkta iki satır hâlinde yazılır: üstte “Rehber Gündemi”, altta safran şerit içinde “YEVMİYE” (bkz. bölüm 3).
 - 2010–2023 arşivinden söz ederken o dönemin adı, “Rehber Gündemi”, kullanılır. 13 Kasım 2026 sayısının künyesi de çıktığı günkü adla kalır.
-- Başlık bandının alt satırı: **Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın**
-- Başlık bandında yalnızca tarih bulunur. Sayı numarası, “Araştırma tarihi” ibaresi, logo, dernek adı satırı ya da “AI” gibi bir ek yer almaz.
+- Tarih şeridinde, tarih ve yayın saatinin hemen üzerinde: **Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın**
+- Tarih şeridinde yayın tanımı, tarih ve yayın saati bulunur. Sayı numarası, “Araştırma tarihi” ibaresi, logo, dernek adı satırı ya da “AI” gibi bir ek yer almaz.
 - Yayımlayanın adı ve iletişim bilgisi yalnızca künyede yer alır.
 - Birlik adı her zaman **TUREB** olarak yazılır (“TÜREB” değil).
 - Lâlâ ibaresi (sitede bugün kullanılan biçim):
-  - Günlük Yevmiye içinde ayrıca Lâlâ kredi satırı gösterilmez; yayın tanımı logo altındadır. (9 Aralık 2026)
+  - Günlük Yevmiye içinde ayrıca Lâlâ kredi satırı gösterilmez; yayın tanımı tarih şeridindedir. (10 Aralık 2026)
   - YEVMİYE Nostaljik: “Haftalık İstanbul tarih, mevsim ve araştırma bülteni · Profesyonel rehberler için yapay zekâ botu Lâlâ tarafından hazırlanmıştır.”
   - Alt bilgi: “Rehber Gündemi Yevmiye · Yapay Zeka botu Lâlâ yayınıdır · …”
   - Eski ibare (“Cemiyet rehberleri için yapay zekâ botumuz Lâlâ…”) Barış’ın 6.1’deki özgün metninde durur. O metin değiştirilmez, ama sitede yeni ibare kullanılır.
@@ -233,7 +233,7 @@ Kütüphanedeki **“Dünya Rehberlik Haber Ajansı – Takip Edilecek Kaynaklar
   - **Üst satır:** “Rehber” beyaz, “Gündemi” safran (`#F2A900`).
   - **Alt satır:** “YEVMİYE”, safran şeridin içinde lacivert harflerle. Boyutu üst satırın 7/6’sıdır. Harfler şerit boyunca iki yana yaslanır; şerit üst satırla aynı genişliktedir. **İ harfi kırmızıdır** (bayrak kırmızısı `#E30A17`, noktası dahil). Kırmızı başka yerde kullanılmaz.
 - Boyutlar: sitede üst satır `clamp(26.4px, 5.4vw, 50.4px)` (masaüstünde 50 px, telefonda 26 px), alt satır 59 px / 31 px; PDF’te 30 pt ve 35 pt.
-- Altında açık mavi (`#D7E5F7`) Inter alt satır: “Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın”.
+- Tarih şeridinde açık mavi (`#D7E5F7`) Inter yayın tanımı: “Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lâlâ tarafından hazırlanan mesleki yayın”.
 - İnce mavi (`#4A79B8`) bir çizginin altında, ortalanmış ve aralıklı büyük harflerle tarih (ör. “20 KASIM 2026, CUMA”). Sitede yanında: “Her akşam 19.00 · Ertesi günün sayısı”.
 - Bandın hemen altında safran şerit (sitede 6 px, PDF’te 2,6 mm).
 - Başlığa “AI” ya da başka bir yazı eklenmez.
@@ -362,7 +362,7 @@ Aşağıdaki yollar site köküne göredir; depoda her biri `docs/` altında bul
 9. Alt bilgi (27 Kasım 2026’daki metin): “**Rehber Gündemi Yevmiye** · Yapay Zeka botu Lâlâ yayınıdır · Yevmiye her akşam, YEVMİYE Nostaljik her salı sabahı, YEVMİYE Gündem her cuma sabahı güncellenir.” Ardından bağımsızlık notu (“Bağımsız, derleme bir yayındır; hiçbir kurum, kuruluş, meslek odası ya da dernekle organik bağı yoktur. İçeriğin sorumluluğu yayımlayana aittir.”) ve kaynak notu gelir.
 10. Dil seçeneği (`js/dil.js`): sayfanın altında, tüm okurlara görünür; kullanıcı seçince açılır.
 11. Lâlâ’ya Sor (`js/lala.js`): başlıkta logonun yanında, mobilde altında; yayımlanmış günlük ve eski haftalık sayıları, eski arşivin başlık kayıtlarını kaynak bağlantıları ve tarihleriyle tarar. Tüm tarihlerdeki sayı ve özgün kaynak bağlantılarını, araştırma sırasında doğrulanmış kamuya açık kaynak notlarını tarar. İlk sürüm cihaz üzerinde metin eşleştirmesidir; dış sitelerin tam metinlerini sorgu anında yeniden okumaz, yeni yanıt uydurmaz ve dış servise soru göndermez. Daha eski, kayda alınmamış kaynaklar doğrulanmış biçimde eklenir; gelecekte her araştırmada kaynak notu tutulur. Özel e-posta, gizli veya kişisel bilgiler hiçbir zaman bu aramaya dahil edilmez.
-12. **YEVMİYE’yi sesli dinle** (`js/ses.js`): logo altında, sol başlık alanının sınırları içinde kompakt oynatıcı; güncel veya açılan günlük sayıdan Türkçe okuma metni otomatik oluşturulur. Tam sayı veya saha, Gündem, Nostaljik, tema seçilerek dinlenir. Kaynak numaraları, bağlantı adresleri ve navigasyon okunmaz. Okuma kullanıcı düğmesine basınca başlar; duraklatma, devam, durdurma, bölüm geçişi ve açılır hız/ses/bölüm ayarları vardır. İlk sürüm cihazın Türkçe konuşma sentezini kullanır; özel ses modeli veya haricî API bağlantısı yoktur. Barış’ın kendi sesi ancak kendisinin izniyle, uygun kayıt ve doğrulanmış ses hizmeti kapsamında ayrıca kurulacaktır. Sesli okuma için günlük göreve ayrı dosya üretme adımı eklenmez; HTML yapısı korunur.
+12. **YEVMİYE’yi sesli dinle** (`js/ses.js`): logo altında, sol başlık alanının sınırları içinde kompakt oynatıcı; güncel veya açılan günlük sayıdan Türkçe okuma metni otomatik oluşturulur. Tam sayı veya saha, Gündem, Nostaljik, tema seçilerek dinlenir. Kaynak numaraları, bağlantı adresleri ve navigasyon okunmaz. Okuma kullanıcı düğmesine basınca başlar; duraklatma, devam, durdurma, bölüm geçişi ve açılır hız/ses/bölüm ayarları vardır. Öncelik yerelde üretilen tok, sakin sentetik erkek anlatıcıdır (Pocket TTS Turkish, CC BY 4.0, male_1; gerçek kişinin sesi değildir). Günlük HTML’den yalnız değişen içerik ve Miladî tarih okunur; Rûmî/Hicrî/İbrânî takvim yaprağı, İçindekiler, sabit künye ve kaynak bağlantıları okunmaz. Tarihli MP3/manifest dosyaları `docs/audio/` altında, `araclar/SES.md` usulüyle üretilir. Hazır kayıt yoksa cihaz sesi açıkça yedek seçenek olarak sunulur. Barış’ın kişisel sesi ancak kendisinin ayrıca izin verdiği uygun kayıt ve doğrulanmış ses hizmetiyle oluşturulabilir.
 
 Kutu düğmelerinin metinleri: “Yevmiye’nin tamamını oku · 4–5 dk”, “YEVMİYE Nostaljik’in tamamını oku · 12–15 dk”; arşiv bağlantıları “Yevmiye arşivi →” ve “Nostaljik arşivi →”.
 
@@ -558,7 +558,7 @@ HTML parçasıdır; `<script>` içermez. Şablon olarak en yeni gün kullanılı
 - `<article class="yv" data-tarih="YYYY-AA-GG">`
   - `<div class="yv-leaf">` takvim yaprağı: `yv-label`, `yv-day`, `yv-when` (`yv-month` ile `yv-wd`), `<dl class="yv-cal">` (Rûmî, Hicrî, İbrânî).
   - `<div class="yv-body">` sırayla:
-    - `yv-credit` artık yeni sayılara eklenmez; logo altı yayın tanımı kullanılır. Eski sayılarda bulunan öğe yalnız görünümde kaldırılır.
+    - `yv-credit` artık yeni sayılara eklenmez; tarih şeridindeki yayın tanımı kullanılır. Eski sayılarda bulunan öğe yalnız görünümde kaldırılır.
     - `yv-intro`: Saatli Maarif havasında giriş paragrafı.
     - `<ul class="yv-sky">`: gün doğumu, gün batımı, gündüz süresi, Güneş burcu, Ay. Burada aylık ortalama tablolara kaynak verilmez.
     - `<h3 class="yv-h">Denizden, havadan — bugünün sahası</h3>`
