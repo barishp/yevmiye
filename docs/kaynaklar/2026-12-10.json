@@ -58,6 +58,428 @@
         "Anadolu inançları"
       ],
       "not": "İstanbul Süryani Ortodoks toplumu ile takvim menüsü hakkında kurum sitesi."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=dini-bayramlar-ve-kutsal-gunler&category=",
+      "baslik": "Türk Yahudi Toplumu",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Yahudilik",
+        "Hanuka"
+      ],
+      "not": "Hanuka Kislev 25’te başlar ve sekiz gün sürer; her gün mum sayısı artırılır."
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=41.008&longitude=28.978&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max&timezone=Europe%2FIstanbul&start_date=2026-12-11&end_date=2026-12-11",
+      "baslik": "Open-Meteo",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "hava",
+        "İstanbul"
+      ],
+      "not": "11 Aralık model min 8,7 max 10,9°C; en yüksek yağış olasılığı %100; rüzgâr 19,6, hamle 35,6 km/sa."
+    },
+    {
+      "url": "https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=Istanbul",
+      "baslik": "MGM",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "hava",
+        "İstanbul"
+      ],
+      "not": "İstanbul tahmin sayfası açıldı, dinamik günlük değerler doğrulanamadı."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/duyurular",
+      "baslik": "Şehir Hatları",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "deniz ulaşımı"
+      ],
+      "not": "Duyuru sayfasında 11 Aralık canlı sefer teyidi alınamadı."
+    },
+    {
+      "url": "https://www.ido.com.tr/sefer-iptalleri",
+      "baslik": "İDO",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "deniz ulaşımı"
+      ],
+      "not": "İptal sayfası açıldı, canlı 11 Aralık seferi doğrulanamadı."
+    },
+    {
+      "url": "https://budo.burulas.com.tr/",
+      "baslik": "BUDO",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "deniz ulaşımı"
+      ],
+      "not": "Ana sayfa açıldı; 11 Aralık sefer teyidi yok."
+    },
+    {
+      "url": "https://www.cruisemapper.com/ports/istanbul-port-71?month=2026-12",
+      "baslik": "CruiseMapper",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "kruvaziyer",
+        "İstanbul"
+      ],
+      "not": "11 Aralık MS Hamburg 23.00, 12 Aralık 23.00 hareket planında."
+    },
+    {
+      "url": "https://www.cruisetimetables.com/istanbul-turkey-cruise-ship-schedule-2026.html",
+      "baslik": "CruiseTimetables",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "kruvaziyer"
+      ],
+      "not": "11 Aralık için Hamburg görünmüyor; 12 Aralık başka gemi listeleniyor."
+    },
+    {
+      "url": "https://www.metro.istanbul/",
+      "baslik": "Metro İstanbul",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "kara ulaşımı"
+      ],
+      "not": "Kış tarifelerine ilişkin duyurular görülüyor."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi",
+      "baslik": "Millî Saraylar / Topkapı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "müze"
+      ],
+      "not": "Kapalı gün salı, gişe 09.00–17.00."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Lokasyon/3/Dolmabahce-Sarayi",
+      "baslik": "Millî Saraylar / Dolmabahçe",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "müze"
+      ],
+      "not": "Kapalı gün pazartesi, gişe 09.00–17.00."
+    },
+    {
+      "url": "https://muze.gov.tr/muze-detay?SectionId=GLT01&DistId=MRK",
+      "baslik": "Kültür ve Turizm Bakanlığı, Galata Mevlevihanesi",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "müze",
+        "Mevlevilik"
+      ],
+      "not": "Galata Mevlevihanesi açık; pazartesi kapalı; 09.00–18.30, gişe 17.30."
+    },
+    {
+      "url": "https://www.iro.org.tr/2027-calisma-karti-basvurulari",
+      "baslik": "İRO, 2027 çalışma kartı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "çalışma kartı"
+      ],
+      "not": "2026 kartları 31 Ocak 2027’ye dek geçerli."
+    },
+    {
+      "url": "https://www.iso.org/standard/95228.html?browse=tc",
+      "baslik": "ISO/AWI 27087, proje kaydı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ISO",
+        "turist rehberliği",
+        "standart"
+      ],
+      "not": "24 Kasım 2026 proje onayı (10.99) ve çalışma programına kayıt (20.00); 10 Aralık erişiminde geliştirme aşamasında. Özet mesleki yeterlilik, etik, planlama, iletişim, sürdürülebilirlik ve eğitim tavsiyeleri; ulusal lisans düzenlemeleri ve AI rehberler kapsam dışı."
+    },
+    {
+      "url": "https://www.iso.org/committee/375396/x/catalogue/p/0/u/1/w/0/d/0",
+      "baslik": "ISO/TC 228 çalışma programı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ISO",
+        "standart"
+      ],
+      "not": "ISO/AWI 27087 geliştirilmekte; aşama 20.00."
+    },
+    {
+      "url": "https://www.feg-touristguides.com/webinars.php",
+      "baslik": "FEG Winter Academy",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "FEG",
+        "eğitim"
+      ],
+      "not": "2027 web seminerleri kaydı henüz açık değil; 2025–2026 önceki oturumları kapalı."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler/tursab-baskan-yardimcimiz-davut-gunaydin-turist-dijitalde-tur-sahada-rehber-ve-acenta-bu-donusume-hazir-mi-baslikli-panele-katildi",
+      "baslik": "TÜRSAB, 9 Aralık panel haberi",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "dijital dönüşüm",
+        "İRO",
+        "TÜRSAB"
+      ],
+      "not": "9 Aralık 2026 TÜRSAB, Davut Günaydın ve İRO Başkanı Selçuk Eracun’un dijital dönüşüm paneline katıldığını duyurdu; eşit rekabet koşulları vurgulandı."
+    },
+    {
+      "url": "https://www.tursab.org.tr/duyurular/gastronomi-turizmi-alaninda-faaliyet-gosteren-seyahat-acentalarimiza-yonelik-osmanli-mutfagi-deneyim-programi-hakkinda-duyuru",
+      "baslik": "TÜRSAB, 8 Aralık gastronomi duyurusu",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gastronomi",
+        "TÜRSAB"
+      ],
+      "not": "15 Aralık 13.00 Çemberlitaş başlangıç, Kapalıçarşı çevresi ve Osmanlı mutfağı atölyesi; acentalara yönelik sınırlı ve onaylı katılım."
+    },
+    {
+      "url": "https://www.istanbulmodern.org/kurumsal/tarihce",
+      "baslik": "İstanbul Modern, Tarihçe",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul tarihi",
+        "Karaköy",
+        "müze"
+      ],
+      "not": "Antrepo No. 4 2004’te müzeye dönüştürüldü; 14 yıl Karaköy binasında, yeni bina 4 Mayıs 2023 açıldı; rıhtım inşası 1879, antrepo 1910."
+    },
+    {
+      "url": "https://www.istanbulmodern.org/",
+      "baslik": "İstanbul Modern, güncel program",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul Modern",
+        "sergi"
+      ],
+      "not": "Akıp Giden Şehir 19 Kasım 2026–27 Haziran 2027; 10 Aralık erişiminde güncel sergilerde."
+    },
+    {
+      "url": "https://www.iso.org/committee/375396.html",
+      "baslik": "ISO/TC 228",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ISO"
+      ],
+      "not": "Tourism and related services teknik komitesi sayfası; çalışma programı bağlantısı."
+    },
+    {
+      "url": "https://www.iso.org/search.html?q=27087",
+      "baslik": "ISO araması 27087",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ISO"
+      ],
+      "not": "Arama sayfası açıldı ancak proje kaydı buradan okunamadı; çalışma programı üzerinden ulaşıldı."
+    },
+    {
+      "url": "https://www.feg-touristguides.com/",
+      "baslik": "FEG ana sayfa",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "FEG"
+      ],
+      "not": "Winter Academy bağlantısı ve Porto geçmiş toplantısı görülüyor."
+    },
+    {
+      "url": "https://www.feg-touristguides.com/newsletter.php",
+      "baslik": "FEG Newsletter",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "FEG"
+      ],
+      "not": "2026 Eylül ve Haziran arşiv sayıları görülüyor; Aralık yeni sayısı burada yok."
+    },
+    {
+      "url": "https://www.tursab.org.tr/duyurular",
+      "baslik": "TÜRSAB duyuruları",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "TÜRSAB"
+      ],
+      "not": "8 Aralık gastronomi duyurusu ve diğer güncel başlıklar görüldü."
+    },
+    {
+      "url": "https://www.tursab.org.tr/duyurular/anzak-gunu-bilgilendirme-toplantisi-hakkinda-duyuru-1",
+      "baslik": "TÜRSAB Anzak Günü bilgilendirme toplantısı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Gelibolu",
+        "turizm"
+      ],
+      "not": "1 Aralık duyurusu 7 Aralık toplantısını planlıyor, yeni etkinlik değil."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler/kultur-turizmi-ihtisas-baskanliginin-aylik-toplantisi-istanbul-sinema-muzesinde-gerceklestirildi",
+      "baslik": "TÜRSAB kültür turizmi toplantısı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "kültür turizmi"
+      ],
+      "not": "9 Aralık: İstanbul Sinema Müzesi’nde hibrit toplantı ve sinema turizmi gündemi."
+    },
+    {
+      "url": "https://www.suryanikadim.org/takvim.php",
+      "baslik": "Süryani Kadim Metropolitliği, 2026 takvimi",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Süryaniler",
+        "inanç takvimi"
+      ],
+      "not": "2026 takvimi görsel sayfaları mevcut; Aralık sayfası ayrıca incelendi."
+    },
+    {
+      "url": "https://www.suryanikadim.org/images/takvim/Orj/0006.jpg",
+      "baslik": "Süryani 2026 takvimi, Kasım-Aralık sayfası",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Süryaniler",
+        "inanç takvimi"
+      ],
+      "not": "Aralık listesinde 10 Aralık Aziz Behnam ve Sara anması, 15 Aralık Noel orucu başlangıcı; 11 Aralık ayrı kutlama olarak listelenmemiş."
+    },
+    {
+      "url": "https://ec-patr.org/",
+      "baslik": "Fener Rum Patrikhanesi",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rum Ortodoks",
+        "inanç"
+      ],
+      "not": "Ana sayfa açıldı; 11 Aralık yerel kutlama programı doğrulanamadı."
+    },
+    {
+      "url": "https://www.vaticannews.va/en/liturgical-holidays.html",
+      "baslik": "Vatican News, litürjik takvim",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Katolik",
+        "inanç takvimi"
+      ],
+      "not": "Takvim sayfası açıldı; 11 Aralık yerel programı doğrulanamadı."
+    },
+    {
+      "url": "https://akom.ibb.istanbul/",
+      "baslik": "AKOM ana sayfa",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "hava"
+      ],
+      "not": "10 Aralık erişiminde önceki kar uyarıları görüldü; 11 Aralık özel uyarısı teyit edilmedi."
+    },
+    {
+      "url": "https://www.tureb.org.tr/",
+      "baslik": "TUREB ana sayfa",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "TUREB"
+      ],
+      "not": "Güncel program sonucu kamuya açık sayfada doğrulanamadı."
+    },
+    {
+      "url": "https://hayem.harran.edu.tr/",
+      "baslik": "Harran Üniversitesi HAYEM",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "eğitim"
+      ],
+      "not": "Yeni alt sayfaya taşındığına ilişkin bildirim; eğitim açılışı teyit edilmedi."
+    },
+    {
+      "url": "https://www.istanbulmodern.org/kurumsal/hakkimizda",
+      "baslik": "İstanbul Modern, Hakkımızda",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul Modern"
+      ],
+      "not": "Kurumsal tanıtım sayfası açıldı; tarihçe ayrıca okundu."
+    },
+    {
+      "url": "https://www.radarturkiye.com/blog/yerebatan-sarnici",
+      "baslik": "Radar Türkiye, Yerebatan Sarnıcı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kültür"
+      ],
+      "not": "İmparator Justinianus döneminde yapılan yeraltı sarnıcı anlatılıyor; ziyaret koşulu bu metinden teyit edilmedi."
+    },
+    {
+      "url": "https://wftga.org/",
+      "baslik": "WFTGA",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "WFTGA"
+      ],
+      "not": "2027 Karadağ eğitimi ve diğer etkinlik bağlantıları görülüyor; dün yayımlanan eğitim haberi tekrar edilmedi."
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/356/",
+      "baslik": "UNESCO İstanbul’un Tarihî Alanları",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "UNESCO"
+      ],
+      "not": "1985 Dünya Mirası kaydı, tarihî anıtlar ve şehir dokusu."
+    },
+    {
+      "url": "https://b2b.muze.gov.tr/",
+      "baslik": "İş Ortağı Portalı",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "müze"
+      ],
+      "not": "Kamuya açık giriş ekranı, giriş gerektiren veri incelenmedi."
+    },
+    {
+      "url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6326.pdf",
+      "baslik": "6326 sayılı Turist Rehberliği Meslek Kanunu",
+      "erisim_tarihi": "2026-12-10",
+      "gorunurluk": "kamu",
+      "konular": [
+        "mevzuat"
+      ],
+      "not": "Kanun metni kontrol edildi; 4. madde mesleğin icrası, 6. madde yazılı sözleşme."
     }
   ]
 }
