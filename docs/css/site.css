@@ -495,3 +495,24 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 .archive-single .archive-compact>li { border-right:1px solid var(--rule); }
 @media(max-width:850px) { .archive-columns { grid-template-columns:1fr; } }
 @media(max-width:580px) { .archive-single .archive-compact { grid-template-columns:1fr; } .archive-tabs a { padding:8px; } }
+
+/* Sesli sayı: Lâlâ kutusunun altında, cihazın Türkçe okuma sesi */
+.sesli-dinle { margin-top:15px; padding:14px 0 0; border-top:1px solid #4A79B8; color:#fff; }
+.sesli-dinle h3 { display:flex; align-items:center; gap:8px; margin:0 0 6px; font:700 18px/1.25 var(--ui); color:#fff; }
+.sesli-dinle h3 svg { color:var(--saffron); flex:0 0 auto; }
+.sesli-dinle .ses-aciklama { margin:0 0 10px; font-size:13px; }
+.ses-ayarlar { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:8px; }
+.ses-ayarlar label,.ses-voice { display:block; font:600 12px/1.4 var(--ui); color:#E7F1FF; min-width:0; }
+.sesli-dinle select { font:14px var(--ui); background:#fff; color:var(--night); min-width:0; width:100%; margin:4px 0 8px; padding:8px 6px; border:1px solid #B6CAE2; border-radius:4px; }
+.ses-kontroller,.ses-atlama { display:flex; flex-wrap:wrap; gap:6px; }
+.sesli-dinle button { font:700 12px/1.25 var(--ui); color:#E7F1FF; background:#203959; border:1px solid #7595B9; border-radius:4px; min-height:38px; padding:8px 9px; cursor:pointer; }
+.sesli-dinle button.ses-play { display:flex; align-items:center; justify-content:center; gap:5px; flex:1 1 115px; background:var(--saffron); color:var(--night); border-color:var(--saffron); font-size:14px; }
+.sesli-dinle button:not(:disabled):hover { filter:brightness(1.14); }
+.sesli-dinle button:disabled { opacity:.48; cursor:default; }
+.ses-atlama { margin-top:6px; }
+.ses-atlama button { flex:1 1 auto; min-height:34px; }
+.sesli-dinle progress { display:block; width:100%; height:6px; margin:10px 0 7px; accent-color:var(--saffron); }
+.sesli-dinle .ses-durum { margin:0; min-height:1.5em; color:#fff; font-size:12px; overflow-wrap:anywhere; }
+.sesli-dinle .ses-not { margin:4px 0 0; font-size:11px; color:var(--band-sub); }
+.sesli-dinle :focus-visible { outline:2px solid #F2A900; outline-offset:3px; }
+@media print { .sesli-dinle { display:none!important; } }

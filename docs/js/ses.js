@@ -1,0 +1,468 @@
+/* Lâlâ'nın sesli Yevmiye okuyucusu. Yalnız açık sayı metni ve tarayıcının ses motoru kullanılır. */
+(function () {
+  "use strict";
+
+  function init() {
+    var panel = document.getElementById("sesli-dinle");
+    var start = document.getElementById("ses-baslat");
+    var pause = document.getElementById("ses-duraklat");
+    var stop = document.getElementById("ses-durdur");
+    var prev = document.getElementById("ses-onceki");
+    var next = document.getElementById("ses-sonraki");
+    var speed = document.getElementById("ses-hiz");
+    var selection = document.getElementById("ses-secim");
+    var status = document.getElementById("ses-durum");
+    var progress = document.getElementById("ses-ilerleme");
+    var voiceSelect = document.getElementById("ses-voice");
+    var box = document.getElementById("yv-box");
+    var issueSection = document.getElementById("yevmiye");
+    if (!panel || !start || !pause || !stop || !prev || !next || !speed || !selection || !status || !box) return;
+
+    var synth = window.speechSynthesis;
+    var supported = !!(synth && typeof window.SpeechSynthesisUtterance === "function");
+    var state = "idle";
+    var chapters = [], chapterIndex = 0, chunkIndex = 0, offset = 0;
+    var generation = 0, activeUtterance = null, readingArticle = null, voices = [];
+    var awaitingStart = false, refreshTimer = 0;
+
+    function setStatus(message) {
+      if (status.textContent !== message) status.textContent = message;
+    }
+
+    function currentArticle() {
+      if (issueSection && issueSection.hidden) return null;
+      var article = box.querySelector("article.yv[data-tarih]");
+      var hash = /^#yevmiye-(\d{4}-\d{2}-\d{2})/.exec(window.location.hash);
+      // Yeni bir sayıya geçişte eski DOM okunmasın.
+      if (hash && article && article.getAttribute("data-tarih") !== hash[1]) return null;
+      return article;
+    }
+
+    function dateLabel(article) {
+      var raw = article.getAttribute("data-tarih");
+      if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) return "";
+      try {
+        return new Intl.DateTimeFormat("tr-TR", {
+          day: "numeric", month: "long", year: "numeric", weekday: "long", timeZone: "UTC"
+        }).format(new Date(raw + "T12:00:00Z"));
+      } catch (_) { return raw; }
+    }
+
+    function cleanText(node) {
+      var copy = node.cloneNode(true);
+      copy.querySelectorAll("svg, img, picture, script, style, nav, button, input, select, [aria-hidden='true'], a.src, a.ref, .n, .yv-credit, .birlesik-rozet, .yv-icindekiler").forEach(function (el) { el.remove(); });
+      copy.querySelectorAll("br").forEach(function (el) { el.replaceWith(" "); });
+      return copy.textContent
+        .replace(/\[\s*\d+\s*\]/g, "")
+        .replace(/\u00a0/g, " ")
+        .replace(/\bYEVMİYE\b/g, "Yevmiye")
+        .replace(/\s*[·•]\s*/g, ", ")
+        .replace(/\s+[—–]\s+/g, ", ")
+        .replace(/\s*°\s*C\b/g, " derece")
+        .replace(/%\s*(\d+(?:[,.]\d+)?)/g, "yüzde $1")
+        .replace(/\bkm\/sa\b/gi, "kilometre bölü saat")
+        .replace(/\bsa\s+(?=\d)/g, "saat ")
+        .replace(/\bdk\b/g, "dakika")
+        .replace(/\s+/g, " ")
+        .replace(/\s+([,.;:!?])/g, "$1")
+        .trim();
+    }
+
+    function asSentence(text) {
+      if (!text) return "";
+      return /[.!?…]["'”’)]?$/.test(text) ? text : text + ".";
+    }
+
+    // Başlık ve paragraflar ayrı konuşma öbekleri: imla ve Türkçe cümle sınırlarını koru.
+    function blocks(node) {
+      var selector = "h1,h2,h3,h4,h5,h6,p,li,dt,dd";
+      var result = [];
+      var candidates = node.matches(selector) ? [node] : Array.from(node.querySelectorAll(selector));
+      candidates.forEach(function (el) {
+        if (el.closest("nav, .yv-icindekiler, .yv-credit, .birlesik-rozet, [aria-hidden='true']")) return;
+        // İç içe paragraf/liste varsa aynı metni iki defa okuma.
+        if (el.querySelector(selector)) return;
+        var value = cleanText(el);
+        if (!value) return;
+        result.push({ text: asSentence(value), heading: /^H[1-6]$/.test(el.tagName) || el.classList.contains("birlesik-etiket") });
+      });
+      if (!result.length && !candidates.length) {
+        var value = cleanText(node);
+        if (value) result.push({ text: asSentence(value), heading: false });
+      }
+      return result;
+    }
+
+    function splitText(text, limit) {
+      var sentences = [];
+      try {
+        if (typeof Intl.Segmenter === "function") {
+          sentences = Array.from(new Intl.Segmenter("tr", { granularity: "sentence" }).segment(text),
+            function (part) { return part.segment.trim(); });
+        }
+      } catch (_) { /* Eski tarayıcılarda noktalama temelli yedek. */ }
+      if (!sentences.length) {
+        var rest = text.trim();
+        var boundary = /[.!?…]+["'”’)]?\s+/g, match, cut = 0;
+        while ((match = boundary.exec(rest))) {
+          sentences.push(rest.slice(cut, boundary.lastIndex).trim());
+          cut = boundary.lastIndex;
+        }
+        if (cut < rest.length) sentences.push(rest.slice(cut).trim());
+      }
+      var result = [], partial = "";
+      function flush() { if (partial) { result.push(partial); partial = ""; } }
+      sentences.filter(Boolean).forEach(function (sentence) {
+        if (sentence.length <= limit) {
+          if (partial && partial.length + sentence.length + 1 > limit) flush();
+          partial += (partial ? " " : "") + sentence;
+          return;
+        }
+        flush();
+        // Uzun cümleler Chrome/Safari ses motorunun uzun öbek sorununu önlemek için
+        // önce virgül/noktalı virgülden, sonra sözcük sınırından ayrılır.
+        while (sentence.length > limit) {
+          var first = sentence.slice(0, limit + 1);
+          var idx = Math.max(first.lastIndexOf("; "), first.lastIndexOf(", "), first.lastIndexOf(": "));
+          if (idx >= Math.floor(limit * 0.55)) idx += 1;
+          else idx = first.lastIndexOf(" ");
+          if (idx < 1) idx = limit;
+          result.push(sentence.slice(0, idx).trim());
+          sentence = sentence.slice(idx).trim();
+        }
+        partial = sentence;
+      });
+      flush();
+      return result;
+    }
+
+    function extract(article) {
+      var body = article.querySelector(".yv-body");
+      if (!body) return [];
+      var sections = [];
+      var front = [{ text: asSentence("Rehber Gündemi Yevmiye. " + dateLabel(article)), heading: true }];
+      article.querySelectorAll(".yv-cal > div").forEach(function (row) {
+        var label = row.querySelector("dt"), value = row.querySelector("dd");
+        if (label && value) front.push({ text: asSentence(cleanText(label) + ": " + cleanText(value)), heading: false });
+      });
+      var current = { label: "Takvim ve gökyüzü", kind: "saha", blocks: front };
+      function flush() {
+        if (current && current.blocks.length) sections.push(current);
+        current = null;
+      }
+      function add(label, kind, paragraphs) {
+        flush();
+        if (paragraphs.length) sections.push({ label: label, kind: kind, blocks: paragraphs });
+      }
+      Array.from(body.children).forEach(function (node) {
+        if (node.matches("header, nav, .yv-credit, .yv-icindekiler")) return;
+        if (node.matches(".yv-intro, .yv-sky")) {
+          if (node.matches(".yv-sky")) front.push({ text: "Takvim ve gökyüzü.", heading: true });
+          front.push.apply(front, blocks(node));
+        } else if (node.matches(".yv-inanc")) {
+          add("İnanç takvimi", "saha", blocks(node));
+        } else if (node.matches("#gunun-gundemi")) {
+          add("Yevmiye Gündem", "gundem", blocks(node));
+        } else if (node.matches("#gunun-nostaljigi")) {
+          add("Yevmiye Nostaljik", "nostaljik", blocks(node));
+        } else if (node.matches("#gunun-temasi")) {
+          add("Günün teması", "tema", blocks(node));
+        } else if (node.matches(".yv-h")) {
+          flush();
+          current = { label: cleanText(node), kind: "saha", blocks: blocks(node) };
+        } else if (node.matches(".yv-not")) {
+          add("Doğrulama ve kaynak notu", "not", [{ text: "Doğrulama ve kaynak notu.", heading: true }].concat(blocks(node)));
+        } else if (node.matches(".yv-detay")) {
+          var heading = node.querySelector(".yv-h, h3, h4");
+          add(heading ? cleanText(heading) : "Saha ayrıntıları", "saha", blocks(node));
+        } else if (current) {
+          current.blocks.push.apply(current.blocks, blocks(node));
+        } else {
+          add("Yevmiye", "saha", blocks(node));
+        }
+      });
+      flush();
+      return sections.map(function (part) {
+        var chunks = [];
+        part.blocks.forEach(function (block) {
+          splitText(block.text, 230).forEach(function (text) {
+            if (text) chunks.push({ text: text, heading: block.heading });
+          });
+        });
+        return { label: part.label, kind: part.kind, chunks: chunks };
+      }).filter(function (part) { return part.chunks.length > 0; });
+    }
+
+    function refreshVoices() {
+      if (!supported) return;
+      var previous = voiceSelect ? voiceSelect.value : "";
+      var available;
+      try { available = synth.getVoices(); } catch (_) { available = []; }
+      voices = Array.from(available || []).filter(function (voice) {
+        return /^tr(?:[-_]|$)/i.test(voice.lang || "");
+      }).sort(function (a, b) {
+        return Number(b.localService) - Number(a.localService) ||
+          Number(b.default) - Number(a.default) || a.name.localeCompare(b.name, "tr");
+      });
+      if (voiceSelect) {
+        voiceSelect.replaceChildren();
+        var automatic = document.createElement("option");
+        automatic.textContent = voices.length ? "Otomatik" : "Türkçe ses bulunamadı";
+        automatic.value = "";
+        voiceSelect.appendChild(automatic);
+        voices.forEach(function (voice) {
+          var option = document.createElement("option");
+          option.value = voice.voiceURI || voice.name;
+          option.textContent = voice.name;
+          voiceSelect.appendChild(option);
+        });
+        if (voices.some(function (voice) { return (voice.voiceURI || voice.name) === previous; })) voiceSelect.value = previous;
+        voiceSelect.disabled = !voices.length;
+      }
+    }
+
+    function chosenVoice() {
+      var desired = voiceSelect ? voiceSelect.value : "";
+      return voices.find(function (voice) { return (voice.voiceURI || voice.name) === desired; }) || voices[0] || null;
+    }
+
+    function updateProgress() {
+      if (!progress) return;
+      var total = chapters.reduce(function (n, part) {
+        return n + part.chunks.reduce(function (m, chunk) { return m + chunk.text.length; }, 0);
+      }, 0);
+      var done = 0;
+      for (var c = 0; c < chapterIndex && c < chapters.length; c++) {
+        chapters[c].chunks.forEach(function (chunk) { done += chunk.text.length; });
+      }
+      if (chapters[chapterIndex]) {
+        for (var i = 0; i < chunkIndex && i < chapters[chapterIndex].chunks.length; i++) done += chapters[chapterIndex].chunks[i].text.length;
+        done += offset;
+      }
+      progress.max = 100;
+      progress.value = total ? Math.round(100 * Math.min(done, total) / total) : 0;
+      if (state === "ended" && total) progress.value = 100;
+      progress.setAttribute("aria-valuetext", total ? "yüzde " + progress.value : "Henüz başlamadı");
+    }
+
+    function controls() {
+      var hasIssue = !!currentArticle();
+      var engaged = state === "playing" || state === "paused";
+      start.disabled = !supported || !hasIssue || engaged;
+      pause.disabled = !engaged;
+      stop.disabled = !engaged;
+      prev.disabled = !engaged || chapterIndex < 1;
+      next.disabled = !engaged || chapterIndex >= chapters.length - 1;
+      pause.textContent = state === "paused" ? "Devam et" : "Duraklat";
+      speed.disabled = !supported;
+      selection.disabled = !hasIssue;
+      panel.setAttribute("data-ses-durum", state);
+      updateProgress();
+    }
+
+    function syncSelection() {
+      var article = currentArticle();
+      var selected = selection.value;
+      var supportedKinds = { all: true, saha: true,
+        gundem: !!(article && article.querySelector("#gunun-gundemi")),
+        nostaljik: !!(article && article.querySelector("#gunun-nostaljigi")),
+        tema: !!(article && article.querySelector("#gunun-temasi")) };
+      Array.from(selection.options).forEach(function (option) {
+        option.disabled = Object.prototype.hasOwnProperty.call(supportedKinds, option.value) && !supportedKinds[option.value];
+      });
+      if (supportedKinds[selected] === false) selection.value = "all";
+    }
+
+    function invalidate() {
+      generation++;
+      if (activeUtterance) {
+        activeUtterance = null;
+        try { synth.cancel(); } catch (_) { /* tarayıcı sesi sona ermiş olabilir */ }
+      }
+    }
+
+    function reset(message) {
+      invalidate();
+      state = "idle"; chapters = []; chapterIndex = 0; chunkIndex = 0; offset = 0; readingArticle = null;
+      controls();
+      if (message) setStatus(message);
+    }
+
+    function readyMessage() {
+      var article = currentArticle();
+      if (!supported) return "Bu tarayıcı sesli okumayı desteklemiyor.";
+      if (!article) return "Dinlemek için bir Yevmiye sayısı açın.";
+      if (!voices.length) return "Türkçe ses aranıyor. Dinle düğmesine basarak yeniden kontrol edebilirsiniz.";
+      return dateLabel(article) + " · Sesli okumaya hazır.";
+    }
+
+    function chapterStatus() {
+      var part = chapters[chapterIndex];
+      if (!part) return;
+      var label = part.label + " · " + (chapterIndex + 1) + "/" + chapters.length;
+      setStatus((state === "paused" ? "Duraklatıldı: " : "Dinleniyor: ") + label);
+    }
+
+    function finished() {
+      activeUtterance = null;
+      state = "ended";
+      chapterIndex = chapters.length; chunkIndex = 0; offset = 0;
+      controls();
+      setStatus("Sesli okuma tamamlandı.");
+    }
+
+    function fail(message) {
+      invalidate();
+      state = "idle"; chapters = []; chapterIndex = 0; chunkIndex = 0; offset = 0; readingArticle = null;
+      controls();
+      setStatus(message);
+    }
+
+    function speakChunk() {
+      if (state !== "playing") return;
+      if (currentArticle() !== readingArticle) { reset(readyMessage()); return; }
+      if (chapterIndex >= chapters.length) { finished(); return; }
+      var part = chapters[chapterIndex];
+      if (chunkIndex >= part.chunks.length) {
+        chapterIndex++; chunkIndex = 0; offset = 0;
+        if (chapterIndex >= chapters.length) { finished(); return; }
+        part = chapters[chapterIndex];
+        chapterStatus();
+      }
+      var chunk = part.chunks[chunkIndex];
+      var relativeOffset = offset;
+      var remaining = chunk.text.slice(relativeOffset).trimStart();
+      relativeOffset = chunk.text.length - remaining.length;
+      if (!remaining) {
+        chunkIndex++; offset = 0; speakChunk(); return;
+      }
+      var voice = chosenVoice();
+      if (!voice) {
+        fail("Türkçe ses bulunamadı. Cihazınızın konuşma ayarlarından Türkçe bir ses yükleyip yeniden deneyin.");
+        return;
+      }
+      var utterance = new SpeechSynthesisUtterance(remaining);
+      var rawRate = parseFloat(speed.value) || 1;
+      var rate = Math.max(0.65, Math.min(1.5, rawRate));
+      utterance.voice = voice;
+      utterance.lang = voice.lang || "tr-TR";
+      utterance.rate = rate;
+      utterance.pitch = chunk.heading ? 1.04 : 1.0;
+      utterance.volume = 1;
+      var token = ++generation;
+      activeUtterance = utterance;
+      updateProgress(); controls();
+      utterance.onboundary = function (event) {
+        if (token !== generation || state !== "playing") return;
+        if (typeof event.charIndex === "number" && event.charIndex >= 0 && event.charIndex <= remaining.length) {
+          offset = relativeOffset + event.charIndex;
+          updateProgress();
+        }
+      };
+      utterance.onend = function () {
+        if (token !== generation || state !== "playing") return;
+        activeUtterance = null;
+        chunkIndex++; offset = 0;
+        // Noktalama ve bölüm sınırlarında kısa, doğal bir boşluk bırak.
+        window.setTimeout(function () {
+          if (token === generation && state === "playing") speakChunk();
+        }, chunk.heading ? 280 : (chunkIndex === part.chunks.length ? 400 : 100));
+      };
+      utterance.onerror = function (event) {
+        if (token !== generation) return;
+        fail(event && event.error === "not-allowed" ?
+          "Tarayıcı sesli okumayı başlatmadı. Dinle düğmesine yeniden dokunun." :
+          "Ses motoru okumayı sürdüremedi. Başka bir Türkçe ses seçerek yeniden deneyin.");
+      };
+      try { synth.speak(utterance); }
+      catch (_) { fail("Sesli okuma başlatılamadı. Tarayıcınızın Türkçe konuşma sesini kontrol edin."); }
+    }
+
+    function begin() {
+      if (!supported) return;
+      var article = currentArticle();
+      if (!article) { setStatus(readyMessage()); controls(); return; }
+      refreshVoices();
+      if (!chosenVoice()) {
+        awaitingStart = true;
+        setStatus("Türkçe sesler yükleniyor. Ses bulunmazsa cihazınızın konuşma ayarlarından Türkçe bir ses yükleyin.");
+        clearTimeout(refreshTimer);
+        refreshTimer = window.setTimeout(function () {
+          awaitingStart = false; refreshVoices();
+          setStatus(voices.length ? "Türkçe ses hazır. Dinle düğmesine yeniden dokunun." :
+            "Türkçe ses bulunamadı. Cihazınızın konuşma ayarlarında Türkçe bir ses seçin veya yükleyin.");
+        }, 900);
+        return;
+      }
+      invalidate();
+      var kind = selection.value;
+      chapters = extract(article).filter(function (part) { return kind === "all" || part.kind === kind; });
+      if (!chapters.length) {
+        fail("Bu sayıda seçilen bölüm bulunamadı."); return;
+      }
+      readingArticle = article; chapterIndex = 0; chunkIndex = 0; offset = 0; state = "playing";
+      chapterStatus(); controls(); speakChunk();
+    }
+
+    start.addEventListener("click", begin);
+    pause.addEventListener("click", function () {
+      if (state === "playing") {
+        // Native pause/resume bazı mobil motorlarda takılabiliyor; son güvenilir
+        // sözcük sınırından yeniden başlatılacak şekilde durdur.
+        invalidate(); state = "paused"; chapterStatus(); controls();
+      } else if (state === "paused") {
+        state = "playing"; chapterStatus(); controls(); speakChunk();
+      }
+    });
+    stop.addEventListener("click", function () { reset("Sesli okuma durduruldu."); });
+    function skip(direction) {
+      if (state !== "playing" && state !== "paused") return;
+      var target = chapterIndex + direction;
+      if (target < 0 || target >= chapters.length) return;
+      invalidate(); chapterIndex = target; chunkIndex = 0; offset = 0;
+      chapterStatus(); controls();
+      if (state === "playing") speakChunk();
+    }
+    prev.addEventListener("click", function () { skip(-1); });
+    next.addEventListener("click", function () { skip(1); });
+    selection.addEventListener("change", function () { reset(readyMessage()); });
+    if (voiceSelect) voiceSelect.addEventListener("change", function () {
+      if (state === "playing") { invalidate(); speakChunk(); }
+      else if (state !== "paused") setStatus(readyMessage());
+    });
+
+    function issueChanged() {
+      if (readingArticle && currentArticle() !== readingArticle) reset();
+      syncSelection();
+      controls();
+      if (state === "idle") setStatus(readyMessage());
+    }
+    window.addEventListener("hashchange", function () {
+      if (state === "playing" || state === "paused") reset("Sayı değişti; yeniden dinleyebilirsiniz.");
+      window.setTimeout(issueChanged, 0);
+    });
+    window.addEventListener("pagehide", function () { reset(); });
+    if (typeof MutationObserver === "function") {
+      var observer = new MutationObserver(issueChanged);
+      observer.observe(box, { childList: true });
+      if (issueSection) observer.observe(issueSection, { attributes: true, attributeFilter: ["hidden"] });
+    }
+    if (supported) {
+      var onVoices = function () {
+        refreshVoices();
+        if (awaitingStart && voices.length) {
+          awaitingStart = false;
+          clearTimeout(refreshTimer);
+          setStatus("Türkçe ses hazır. Dinle düğmesine yeniden dokunun.");
+        } else if (state === "idle") setStatus(readyMessage());
+      };
+      if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", onVoices);
+      else if ("onvoiceschanged" in synth) synth.onvoiceschanged = onVoices;
+      refreshVoices();
+    }
+    issueChanged();
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+}());

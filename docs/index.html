@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261210ses">
 </head>
 <body>
 <header class="mast">
@@ -28,6 +28,24 @@
       <div class="lala-examples" aria-label="Örnek sorular"><button type="button" data-lala="Çalışma kartı">Çalışma kartı</button><button type="button" data-lala="Müze ziyaret koşulları">Müzeler</button><button type="button" data-lala="Ayasofya">Ayasofya</button></div>
       <label class="lala-scope"><span>Arama kapsamı</span><select id="lala-scope"><option value="all">Tüm zamanlar ve kaynaklar</option><option value="source">Özgün kurum ve yayın kaynakları</option><option value="issue">Yevmiye ve eski arşiv</option></select></label>
       <div id="lala-results" class="lala-results" aria-live="polite" hidden></div>
+      <section class="sesli-dinle" id="sesli-dinle" aria-labelledby="ses-baslik">
+        <h3 id="ses-baslik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 18 0v5a2 2 0 0 1-2 2h-2v-7h4M3 12h4v7H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> YEVMİYE’yi sesli dinle</h3>
+        <p class="ses-aciklama">Günün sayısını veya istediğiniz bölümü Türkçe dinleyin.</p>
+        <div class="ses-ayarlar">
+          <label for="ses-secim">Bölüm<select id="ses-secim"><option value="all">Tüm sayı</option><option value="saha">Günün sahası</option><option value="gundem">YEVMİYE Gündem</option><option value="nostaljik">YEVMİYE Nostaljik</option><option value="tema">Günün teması</option></select></label>
+          <label for="ses-hiz">Okuma hızı<select id="ses-hiz"><option value="0.85">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option><option value="1.3">Çok hızlı</option></select></label>
+        </div>
+        <label class="ses-voice" for="ses-voice">Türkçe ses<select id="ses-voice"><option value="">Otomatik</option></select></label>
+        <div class="ses-kontroller">
+          <button id="ses-baslat" type="button" class="ses-play"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false" width="16" height="16"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg> Sesli dinle</button>
+          <button id="ses-duraklat" type="button" disabled>Duraklat</button>
+          <button id="ses-durdur" type="button" disabled>Durdur</button>
+        </div>
+        <div class="ses-atlama"><button id="ses-onceki" type="button" disabled>Önceki bölüm</button><button id="ses-sonraki" type="button" disabled>Sonraki bölüm</button></div>
+        <progress id="ses-ilerleme" max="100" value="0" aria-label="Okuma ilerlemesi"></progress>
+        <p id="ses-durum" class="ses-durum" role="status" aria-live="polite">Hazırlanıyor…</p>
+        <p class="ses-aciklama ses-not">Cihazın Türkçe dijital okuma sesini kullanır. Ses ve vurgu kalitesi cihaza göre değişebilir.</p>
+      </section>
     </section>
   </div>
   <div class="datebar"><div class="wrap"><span id="issue-date">13 Kasım 2026, Cuma</span><span class="weekly">Her akşam 19.00 · Ertesi günün sayısı</span></div></div>
@@ -127,5 +145,6 @@
 <script src="js/site.js"></script>
 <script src="js/dil.js"></script>
 <script src="js/lala.js"></script>
+<script src="js/ses.js"></script>
 </body>
 </html>
