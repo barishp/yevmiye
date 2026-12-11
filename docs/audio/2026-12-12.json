@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-12",
   "voice": "Yapay zekâ erkek anlatıcısı · sıcak, orta-tok ses",
-  "source_sha256": "ab78f29accac5cb05d80d6f5af84d1aa1d2699ac9ca45dee78ebe5e6dbc7ccda",
+  "source_sha256": "f73eddd470a67df0eb1186968591c07a02e15dfa73be61f1b963ca310bea5f6b",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -70,7 +70,7 @@
       "kind": "gundem",
       "label": "GÜNDEM",
       "file": "audio/2026-12-12-10.mp3",
-      "duration_seconds": 287.62
+      "duration_seconds": 284.57
     },
     {
       "kind": "nostaljik",
@@ -92,5 +92,5 @@
     }
   ],
   "full_file": "audio/2026-12-12-tum.mp3",
-  "full_duration_seconds": 871.85
+  "full_duration_seconds": 868.8
 }
