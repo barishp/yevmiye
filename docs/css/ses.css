@@ -1,4 +1,4 @@
-/* Sesli sayı: Logonun altında, cihazın Türkçe okuma sesi */
+/* Sesli sayı: Logonun altında, önceden hazırlanmış erkek anlatıcı */
 .sesli-dinle { box-sizing:border-box; max-width:100%; width:min(100%, 35rem); margin-top:14px; padding:10px 12px; border:1px solid #4A79B8; border-radius:6px; background:#162A4A; color:#fff; font-family:var(--ui); }
 .sesli-dinle h3 { display:flex; align-items:center; gap:7px; margin:0 0 8px; font:700 15px/1.25 var(--ui); color:#fff; }
 .sesli-dinle h3 svg { color:var(--saffron); flex:0 0 auto; }
@@ -31,3 +31,6 @@
 .sesli-dinle[data-ses-durum="idle"] .ses-durum { margin-top:6px; }
 
 .sesli-dinle .ses-not a { color:#D7E5F7; text-decoration:underline; }
+
+.sesli-dinle .ses-mp3-link { display:block; margin-top:6px; color:#D7E5F7; font-size:12px; line-height:1.4; text-decoration:underline; overflow-wrap:anywhere; }
+.sesli-dinle .ses-mp3-link[hidden] { display:none; }

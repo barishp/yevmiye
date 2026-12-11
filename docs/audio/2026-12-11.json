@@ -1,93 +1,96 @@
 {
   "tarih": "2026-12-11",
-  "voice": "Yapay zekâ anlatıcısı · tok ve sakin erkek sesi",
+  "voice": "Yapay zekâ erkek anlatıcısı · sıcak, orta-tok ses",
   "source_sha256": "e3d681fce3b4e9e59fa8db0291a432ef321ae67211130cecc6c0ffdfd76180be",
   "attribution": {
-    "model": "wite-tech/pocket-tts-turkish",
-    "model_url": "https://huggingface.co/wite-tech/pocket-tts-turkish",
-    "license": "CC-BY-4.0",
-    "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "voice": "male_1",
-    "synthetic": true
+    "model": "empiriolabsai/canora-turkish",
+    "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "voice": "emre",
+    "synthetic": true,
+    "revision": "26d21703451b577bd6f63a2e5f6895122dd59263"
   },
   "chapters": [
     {
       "kind": "saha",
       "label": "Takvim ve gökyüzü",
       "file": "audio/2026-12-11-01.mp3",
-      "duration_seconds": 44.52
+      "duration_seconds": 55.06
     },
     {
       "kind": "saha",
       "label": "İnanç takvimi",
       "file": "audio/2026-12-11-02.mp3",
-      "duration_seconds": 22.1
+      "duration_seconds": 29.62
     },
     {
       "kind": "saha",
       "label": "Hava ve deniz",
       "file": "audio/2026-12-11-03.mp3",
-      "duration_seconds": 34.56
+      "duration_seconds": 42.74
     },
     {
       "kind": "saha",
       "label": "Deniz ulaşımı",
       "file": "audio/2026-12-11-04.mp3",
-      "duration_seconds": 16.56
+      "duration_seconds": 22.03
     },
     {
       "kind": "saha",
       "label": "Kruvaziyer",
       "file": "audio/2026-12-11-05.mp3",
-      "duration_seconds": 22.94
+      "duration_seconds": 30.6
     },
     {
       "kind": "saha",
       "label": "Kara ulaşımı",
       "file": "audio/2026-12-11-06.mp3",
-      "duration_seconds": 18.82
+      "duration_seconds": 24.24
     },
     {
       "kind": "saha",
       "label": "Müzeler ve ören yerleri",
       "file": "audio/2026-12-11-07.mp3",
-      "duration_seconds": 29.52
+      "duration_seconds": 34.75
     },
     {
       "kind": "saha",
       "label": "Törenler ve organizasyonlar",
       "file": "audio/2026-12-11-08.mp3",
-      "duration_seconds": 22.9
+      "duration_seconds": 28.51
     },
     {
       "kind": "saha",
       "label": "Mesleki hatırlatma",
       "file": "audio/2026-12-11-09.mp3",
-      "duration_seconds": 19.2
+      "duration_seconds": 25.08
     },
     {
       "kind": "gundem",
       "label": "GÜNDEM",
       "file": "audio/2026-12-11-10.mp3",
-      "duration_seconds": 172.78
+      "duration_seconds": 212.33
     },
     {
       "kind": "nostaljik",
       "label": "NOSTALJİ",
       "file": "audio/2026-12-11-11.mp3",
-      "duration_seconds": 61.58
+      "duration_seconds": 72.96
     },
     {
       "kind": "tema",
       "label": "Günün teması",
       "file": "audio/2026-12-11-12.mp3",
-      "duration_seconds": 30.02
+      "duration_seconds": 38.64
     },
     {
       "kind": "saha",
       "label": "Ziyaretçilerle ne konuşalım?",
       "file": "audio/2026-12-11-13.mp3",
-      "duration_seconds": 38.28
+      "duration_seconds": 46.92
     }
-  ]
+  ],
+  "full_file": "audio/2026-12-11-tum.mp3",
+  "full_duration_seconds": 663.48
 }

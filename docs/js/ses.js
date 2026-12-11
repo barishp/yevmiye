@@ -1,4 +1,4 @@
-/* Lâlâ'nın sesli Yevmiye okuyucusu. Yalnız açık sayı metni ve tarayıcının ses motoru kullanılır. */
+/* Lâlâ'nın sesli Yevmiye okuyucusu. Öncelik onaylı, kayıtlı erkek anlatıcıdır. */
 (function () {
   "use strict";
 
@@ -15,6 +15,7 @@
     var progress = document.getElementById("ses-ilerleme");
     var voiceSelect = document.getElementById("ses-voice");
     var attribution = document.getElementById("ses-kayit-attribution");
+    var mp3Link = document.getElementById("ses-mp3-link");
     var box = document.getElementById("yv-box");
     var issueSection = document.getElementById("yevmiye");
     if (!panel || !start || !pause || !stop || !prev || !next || !speed || !selection || !status || !box) return;
@@ -27,7 +28,6 @@
     var state = "idle";
     var chapters = [], chapterIndex = 0, chunkIndex = 0, offset = 0;
     var generation = 0, activeUtterance = null, readingArticle = null, voices = [];
-    var awaitingStart = false, refreshTimer = 0;
 
     function setStatus(message) {
       if (status.textContent !== message) status.textContent = message;
@@ -40,6 +40,51 @@
       // Yeni bir sayıya geçişte eski DOM okunmasın.
       if (hash && article && article.getAttribute("data-tarih") !== hash[1]) return null;
       return article;
+    }
+
+    function isOlderIssue() {
+      return !!(issueSection && issueSection.classList.contains("yv-eski") &&
+        /^#yevmiye-\d{4}-\d{2}-\d{2}/.test(window.location.hash));
+    }
+
+    // Yayımlanmış anlatıcıların kaynak/lisans kimliği sabit bir izin listesinden
+    // doğrulanır; manifestin keyfi adresleri sayfaya eklenmez.
+    var knownNarrators = {
+      "wite-tech/pocket-tts-turkish": {
+        label: "Pocket TTS Turkish (Wite-tech / Kyutai)", model_url: "https://huggingface.co/wite-tech/pocket-tts-turkish",
+        license: "CC-BY-4.0", license_url: "https://creativecommons.org/licenses/by/4.0/", voice: "male_1"
+      },
+      "empiriolabsai/canora-turkish": {
+        label: "Canora Turkish · Emre (EmpirioLabs AI)", model_url: "https://huggingface.co/empiriolabsai/canora-turkish",
+        license: "Apache-2.0", license_url: "https://www.apache.org/licenses/LICENSE-2.0", voice: "emre"
+      }
+    };
+    var shownNarrator = null;
+    function verifiedNarrator(a) {
+      if (!a || typeof a.model !== "string" || !Object.prototype.hasOwnProperty.call(knownNarrators, a.model)) return null;
+      var n = knownNarrators[a.model];
+      return a.synthetic === true && a.voice === n.voice && a.model_url === n.model_url &&
+        a.license === n.license && a.license_url === n.license_url ? n : null;
+    }
+    function recordLabel() {
+      return recording && verifiedNarrator(recording.attribution) ? "Erkek anlatıcı" : "Anlatıcı";
+    }
+    function renderAttribution() {
+      if (!attribution) return;
+      var n = recording ? verifiedNarrator(recording.attribution) : null;
+      attribution.hidden = !n;
+      if (!n || shownNarrator === n) return;
+      shownNarrator = n;
+      attribution.textContent = "Sentetik anlatıcı: ";
+      function link(url, label) {
+        var a = document.createElement("a");
+        a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
+        attribution.appendChild(a);
+      }
+      link(n.model_url, n.label);
+      attribution.appendChild(document.createTextNode(" · "));
+      link(n.license_url, n.license);
+      attribution.appendChild(document.createTextNode(" lisansı."));
     }
 
     function dateLabel(article) {
@@ -213,7 +258,7 @@
       if (voiceSelect) {
         voiceSelect.replaceChildren();
         var automatic = document.createElement("option");
-        automatic.textContent = voices.length ? "Otomatik" : "Türkçe ses bulunamadı";
+        automatic.textContent = voices.length ? "Cihaz sesi seç (isteğe bağlı)" : "Türkçe ses bulunamadı";
         automatic.value = "";
         voiceSelect.appendChild(automatic);
         voices.forEach(function (voice) {
@@ -228,8 +273,10 @@
     }
 
     function chosenVoice() {
-      var desired = voiceSelect ? voiceSelect.value : "";
-      return voices.find(function (voice) { return (voice.voiceURI || voice.name) === desired; }) || voices[0] || null;
+      // Sadece arşivde ve kullanıcının seçtiği sesle cihaz TTS'si açılır.
+      if (!isOlderIssue() || !voiceSelect || !voiceSelect.value) return null;
+      var desired = voiceSelect.value;
+      return voices.find(function (voice) { return (voice.voiceURI || voice.name) === desired; }) || null;
     }
 
     function updateProgress() {
@@ -266,21 +313,27 @@
     function controls() {
       var hasIssue = !!currentArticle();
       var engaged = state === "playing" || state === "paused";
-      start.disabled = (!supported && !recording) || !hasIssue || engaged || recordingLoading;
+      start.disabled = (!audioSupported && !supported) || !hasIssue || engaged || recordingLoading;
       pause.disabled = !engaged;
       stop.disabled = !engaged;
       prev.disabled = !engaged || chapterIndex < 1;
       next.disabled = !engaged || chapterIndex >= chapters.length - 1;
       pause.textContent = state === "paused" ? "Devam et" : "Duraklat";
-      speed.disabled = !supported && !recording;
+      speed.disabled = !audioSupported && !supported;
       selection.disabled = !hasIssue || recordingLoading;
+      var allowDevice = !recording && !recordingLoading && supported && isOlderIssue();
       if (voiceSelect) {
-        voiceSelect.disabled = !!recording || !voices.length;
-        if (voiceSelect.parentElement) voiceSelect.parentElement.hidden = !!recording;
+        voiceSelect.disabled = !allowDevice || !voices.length;
+        if (voiceSelect.parentElement) voiceSelect.parentElement.hidden = !allowDevice;
       }
-      if (attribution) attribution.hidden = !recording;
+      renderAttribution();
+      if (mp3Link) {
+        mp3Link.hidden = !(recording && recording.full_file);
+        if (!mp3Link.hidden) mp3Link.setAttribute("href", recording.full_file);
+        else mp3Link.removeAttribute("href");
+      }
       panel.setAttribute("data-ses-durum", state);
-      panel.setAttribute("data-ses-kaynak", recording ? "kayit" : "cihaz");
+      panel.setAttribute("data-ses-kaynak", recording ? "kayit" : allowDevice && chosenVoice() ? "cihaz" : recordingLoading ? "denetleniyor" : "yok");
       updateProgress();
     }
 
@@ -330,11 +383,12 @@
     function readyMessage() {
       var article = currentArticle();
       if (!article) return "Dinlemek için bir Yevmiye sayısı açın.";
-      if (recordingLoading) return "Bu sayının anlatıcı kaydı kontrol ediliyor…";
-      if (recording) return dateLabel(article) + " · Türkçe anlatıcı kaydı hazır.";
-      if (!supported) return "Kayıt bulunamadı; bu tarayıcı cihazdan sesli okumayı da desteklemiyor.";
-      if (!voices.length) return "Anlatıcı kaydı yok. Cihazın Türkçe sesi aranıyor.";
-      return dateLabel(article) + " · Anlatıcı kaydı yok; cihazın Türkçe sesi kullanılacak (sesin yaşı ve cinsiyeti garanti değildir).";
+      if (recordingLoading) return "Bu sayının erkek anlatıcı kaydı kontrol ediliyor…";
+      if (recording) return dateLabel(article) + " · " + recordLabel() + " kaydı hazır.";
+      if (isOlderIssue() && supported && chosenVoice()) return "Arşiv sayısı · Seçtiğiniz cihaz sesiyle dinleyebilirsiniz (sesin cinsiyeti ve yaşı garanti değildir).";
+      if (!audioSupported) return "Bu tarayıcı kayıtlı sesi oynatmayı desteklemiyor.";
+      return "Bu sayıda henüz erkek anlatıcı kaydı bulunamadı. Sesli dinle ile yeniden kontrol edebilirsiniz." +
+        (isOlderIssue() && supported && voices.length ? " Arşiv için ayarlardan isteğe bağlı cihaz sesi seçebilirsiniz." : "");
     }
 
     function chapterStatus() {
@@ -342,7 +396,7 @@
       if (!part) return;
       var label = part.label + " · " + (chapterIndex + 1) + "/" + chapters.length;
       setStatus((state === "paused" ? "Duraklatıldı: " : "Dinleniyor: ") + label +
-        (recordedMode ? " · Anlatıcı kaydı" : " · Cihaz sesi"));
+        (recordedMode ? " · " + recordLabel() : " · Cihaz sesi"));
     }
 
     function finished() {
@@ -459,9 +513,8 @@
         };
         audio.onerror = function () {
           if (!isCurrent()) return;
-          recording = null;
-          fail("Anlatıcı kaydı açılamadı. Dinle düğmesine yeniden dokunursanız cihazınızın Türkçe sesi kullanılabilir.");
-          syncSelection();
+          fail(recordLabel() + " kaydı açılamadı. Sesli dinle düğmesine yeniden dokunun" +
+            (recording && recording.full_file ? " veya tam MP3 bağlantısını açın." : "."));
         };
         audio.onloadedmetadata = function () {
           if (isCurrent()) audio.playbackRate = rateValue();
@@ -480,23 +533,22 @@
               state = "paused"; controls();
               setStatus("Ses kaydını sürdürmek için Devam et düğmesine dokunun.");
             } else {
-              recording = null;
-              fail("Anlatıcı kaydı oynatılamadı. Dinle düğmesine yeniden dokunursanız cihazınızın Türkçe sesi kullanılabilir.");
-              syncSelection();
+              fail(recordLabel() + " kaydı oynatılamadı. Sesli dinle düğmesine yeniden dokunun" +
+                (recording && recording.full_file ? " veya tam MP3 bağlantısını açın." : "."));
             }
           });
         }
       } catch (_) {
-        recording = null;
-        fail("Kayıtlı ses açılamadı; cihaz sesiyle yeniden deneyebilirsiniz.");
-        syncSelection();
+        fail(recordLabel() + " kaydı açılamadı; yeniden deneyin" +
+          (recording && recording.full_file ? " ya da tam MP3 bağlantısını açın." : "."));
       }
       controls();
     }
 
-    function findRecording() {
+    function findRecording(force) {
       var article = currentArticle();
-      if (article === checkedArticle) return;
+      if (!force && article === checkedArticle) return;
+      if (recordingLoading && article === checkedArticle) return;
       checkedArticle = article;
       var run = ++manifestRun;
       if (manifestController) { manifestController.abort(); manifestController = null; }
@@ -507,15 +559,18 @@
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
       recordingLoading = true;
       if (typeof window.AbortController === "function") manifestController = new AbortController();
-      var params = { cache: "no-cache" };
-      if (manifestController) params.signal = manifestController.signal;
-      window.fetch("audio/" + date + ".json", params)
+      var params = { cache: "no-store" };
+      var controller = manifestController;
+      if (controller) params.signal = controller.signal;
+      var timeout = controller ? window.setTimeout(function () { controller.abort(); }, 8000) : 0;
+      var manifestUrl = "audio/" + date + ".json"; // Yeniden denemede cache:no-store; Sites sorgu dizisi gerektirmez.
+      window.fetch(manifestUrl, params)
         .then(function (response) {
           if (!response.ok) return null;
           return response.json();
         }).then(function (manifest) {
           if (run !== manifestRun || currentArticle() !== article) return;
-          if (!manifest || manifest.tarih !== date || typeof manifest.voice !== "string" ||
+          if (!manifest || manifest.tarih !== date || typeof manifest.voice !== "string" || !verifiedNarrator(manifest.attribution) ||
               !Array.isArray(manifest.chapters) || !manifest.chapters.length || manifest.chapters.length > 80) return;
           var files = new Set();
           var safe = manifest.chapters.every(function (part) {
@@ -528,9 +583,14 @@
             files.add(part.file);
             return true;
           });
-          if (safe && manifest.chapters.some(function (part) { return part.kind !== "not"; })) recording = manifest;
-        }).catch(function () { /* Kayıt henüz yok veya geçici bağlantı sorunu; cihaz sesi yedek. */ })
+          if (safe && manifest.chapters.some(function (part) { return part.kind !== "not"; })) {
+            // Tam kayıt bağlantısı yalnız aynı sayının izinli, yerel MP3 yolunu kullanabilir.
+            if (manifest.full_file !== "audio/" + date + "-tum.mp3") delete manifest.full_file;
+            recording = manifest;
+          }
+        }).catch(function () { /* Tekrar dokunarak yeniden denetlenebilir; otomatik cihaz sesi yok. */ })
         .finally(function () {
+          if (timeout) clearTimeout(timeout);
           if (run !== manifestRun || currentArticle() !== article) return;
           manifestController = null; recordingLoading = false;
           syncSelection(); controls();
@@ -552,17 +612,14 @@
         chapterStatus(); controls(); playRecording();
         return;
       }
-      if (!supported) return;
-      refreshVoices();
+      if (supported) refreshVoices();
       if (!chosenVoice()) {
-        awaitingStart = true;
-        setStatus("Türkçe sesler yükleniyor. Ses bulunmazsa cihazınızın konuşma ayarlarından Türkçe bir ses yükleyin.");
-        clearTimeout(refreshTimer);
-        refreshTimer = window.setTimeout(function () {
-          awaitingStart = false; refreshVoices();
-          setStatus(voices.length ? "Türkçe ses hazır. Dinle düğmesine yeniden dokunun." :
-            "Türkçe ses bulunamadı. Cihazınızın konuşma ayarlarında Türkçe bir ses seçin veya yükleyin.");
-        }, 900);
+        // Yeni bir kaydın ortaya çıkması veya önceki 404/bağlantı hatası
+        // durumunda yeniden sorgula. Başarıda ikinci dokunuşla oynat:
+        // iOS'ta asenkron fetch sonrasında kullanıcı oynatma izni kaybolabilir.
+        findRecording(true);
+        controls();
+        setStatus(readyMessage());
         return;
       }
       invalidate();
@@ -622,6 +679,7 @@
     window.addEventListener("hashchange", function () {
       if (state === "playing" || state === "paused") reset("Sayı değişti; yeniden dinleyebilirsiniz.");
       checkedArticle = null;
+      if (voiceSelect) voiceSelect.value = "";
       manifestRun++;
       if (manifestController) { manifestController.abort(); manifestController = null; }
       recording = null; recordingLoading = false;
@@ -640,11 +698,8 @@
     if (supported) {
       var onVoices = function () {
         refreshVoices();
-        if (awaitingStart && voices.length) {
-          awaitingStart = false;
-          clearTimeout(refreshTimer);
-          setStatus("Türkçe ses hazır. Dinle düğmesine yeniden dokunun.");
-        } else if (state === "idle") setStatus(readyMessage());
+        controls();
+        if (state === "idle") setStatus(readyMessage());
       };
       if (typeof synth.addEventListener === "function") synth.addEventListener("voiceschanged", onVoices);
       else if ("onvoiceschanged" in synth) synth.onvoiceschanged = onVoices;
