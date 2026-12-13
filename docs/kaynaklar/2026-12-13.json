@@ -170,7 +170,7 @@
         "Fatih",
         "MGM"
       ],
-      "not": "Veri zamanları TSİ’ye çevrildiğinde 14 Aralık 06.00’da 4 °C, 09.00’da 5 °C, 12.00’de 6 °C, 15.00 ve 18.00’de 7 °C."
+      "not": "Veri zamanları TSİ’ye çevrildiğinde 14 Aralık 06.00’da 4 °C, 09.00’da 5 °C, 12.00’de 6 °C, 15.00 ve 18.00’de 7 °C. Gece gözlemi için 14 Aralık 18.00 ve 21.00 ile 15 Aralık 00.00 TSİ satırlarında parçalı bulutlu kodu var."
     },
     {
       "url": "https://akom.ibb.istanbul/",
@@ -492,6 +492,114 @@
         "kültür-sanat"
       ],
       "not": "Kentler Arası Ağ Geliştirme bölümünde kâr amacı gütmeyen sivil toplum kuruluşları, kültür-sanat veya sivil toplumda belgelenebilir en az beş yıl faaliyet ve 30.000 avro hibe üst sınırı yer alıyor."
+    },
+    {
+      "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=20",
+      "baslik": "2026 Meteor Shower Calendar",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gökyüzü",
+        "Geminidler",
+        "meteor yağmuru"
+      ],
+      "not": "Geminidler için 4–20 Aralık etkinlik aralığı ve 14 Aralık 14.00 UT, yani 17.00 TSİ civarında geniş zirve veriyor. Hız ve ideal gözlem oranı, yerel koşullardan bağımsız ölçütler."
+    },
+    {
+      "url": "https://www.timeanddate.com/astronomy/meteor-shower/geminids.html",
+      "baslik": "Geminids Meteor Shower 2026",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "gökyüzü",
+        "Geminidler"
+      ],
+      "not": "İstanbul tablosunda 13 Aralık Ay batışı 21.32. 14 Aralık 02.00–04.00 arasında Geminidlerin gökyüzündeki yayılma noktası yüksek. Hizmet 14–15 Aralık gecesini de yerel gözlem için işaretliyor."
+    },
+    {
+      "url": "https://www.timeanddate.com/news/astronomy/geminid-meteor-shower-2026",
+      "baslik": "All You Need to Know About the Geminid Meteor Shower 2026",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gökyüzü",
+        "Geminidler",
+        "gözlem"
+      ],
+      "not": "14 Aralık 14.00 UTC zirve tahminini açıklıyor. Avrupa için birbirini izleyen iki gecenin de elverişli olabileceğini, bulut ve ışık kirliliğinin görülen meteor sayısını etkilediğini belirtiyor."
+    },
+    {
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+      "baslik": "Geminids",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gökyüzü",
+        "Geminidler",
+        "Phaethon"
+      ],
+      "not": "NASA, 2026 için 13–14 Aralık gecesini öne çıkarıyor. Akışın ana cismi 3200 Phaethon. Karanlık ve açık gökyüzünde çıplak gözle gözlem öneriyor."
+    },
+    {
+      "url": "https://www.amsmeteors.org/calendar/",
+      "baslik": "2026/2027 Meteor Shower Calendar",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gökyüzü",
+        "Geminidler",
+        "meteor takvimi"
+      ],
+      "not": "American Meteor Society takvimi Geminidler için 13–14 Aralık gecesini işaretliyor. Orta kuzey enlemlerinde İkizler’in gece yarısı öncesinde gözlem için uygun yüksekliğe çıkabildiğini belirtiyor."
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=41.008&longitude=28.978&hourly=cloud_cover,precipitation&timezone=Europe%2FIstanbul&start_date=2026-12-14&end_date=2026-12-15",
+      "baslik": "Open-Meteo Weather Forecast API — Sultanahmet saatlik bulutluluk",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "gökyüzü",
+        "bulutluluk",
+        "Geminidler"
+      ],
+      "not": "14 Aralık 18.00 ile 15 Aralık 04.00 arasında model toplam bulutluluğu yüzde 100 ve yağışı sıfır gösteriyor. Bu bir tahmin ve MGM’nin parçalı bulut öngörüsünden farklı."
+    },
+    {
+      "url": "https://www.imo.net/calendar/",
+      "baslik": "2026/2027 Meteor Shower Calendar",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gökyüzü",
+        "meteor takvimi"
+      ],
+      "not": "Uluslararası Meteor Örgütü takvimi yağmurların etkinlik aralığını, zirve gecesini ve Ay ışığı koşullarını yayımlıyor. Geminidler Aralık takviminde yer alıyor."
+    },
+    {
+      "url": "https://science.nasa.gov/skywatching/whats-up/",
+      "baslik": "What’s Up — Skywatching Tips from NASA",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gökyüzü",
+        "aylık gözlem rehberi",
+        "Geminidler"
+      ],
+      "not": "NASA aylık derlemesinin Aralık 2026 özetinde Geminidler ve Ay gözlem başlıkları yer alıyor. Yerel saat için ayrıca İstanbul tablosu gerekiyor."
+    },
+    {
+      "url": "https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=ISTANBUL",
+      "baslik": "MGM — İstanbul İl ve İlçe Merkezlerinde 5 Günlük Tahmin",
+      "erisim_tarihi": "2026-12-13",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "saatlik tahmin",
+        "bulutluluk"
+      ],
+      "not": "İstanbul’un ilçe seçimiyle açılan saatlik tahmininde beklenen hadise gösteriliyor. MGM açıklamasına göre bu sütun üç saatlik periyodun hâkim hava durumunu anlatıyor."
     }
   ]
 }
