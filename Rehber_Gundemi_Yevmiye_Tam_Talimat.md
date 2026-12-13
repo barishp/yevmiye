@@ -53,6 +53,8 @@
 
 Önemli gelişmeler tema gününü beklemez. İlk birleşik sayı 10 Aralık 2026'dır. Ayrıntılar: `gorevler/yevmiye-birlesik.md`.
 
+**13 Aralık 2026 editoryal kararı.** Günlük YEVMİYE’nin herhangi bir bölümünde rehberin sahadaki kararını etkileyen bilgiler için **Rehberin işine etkisi** kutusu kullanılabilir. Bir sayıda gereken her noktaya, karar ve teyit adımını somutlaştıran kısa bir kutu eklenir. Uygulama ayrıntıları `gorevler/yevmiye-birlesik.md` dosyasındadır.
+
 ### 1.3 Sabit yayın kimliği
 
 - Yayın adı her yerde **Rehber Gündemi Yevmiye** olarak geçer. Başlıkta iki satır hâlinde yazılır: üstte “Rehber Gündemi”, altta safran şerit içinde “YEVMİYE” (bkz. bölüm 3).
@@ -524,7 +526,7 @@ Her bir haber için mantıksal çerçevede bir görsel tasarla.
 
 **Üç soru, üç bölüm**
 1. **Yarın ne bilmeliyim?** Giriş paragrafı, takvim ve gökyüzü, mesleki hatırlatma.
-2. **Sahada neyle karşılaşacağım?** “Denizden, havadan — bugünün sahası”: hava ve deniz, deniz ulaşımı, kruvaziyer, kara ulaşımı, müzeler ve ören yerleri, törenler ve organizasyonlar, mesleki hatırlatma. Her maddede bir “Tura etkisi” satırı bulunur.
+2. **Sahada neyle karşılaşacağım?** “Denizden, havadan — bugünün sahası”: hava ve deniz, deniz ulaşımı, kruvaziyer, kara ulaşımı, müzeler ve ören yerleri, törenler ve organizasyonlar, mesleki hatırlatma. Her maddenin pratik sonucu “Tura etkisi” satırında veya gerektiğinde “Rehberin işine etkisi” kutusunda verilir.
 3. **Ziyaretçilerle hangi güncel konuları konuşabilirim?** “Ziyaretçilerle ne konuşalım?”: üç ya da dört madde (gündemden bir konu, şehrin dili ya da günün havası, bugün tarihte, müze gündemi gibi). Her maddede bir “Sohbet ipucu” satırı bulunur.
 
 **Takvim ve gökyüzü**
