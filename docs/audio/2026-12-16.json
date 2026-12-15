@@ -1,0 +1,96 @@
+{
+  "tarih": "2026-12-16",
+  "voice": "Yapay zekâ erkek anlatıcısı · sıcak, orta-tok ses",
+  "source_sha256": "e9ecc8ca433de4615038718398ed20c507188492adc57b7d59cd6ecfc5434417",
+  "attribution": {
+    "model": "empiriolabsai/canora-turkish",
+    "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "voice": "emre",
+    "synthetic": true,
+    "revision": "26d21703451b577bd6f63a2e5f6895122dd59263"
+  },
+  "chapters": [
+    {
+      "kind": "saha",
+      "label": "Takvim ve gökyüzü",
+      "file": "audio/2026-12-16-01.mp3",
+      "duration_seconds": 46.97
+    },
+    {
+      "kind": "saha",
+      "label": "İnanç takvimi",
+      "file": "audio/2026-12-16-02.mp3",
+      "duration_seconds": 49.63
+    },
+    {
+      "kind": "saha",
+      "label": "Hava ve deniz",
+      "file": "audio/2026-12-16-03.mp3",
+      "duration_seconds": 62.23
+    },
+    {
+      "kind": "saha",
+      "label": "Deniz ulaşımı",
+      "file": "audio/2026-12-16-04.mp3",
+      "duration_seconds": 39.74
+    },
+    {
+      "kind": "saha",
+      "label": "Kruvaziyer",
+      "file": "audio/2026-12-16-05.mp3",
+      "duration_seconds": 30.48
+    },
+    {
+      "kind": "saha",
+      "label": "Kara ulaşımı",
+      "file": "audio/2026-12-16-06.mp3",
+      "duration_seconds": 41.21
+    },
+    {
+      "kind": "saha",
+      "label": "Müzeler ve ören yerleri",
+      "file": "audio/2026-12-16-07.mp3",
+      "duration_seconds": 51.12
+    },
+    {
+      "kind": "saha",
+      "label": "Törenler ve organizasyonlar",
+      "file": "audio/2026-12-16-08.mp3",
+      "duration_seconds": 38.23
+    },
+    {
+      "kind": "saha",
+      "label": "Mesleki hatırlatma",
+      "file": "audio/2026-12-16-09.mp3",
+      "duration_seconds": 8.59
+    },
+    {
+      "kind": "gundem",
+      "label": "GÜNDEM",
+      "file": "audio/2026-12-16-10.mp3",
+      "duration_seconds": 178.08
+    },
+    {
+      "kind": "nostaljik",
+      "label": "NOSTALJİ",
+      "file": "audio/2026-12-16-11.mp3",
+      "duration_seconds": 62.74
+    },
+    {
+      "kind": "tema",
+      "label": "Günün teması",
+      "file": "audio/2026-12-16-12.mp3",
+      "duration_seconds": 60.62
+    },
+    {
+      "kind": "saha",
+      "label": "Ziyaretçilerle sohbet",
+      "file": "audio/2026-12-16-13.mp3",
+      "duration_seconds": 54.72
+    }
+  ],
+  "full_file": "audio/2026-12-16-tum.mp3",
+  "full_duration_seconds": 724.37
+}
