@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-17",
   "voice": "Yapay zekâ erkek anlatıcısı · sıcak, orta-tok ses",
-  "source_sha256": "3285b81888082681924e1bb05ca9a14400f5dc3c437f4432f7b9b2fc483ba402",
+  "source_sha256": "dee35ca1fb3a769dd8f221fd3cd6079fe5a7d55ee44102a46586765ba80cddcf",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -22,7 +22,7 @@
       "kind": "saha",
       "label": "İnanç takvimi",
       "file": "audio/2026-12-17-02.mp3",
-      "duration_seconds": 88.15
+      "duration_seconds": 144.58
     },
     {
       "kind": "saha",
@@ -92,5 +92,5 @@
     }
   ],
   "full_file": "audio/2026-12-17-tum.mp3",
-  "full_duration_seconds": 810.65
+  "full_duration_seconds": 867.07
 }
