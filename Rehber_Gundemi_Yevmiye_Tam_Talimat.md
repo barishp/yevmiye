@@ -55,6 +55,8 @@
 
 **13 Aralık 2026 editoryal kararı.** Günlük YEVMİYE’nin herhangi bir bölümünde rehberin sahadaki kararını etkileyen bilgiler için **Rehberin işine etkisi** kutusu kullanılabilir. Bir sayıda gereken her noktaya, karar ve teyit adımını somutlaştıran kısa bir kutu eklenir. Uygulama ayrıntıları `gorevler/yevmiye-birlesik.md` dosyasındadır.
 
+**16 Aralık 2026 editoryal kararı.** İnanç takviminde İstanbul ve Anadolu’daki ilgili cemaatlerin kendi takvimleri ve tarihli duyuruları önceliklidir. Rum Ortodoks kayıtlarında Fener Rum Ortodoks Patrikhanesi esas alınır. Ermeni Apostolik, Ermeni Katolik ve Latin Katolik takvimleri ayrı izlenir. Süryani, Ezidi, Yahudi, Alevi-Bektaşi, Protestan, Bulgar Ortodoks ve diğer ilgili gelenekler kendi kaynaklarıyla kapsanır. Dinî gün ve belirli bir ibadet yerindeki etkinlik ayrı doğrulanır. [Kaynak önceliği ve başlangıç bağlantıları](gorevler/yevmiye-birlesik.md#inanç-takvimi-kaynakları).
+
 ### 1.3 Sabit yayın kimliği
 
 - Yayın adı her yerde **Rehber Gündemi Yevmiye** olarak geçer. Başlıkta iki satır hâlinde yazılır: üstte “Rehber Gündemi”, altta safran şerit içinde “YEVMİYE” (bkz. bölüm 3).
