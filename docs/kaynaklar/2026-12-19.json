@@ -1,0 +1,2350 @@
+{
+  "tarih": "2026-12-19",
+  "kaynaklar": [
+    {
+      "url": "https://namazvakitleri.diyanet.gov.tr/tr-TR/9541/istanbul-icin-namaz-vakti",
+      "baslik": "Diyanet, İstanbul Hicrî takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "hicri takvim",
+        "istanbul",
+        "diyanet"
+      ],
+      "not": "20 Aralık 2026 Pazar satırı 11 Recep 1448 tarihini veriyor."
+    },
+    {
+      "url": "https://www.hebcal.com/converter?gd=20&gm=12&gy=2026&g2h=1",
+      "baslik": "Hebcal, 20 Aralık tarih dönüşümü",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ibrani takvim",
+        "yahudilik",
+        "tevet"
+      ],
+      "not": "20 Aralık gündüzü 10 Tevet 5787 ve Asara B’Tevet olarak işaretli."
+    },
+    {
+      "url": "https://www.timeanddate.com/sun/turkey/istanbul?month=12&year=2026",
+      "baslik": "Timeanddate, İstanbul Güneş tablosu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "güneş",
+        "gündönümü"
+      ],
+      "not": "20 Aralık tablosu 08.24 ve 17.38, gündüz 9 saat 13 dakika 26 saniye. Sultanahmet hesabında doğuş 08.24.54, en yakın dakikaya 08.25 yuvarlanıyor."
+    },
+    {
+      "url": "https://www.timeanddate.com/moon/turkey/istanbul?month=12&year=2026",
+      "baslik": "Timeanddate, İstanbul Ay tablosu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "ay",
+        "gökyüzü"
+      ],
+      "not": "Ay 20 Aralık saat 14.17’de doğuyor, 21 Aralık saat 05.21’de batıyor."
+    },
+    {
+      "url": "https://www.timeanddate.com/moon/phases/turkey/istanbul?year=2026",
+      "baslik": "Timeanddate, İstanbul Ay evreleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ay",
+        "dolunay",
+        "gökyüzü"
+      ],
+      "not": "Aralık dolunayı İstanbul saatiyle 24 Aralık 04.28."
+    },
+    {
+      "url": "https://www.imo.net/calendar/",
+      "baslik": "Uluslararası Meteor Örgütü, meteor takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "meteor yağmuru",
+        "ursidler",
+        "geminidler"
+      ],
+      "not": "Ursidler 17–26 Aralık arasında etkin. Kesin gözlem garantisi vermeyen zirve öngörüsü ayrıntılı 2026 takviminde var."
+    },
+    {
+      "url": "https://www.imo.net/files/meteor-shower/cal2026.pdf#page=14",
+      "baslik": "Uluslararası Meteor Örgütü, 2026 meteor yağmuru takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "meteor yağmuru",
+        "ursidler",
+        "tahmin"
+      ],
+      "not": "14. sayfada Ursid zirvesi 22 Aralık 22.00 UTC, yani 23 Aralık 01.00 TSİ. Dolunaya yaklaşan Ay ışığı gözlemi güçleştiriyor."
+    },
+    {
+      "url": "https://www.timeanddate.com/astronomy/meteor-shower/ursids.html",
+      "baslik": "Timeanddate, İstanbul Ursid gözlem tablosu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "meteor yağmuru",
+        "ursidler"
+      ],
+      "not": "İstanbul için 22–23 Aralık yerel zirve gecesi gösteriliyor."
+    },
+    {
+      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-december-2026-skywatching-tips-from-nasa/",
+      "baslik": "NASA, Aralık 2026 gökyüzü rehberi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "nasa",
+        "gökyüzü",
+        "gündönümü"
+      ],
+      "not": "NASA 13–14 Aralık Geminid zirvesini ve 21 Aralık kuzey yarımküre kış gündönümünü listeliyor."
+    },
+    {
+      "url": "https://www.timeanddate.com/calendar/seasons.html?n=107",
+      "baslik": "Timeanddate, İstanbul gündönümü tablosu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "gündönümü",
+        "kış"
+      ],
+      "not": "Kış gündönümü 21 Aralık 23.50 TSİ. JPL DE421 mevsim hesabı aynı sonucu verdi."
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=41.008&longitude=28.978&hourly=cloud_cover%2Cvisibility%2Cweather_code&timezone=Europe%2FIstanbul&start_date=2026-12-20&end_date=2026-12-23",
+      "baslik": "Open-Meteo, Sultanahmet bulutluluk tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "gökyüzü",
+        "bulutluluk",
+        "ursidler"
+      ],
+      "not": "21 Aralık saat 05.00 ve 06.00 model bulutluluğu yüzde 100. 23 Aralık 01.00 için yüzde 97 değeri güncel model tahmini ve değişebilir."
+    },
+    {
+      "url": "https://mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=ISTANBUL&ilce=FATIH",
+      "baslik": "MGM Fatih ilçe tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Fatih",
+        "hava"
+      ],
+      "not": "MGM’nin Fatih tahmin arayüzü kontrol edildi. Sayısal değerler ilgili istasyon servisinden okundu."
+    },
+    {
+      "url": "https://servis.mgm.gov.tr/web/merkezler/ililcesi?il=ISTANBUL",
+      "baslik": "MGM İstanbul tahmin merkezleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "hava",
+        "açık veri"
+      ],
+      "not": "Fatih günlük istasyonu 93407, İstanbul merkez saatlik istasyonu 17060 olarak kayıtlı."
+    },
+    {
+      "url": "https://servis.mgm.gov.tr/web/tahminler/gunluk?istno=93407",
+      "baslik": "MGM Fatih günlük tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Fatih",
+        "hava"
+      ],
+      "not": "20 Aralık için parçalı bulutlu, 13–16 °C ve güneybatıdan 22 km/sa rüzgâr tahmini."
+    },
+    {
+      "url": "https://servis.mgm.gov.tr/web/tahminler/saatlik?istno=17060",
+      "baslik": "MGM İstanbul merkez saatlik tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "hava",
+        "rüzgâr"
+      ],
+      "not": "20 Aralık TSİ 09.00 13 °C, 12.00 15 °C, 15.00 16 °C. 12.00 azami rüzgâr hamlesi 49 km/sa, yön güneybatı."
+    },
+    {
+      "url": "https://akom.ibb.istanbul/",
+      "baslik": "İBB AKOM hava durumu ve duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "hava",
+        "uyarı"
+      ],
+      "not": "19 Aralık tarih göstergesiyle haber listesi açıldı. Yağışla ilgili öne çıkan 11 Aralık duyurusundan 20 Aralık tahmini çıkarılmadı."
+    },
+    {
+      "url": "https://servis.mgm.gov.tr/web/meteoalarm/tomorrow",
+      "baslik": "MGM ertesi gün meteorolojik uyarı verisi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "hava",
+        "uyarı"
+      ],
+      "not": "20 Aralık için sorgulanan resmî veri servisi boş liste döndürdü. Ayrı kara uyarısı görülmedi."
+    },
+    {
+      "url": "https://pirireis.mgm.gov.tr/tahmin-raporlari/ucgunluk-tahmin",
+      "baslik": "MGM Piri Reis üç günlük deniz tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Marmara",
+        "hava",
+        "deniz"
+      ],
+      "not": "20 Aralık Marmara tahmini güney ve güneybatıdan 3–5, doğuda yer yer 6 kuvvetinde rüzgâr ve 0,5–1,5 m, yer yer 2 m dalga öngörüyor."
+    },
+    {
+      "url": "https://pirireis.mgm.gov.tr/tahmin-raporlari/yirmidortsaatlik-tahmin",
+      "baslik": "MGM Piri Reis 24 saatlik deniz tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Marmara",
+        "hava",
+        "deniz"
+      ],
+      "not": "Marmara dilimlerinde güney/güneybatı rüzgârı ve 2 metreye kadar dalga öngörüsü var. İstanbul Boğazı’na özgü tahmin değil."
+    },
+    {
+      "url": "https://pirireis.mgm.gov.tr/deniz-uyarilari",
+      "baslik": "MGM Piri Reis deniz uyarıları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Marmara",
+        "deniz",
+        "uyarı"
+      ],
+      "not": "Deniz uyarıları için ayrı listede araştırma anında etkin kayıt görülmedi."
+    },
+    {
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=41.014&longitude=28.948&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,cloud_cover,wind_speed_10m,wind_direction_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe%2FIstanbul&start_date=2026-12-20&end_date=2026-12-20",
+      "baslik": "Open-Meteo İstanbul Fatih noktasal tahmini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Fatih",
+        "hava"
+      ],
+      "not": "Model 20 Aralık için 12,2–15,2 °C aralığı, gündüz düşük yağış olasılığı ve güneybatılı rüzgâr öngörüyor. Resmî MGM tahmini tercih edildi."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/duyurular",
+      "baslik": "Şehir Hatları duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "vapur",
+        "deniz ulaşımı"
+      ],
+      "not": "20 Aralık tarihli yeni sefer değişikliği listelenmedi. En üstte 30 Kasım duyurusu vardı."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/duyurular/sehir-hatlari-kis-tarifesine-geciyor-3788",
+      "baslik": "Şehir Hatları kış tarifesi duyurusu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "deniz ulaşımı",
+        "vapur"
+      ],
+      "not": "Kış tarifesi 7 Eylül 2026–27 Haziran 2027 arasında geçerli. Uzun ve kısa Boğaz turu tarifede her gün birer sefer."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/duyurular/arnavutkoy-iskelesi-ugrama-iptalleri-3823",
+      "baslik": "Şehir Hatları Arnavutköy İskelesi uğrama iptalleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Arnavutköy",
+        "vapur"
+      ],
+      "not": "28 Ekim’den itibaren üç hattın Arnavutköy uğraması ikinci duyuruya dek durdurulmuş. Duyurular listesinde yeni açılış kaydı görülmedi."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/seferler/bogaz-turlari",
+      "baslik": "Şehir Hatları Boğaz turları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Boğaz",
+        "deniz ulaşımı"
+      ],
+      "not": "Uzun ve kısa Boğaz turu seçenekleri kurumun tarife sayfasında yer alıyor."
+    },
+    {
+      "url": "https://www.ido.com.tr/sefer-iptalleri",
+      "baslik": "İDO sefer iptalleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Marmara",
+        "deniz ulaşımı"
+      ],
+      "not": "Sefer iptalleri arayüzü açıldı. 20 Aralık için tarihlenmiş İDO iptal satırları görüntülenemedi."
+    },
+    {
+      "url": "https://www.kiyiemniyeti.gov.tr/bogaz_trafigi?Date=20-12-2026",
+      "baslik": "Kıyı Emniyeti 20 Aralık Boğaz trafiği",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Boğaz",
+        "deniz ulaşımı"
+      ],
+      "not": "20 Aralık seçili ekranda Çanakkale Boğazı trafik dilimleri vardı. İstanbul Boğazı için aynı tarihli plan satırı görünmedi."
+    },
+    {
+      "url": "https://www.kiyiemniyeti.gov.tr/haberler?TypeID=4",
+      "baslik": "Kıyı Emniyeti duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Boğaz",
+        "deniz ulaşımı"
+      ],
+      "not": "Duyurularda 20 Aralık İstanbul Boğazı’na özgü geçiş askısı ilanı görülmedi."
+    },
+    {
+      "url": "https://www.turyol.com/",
+      "baslik": "Turyol seferleri ve tarife bağlantıları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "deniz ulaşımı",
+        "Boğaz"
+      ],
+      "not": "İstanbul ve hat tarifesi bağlantıları incelendi. 20 Aralık için teyitli özel işletme değişikliği görülmedi."
+    },
+    {
+      "url": "https://www.denturavrasya.com/tr-TR",
+      "baslik": "Dentur Avrasya sefer ve duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "deniz ulaşımı",
+        "Adalar"
+      ],
+      "not": "Anasayfadaki yakın tarihli hava kaynaklı iptaller 9–11 Aralık günlerine aitti. 20 Aralık için yeni tarihli duyuru görünmedi."
+    },
+    {
+      "url": "https://galataport.com/tr/liman/liman-operasyonlari",
+      "baslik": "Galataport rehber ve yolcu buluşma prosedürleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "Galataport"
+      ],
+      "not": "Terminal, acente ve bağımsız yolcu-rehber buluşma prosedürleri yayımlanıyor. 20 Aralık için tarihli uğrak veya çıkış kaydı verilmemiş."
+    },
+    {
+      "url": "https://galataport.com/",
+      "baslik": "Galataport İstanbul açık programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "Galataport"
+      ],
+      "not": "Ana sayfada 20 Aralık için kamuya açık gemi uğrağı teyidi görülmedi."
+    },
+    {
+      "url": "https://www.cruisetimetables.com/istanbul-turkey-cruise-ship-schedule-2026.html",
+      "baslik": "CruiseTimetables İstanbul 2026 gemi takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "takvim"
+      ],
+      "not": "Açık takvim Aroya’yı 19 Aralık, Viking Neptune’u 21–23 Aralık için listeliyor. 20 Aralık satırı bulunmadı."
+    },
+    {
+      "url": "https://www.cruisemapper.com/ports/istanbul-port-71?month=2026-12",
+      "baslik": "CruiseMapper İstanbul Aralık 2026 liman takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "takvim"
+      ],
+      "not": "20 Aralık satırı görünmüyor. Viking Neptune 21 ve 23 Aralık satırlarında görünüyor. Liste fiilî operasyon belgesi değil."
+    },
+    {
+      "url": "https://www.vesselfinder.com/vessels/details/9733117",
+      "baslik": "VesselFinder Aroya kamuya açık AIS görünümü",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "AIS"
+      ],
+      "not": "19 Aralık son liman İstanbul, geliş 02.33 UTC yani 05.33 TSİ ve seyir durumu bağlı olarak görünüyordu. Terminal veya yolcu çıkışı doğrulanmadı."
+    },
+    {
+      "url": "https://www.metro.istanbul/Home/Duyurular",
+      "baslik": "Metro İstanbul duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "metro",
+        "ulaşım"
+      ],
+      "not": "M12 açılış duyurusu ilk sırada. Seyrantepe maç ek seferi 19 Aralık’a ait."
+    },
+    {
+      "url": "https://www.metro.istanbul/duyuru/detay/m12-60-yil-parki-kazim-karabekir-metro-hatti-hizmete-acildi",
+      "baslik": "Metro İstanbul M12 açılış duyurusu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "metro",
+        "M12",
+        "ulaşım"
+      ],
+      "not": "19 Aralık 15.30 itibarıyla M12 hizmette. Kurum 19 Aralık–2 Ocak arasında hattın ücretsiz olacağını duyurdu."
+    },
+    {
+      "url": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M12",
+      "baslik": "Metro İstanbul M12 hat ve aktarma bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "metro",
+        "M12",
+        "ulaşım"
+      ],
+      "not": "İlk etap 9 istasyon. M4 Yenisahra, M5 Çarşı, Marmaray Tütüncü Mehmet Efendi aktarmaları yayımlandı. Gösterilen işletme saatleri hafta içi için."
+    },
+    {
+      "url": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M4",
+      "baslik": "Metro İstanbul M4 Kadıköy–Sabiha Gökçen hattı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "metro",
+        "M4",
+        "havalimanı"
+      ],
+      "not": "Kadıköy–Sabiha Gökçen Havalimanı güzergâhı ve Yenisahra istasyonu işletmeci sayfasında bulunuyor."
+    },
+    {
+      "url": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=F1",
+      "baslik": "Metro İstanbul F1 Taksim–Kabataş hattı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Taksim",
+        "Kabataş",
+        "ulaşım"
+      ],
+      "not": "Olağan işletme saatleri 06.00–00.00, tek yön seyir 2,5 dakika. Kabataş bağlantılarında T1, vapur ve deniz motoru var."
+    },
+    {
+      "url": "https://iett.istanbul/",
+      "baslik": "İETT ana sayfası ve ulaşım seçenekleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "otobüs",
+        "ulaşım"
+      ],
+      "not": "Duyuru, Erişim ve Yolculuk sayfaları açıldı. Taksim ayrıntısı için tarihli sefer değişikliği elde edilemedi."
+    },
+    {
+      "url": "https://iett.istanbul/announcement/Index",
+      "baslik": "İETT kamuya açık duyurular sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "otobüs",
+        "ulaşım"
+      ],
+      "not": "Duyurular arayüzünde 20 Aralık’ı etkileyen tarihlenmiş bir düzenleme okunamadı."
+    },
+    {
+      "url": "https://www.havabus.com/",
+      "baslik": "Havabus sefer saatleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Taksim",
+        "havalimanı",
+        "ulaşım"
+      ],
+      "not": "Taksim–Sabiha Gökçen hattında yayımlanan hareketler 03.00–22.00 arasında yarım saatte bir."
+    },
+    {
+      "url": "https://www.havabus.com/yolcuservisi/taksim-sabihagokcenhavalimani.aspx",
+      "baslik": "Havabus Taksim–Sabiha Gökçen hat ayrıntıları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Taksim",
+        "havalimanı",
+        "ulaşım"
+      ],
+      "not": "Taksim kalkış yeri Gezi Parkı metro çıkışı. Taksim kalkış tarifesi 03.00–22.00."
+    },
+    {
+      "url": "https://www.hava.ist/",
+      "baslik": "Havaist İstanbul Havalimanı sefer duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "havaalanı",
+        "ulaşım"
+      ],
+      "not": "İstanbul Havalimanı hattı ve rezervasyon açıklaması incelendi. Sabiha Gökçen servisiyle karıştırılmadı."
+    },
+    {
+      "url": "https://tuyapkitapfuarlari.com.tr/istanbul/fuar-merkezi-ulasim",
+      "baslik": "Tüyap Fuar Merkezi ve ulaşım",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Tüyap",
+        "metrobüs"
+      ],
+      "not": "Düzenleyici metrobüsün Beylikdüzü son durağını Tüyap için yayımlıyor. Fuarın son günü için özel otobüs tarifesi verilmemiş."
+    },
+    {
+      "url": "https://muze.gov.tr/muze-detay?SectionId=IAR01&DistId=IAR",
+      "baslik": "Müze.gov.tr İstanbul Arkeoloji Müzeleri ziyaret bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "arkeoloji",
+        "müze"
+      ],
+      "not": "Gülhane yerleşkesine olağan ziyaret 09.00–18.30. Gişe 17.30’da kapanıyor. Tek tek salonların fiilî erişimi belirtilmiyor."
+    },
+    {
+      "url": "https://www.sakipsabancimuzesi.org/ziyaret",
+      "baslik": "Sakıp Sabancı Müzesi ziyaret bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Emirgan",
+        "müze",
+        "Sakıp Sabancı Müzesi",
+        "ziyaret saati",
+        "erişilebilirlik"
+      ],
+      "not": "Pazar 10.00–18.00 olağan ziyareti ve kapanıştan 30 dakika önce bilet satışının sona erdiği doğrulandı."
+    },
+    {
+      "url": "https://www.peramuzesi.org.tr/ziyaret",
+      "baslik": "Pera Müzesi ziyaret bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Pera",
+        "müze",
+        "Beyoğlu",
+        "Tepebaşı",
+        "müze ziyareti",
+        "erişilebilirlik"
+      ],
+      "not": "Pazar olağan ziyaret saati 12.00–18.00, önceki cuma gününe özgü ücretsiz geç kapanışla karıştırılmadı."
+    },
+    {
+      "url": "https://akmistanbul.gov.tr/",
+      "baslik": "Atatürk Kültür Merkezi güncel etkinlikleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Taksim",
+        "etkinlik"
+      ],
+      "not": "20 Aralık Pazar programında Türk Telekom Opera Salonu’nda Güldür Güldür Show görülüyor."
+    },
+    {
+      "url": "https://akmistanbul.gov.tr/tr/etkinlik/guldur-guldur-show",
+      "baslik": "AKM Güldür Güldür Show 20 Aralık programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Taksim",
+        "etkinlik"
+      ],
+      "not": "20 Aralık saat 20.00 Türk Telekom Opera Salonu etkinliği biletli olarak listeleniyor. Boş yer teyidi yapılmadı."
+    },
+    {
+      "url": "https://saltonline.org/tr",
+      "baslik": "Salt güncel program",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Salt",
+        "kültür",
+        "Salt Galata",
+        "Salt Beyoğlu",
+        "sergi",
+        "ses arşivi"
+      ],
+      "not": "20 Aralık’tan başlayan Rezonans dinleti dizisi Salt Galata programında yer alıyor."
+    },
+    {
+      "url": "https://saltonline.org/tr/ses-ve-muzik-arastirmalari-zamanin-tinilari-rezonans-3134",
+      "baslik": "Salt, Ses ve Müzik Araştırmaları: Zamanın Tınıları Rezonans",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Salt Galata",
+        "müzik",
+        "Karaköy",
+        "koro",
+        "dinleti"
+      ],
+      "not": "20 Aralık Pazar 16.00, Salt Galata Atölye II–III. Dinletiler herkese açık ve ücretsiz."
+    },
+    {
+      "url": "https://saltonline.org/tr/ziyaret",
+      "baslik": "Salt ziyaret bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Karaköy",
+        "Salt",
+        "Salt Beyoğlu",
+        "Salt Galata",
+        "Şişhane",
+        "ziyaret saati"
+      ],
+      "not": "Salt Galata’nın adres ve ulaşım bilgileri kontrol edildi."
+    },
+    {
+      "url": "https://tuyapkitapfuarlari.com.tr/istanbul",
+      "baslik": "43. Uluslararası İstanbul Kitap Fuarı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kitap fuarı",
+        "Tüyap"
+      ],
+      "not": "Fuar 12–20 Aralık, son gün 10.00–19.00. Büyükçekmece’de Tüyap Fuar ve Kongre Merkezi, onur yazarı Latife Tekin."
+    },
+    {
+      "url": "https://kultur.istanbul/",
+      "baslik": "İBB Kültür AŞ güncel kültür programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kültür",
+        "etkinlik",
+        "kültür programı",
+        "müze bileti"
+      ],
+      "not": "Kültür AŞ 12–20 Aralık Tüyap kitap fuarına katılımını ve 11 Aralık tarihli duyuruyu yayımlıyor."
+    },
+    {
+      "url": "https://www.radarturkiye.com/",
+      "baslik": "Radar Türkiye İstanbul etkinlik takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "etkinlik",
+        "müze"
+      ],
+      "not": "20 Aralık listelerinde İBB Kültür AŞ Dijital Deneyim Merkezi ve Panorama 1453 dâhil programlar okundu. Seçilen etkinlikler düzenleyici sayfalarından teyit edildi."
+    },
+    {
+      "url": "https://sehirtiyatrolari.ibb.istanbul/",
+      "baslik": "İBB Şehir Tiyatroları güncel repertuvarı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "tiyatro",
+        "etkinlik"
+      ],
+      "not": "Repertuvar, kurum haberleri ve Aralık program bağlantıları incelendi. Saha yazısı için Tüyap ve Salt tercih edildi."
+    },
+    {
+      "url": "https://www.iro.org.tr/etkinlikler",
+      "baslik": "İRO kamuya açık etkinlik listesi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "rehberlik",
+        "meslek"
+      ],
+      "not": "20 Aralık’a özel yeni mesleki kapanış duyurusu görülmedi."
+    },
+    {
+      "url": "https://www.iro.org.tr/etkinlikler/education",
+      "baslik": "İRO eğitim etkinlikleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "rehberlik",
+        "eğitim"
+      ],
+      "not": "20 Aralık’a özgü yeni bir eğitim kayıt son günü görünmedi."
+    },
+    {
+      "url": "https://www.iro.org.tr/2027-calisma-karti-basvurulari",
+      "baslik": "İRO 2027 çalışma kartı duyurusu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "rehberlik",
+        "çalışma kartı"
+      ],
+      "not": "2027 kartı başvuruları için sabit son tarih yok. 2026 kartları 31 Ocak 2027’ye kadar geçerli."
+    },
+    {
+      "url": "https://www.tureb.org.tr/GrupluIcerik/Detay/128",
+      "baslik": "TUREB ruhsatname, bölge ve dil ekletme başvuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "rehberlik",
+        "başvuru"
+      ],
+      "not": "Ruhsatname ve kapsam değişiklikleri için başvuru usulleri yayımlanıyor. 20 Aralık’a ait son başvuru tarihi görülmedi."
+    },
+    {
+      "url": "https://www.tureb.org.tr/",
+      "baslik": "Turist Rehberleri Odaları Birliği kamuya açık sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "rehberlik",
+        "TUREB",
+        "meslek örgütleri"
+      ],
+      "not": "Ruhsatname, RBS ve akademi bağlantıları incelendi. 20 Aralık’a özel kapanan bir kayıt görülmedi."
+    },
+    {
+      "url": "https://www.tursab.org.tr/duyurular",
+      "baslik": "TÜRSAB kamuya açık duyurular sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "TÜRSAB",
+        "turizm",
+        "seyahat acentaları",
+        "duyurular"
+      ],
+      "not": "Açık duyurular tarandı. 20 Aralık rehber başvuru son tarihi belirlenmedi."
+    },
+    {
+      "url": "https://www.louvre.fr/en/visit/hours-admission",
+      "baslik": "Louvre Müzesi, ziyaret saatleri ve biletler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Paris",
+        "Louvre",
+        "yıl sonu",
+        "grup rezervasyonu"
+      ],
+      "not": "19 Aralık 2026–4 Ocak 2027 için rezervasyon kuralı ve kart sahibi istisnaları listeleniyor. 24 ve 31 Aralık’ta kapanış 17.00. Müze 25 Aralık ve 1 Ocak’ta kapalı."
+    },
+    {
+      "url": "https://www.louvre.fr/en/visit/visit-as-a-group",
+      "baslik": "Louvre Müzesi, grup ziyareti",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Paris",
+        "Louvre",
+        "grup rezervasyonu",
+        "yetkili rehber"
+      ],
+      "not": "Grup büyüklükleri, rehberin anlatım yetkisi, grup rezervasyonu ve kişi başına giriş biletinin ayrı kaydı açıklanıyor. Yıl sonu rezervasyon koşulu Carrousel girişi için de hatırlatılıyor."
+    },
+    {
+      "url": "https://kvmgm.ktb.gov.tr/TR-46782/gecici-sureyle-kapali-olan-muzeler-ve-bagli-birimler.html",
+      "baslik": "Kültür Varlıkları ve Müzeler Genel Müdürlüğü, geçici olarak kapalı müze ve birimler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "müze",
+        "türbe",
+        "restorasyon"
+      ],
+      "not": "Adam Mickiewicz Müzesi 6 Kasım, Ebu’l Vefa Türbesi 9 Aralık 2026’dan bu yana çalışmalar tamamlanıncaya dek kapalı olarak listeleniyor."
+    },
+    {
+      "url": "https://kvmgm.ktb.gov.tr/TR-480969/iznik-muzesi-mudurlugu-sergi-etkinligi.html",
+      "baslik": "Kültür Varlıkları ve Müzeler Genel Müdürlüğü, İznik Müzesi sikke sergisi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İznik",
+        "müze",
+        "nümizmatik"
+      ],
+      "not": "25 Kasım’da açılan 76 eserlik Selçuklu odaklı seçkinin 1 Şubat 2027’ye kadar ziyaret edilebileceği duyuruluyor."
+    },
+    {
+      "url": "https://transport.ec.europa.eu/news-events/news/commission-seeks-feedback-refueleu-aviation-targeted-revision-2026-12-18_en",
+      "baslik": "Avrupa Komisyonu, ReFuelEU Aviation düzenlemesi için görüş çağrısı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "AB",
+        "havacılık",
+        "sürdürülebilir yakıt",
+        "istişare"
+      ],
+      "not": "18 Aralık duyurusu, sürdürülebilir havacılık yakıtı düzenlemesine yönelik görüş toplama sürecini ve 25 Ocak 2027 bitiş tarihini doğruluyor."
+    },
+    {
+      "url": "https://www.iro.org.tr/",
+      "baslik": "İstanbul Rehberler Odası, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "rehberlik",
+        "duyurular"
+      ],
+      "not": "Kamuya açık ana sayfada 2027 taban ücretleri, çalışma kartı başvuruları ve başarılı sınav adaylarına yönelik bağlantılar bulunuyor."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler",
+      "baslik": "TÜRSAB, haberler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "seyahat acentaları",
+        "haberler"
+      ],
+      "not": "18 Aralık akışında TKConnect semineri ile Kocaeli Üniversitesi kariyer günü haberi listeleniyor."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler/tursab-is-birligiyle-turk-hava-yollari-tkconnect-sistemine-gecis-bilgilendirme-web-semineri-gerceklestirildi",
+      "baslik": "TÜRSAB, Türk Hava Yolları TKConnect çevrim içi seminer sonucu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "seyahat acentaları",
+        "biletleme"
+      ],
+      "not": "TÜRSAB, 17 Aralık seminerinde geçiş süreci ve teknik altyapının ele alındığını bildirdi. Sonuç metni yeni bir geçiş son tarihi vermiyor."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler/thy-ve-tursab-avrupa-btk-is-birligi-ile-italya-tanitim-ve-is-birligi-gezisi-gerceklestirildi",
+      "baslik": "TÜRSAB, Torino tanıtım ve iş birliği gezisi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "İtalya",
+        "seyahat acentaları"
+      ],
+      "not": "17 Aralık haberi Türk Hava Yolları ile yapılan Torino programını ve yerel turizm kuruluşlarıyla görüşmeleri belgeliyor."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler/tursab-dogu-marmara-btk-kocaeli-universitesinde-duzenlenen-turizmde-kariyer-gunu-etkinligine-katildi",
+      "baslik": "TÜRSAB, Kocaeli Üniversitesi Turizmde Kariyer Günü",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Kocaeli",
+        "turizm eğitimi"
+      ],
+      "not": "18 Aralık haberi, üniversitedeki 17 Aralık kariyer etkinliğine Doğu Marmara Bölge Temsil Kurulunun katıldığını doğruluyor."
+    },
+    {
+      "url": "https://www.ktb.gov.tr",
+      "baslik": "Kültür ve Turizm Bakanlığı, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "kamu duyuruları",
+        "turizm"
+      ],
+      "not": "Basın odası ve duyuru başlıkları tarandı. Ana sayfanın 18 Aralık tarihli duyurusu kütüphane yapım işi hakkında."
+    },
+    {
+      "url": "https://basin.ktb.gov.tr/",
+      "baslik": "Kültür ve Turizm Bakanlığı, Basın ve Halkla İlişkiler Müşavirliği",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "kamu duyuruları"
+      ],
+      "not": "Basın listesinde Michelin seçkisi, UNESCO somut olmayan kültürel miras kayıtları ve Perge buluntusuna ilişkin önceki bültenler görüldü."
+    },
+    {
+      "url": "https://kvmgm.ktb.gov.tr/",
+      "baslik": "Kültür Varlıkları ve Müzeler Genel Müdürlüğü, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "müze",
+        "kültür varlıkları"
+      ],
+      "not": "Sergi, ziyaret düzeni ve geçici kapanışların ayrıntılarına ulaşmak için duyuru ve 2026 duyuruları dizinleri okundu."
+    },
+    {
+      "url": "https://kvmgm.ktb.gov.tr/TR-445579/2026-duyurulari.html",
+      "baslik": "Kültür Varlıkları ve Müzeler Genel Müdürlüğü, 2026 duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "müze",
+        "sergi",
+        "ziyaret saatleri"
+      ],
+      "not": "Dizinde tarihli ziyaret ve bakım duyuruları ile İznik Müzesi güncel sergi bağlantısı yer alıyor."
+    },
+    {
+      "url": "https://kvmgm.ktb.gov.tr/TR-480349/amerika-birlesik-devletlerinden-iadesi-saglanan-kultur-varliklari-100-adet.html",
+      "baslik": "Kültür Varlıkları ve Müzeler Genel Müdürlüğü, ABD’den iade edilen 100 kültür varlığı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "iade",
+        "arkeoloji"
+      ],
+      "not": "100 eserin 2 Kasım 2026’da İstanbul Arkeoloji Müzelerinde tanıtılması ile Kaçış Yok: Boubon sergisinin açılışı aktarılıyor."
+    },
+    {
+      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261219.htm",
+      "baslik": "Resmî Gazete, 19 Aralık 2026 sayısı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "mevzuat",
+        "Resmî Gazete"
+      ],
+      "not": "33465 sayılı günün içindekilerinde Karayolları Trafik Yönetmeliği değişikliği bulunuyor. Düzenleme ayrıntısı bu kayıttan okunmadı."
+    },
+    {
+      "url": "https://www.tbmm.gov.tr/yasama/kanun-teklifleri",
+      "baslik": "Türkiye Büyük Millet Meclisi, kanun teklifi sorgu formu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "TBMM",
+        "kanun teklifleri"
+      ],
+      "not": "Kanun tekliflerinin dönem, esas numarası ve tarih aralığıyla aranabileceği kamuya açık form incelendi. Turizm teklifinin metni bu taramada doğrulanamadı."
+    },
+    {
+      "url": "https://www.atro.org.tr/duyurular/",
+      "baslik": "Aydın Turist Rehberleri Odası, duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Aydın",
+        "rehberlik",
+        "duyurular"
+      ],
+      "not": "Son listede İstanbul’da Rehberlik söyleşisi ve 2027 taban ücreti duyuruları yer alıyor."
+    },
+    {
+      "url": "https://aro.org.tr/",
+      "baslik": "Antalya Rehberler Odası, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Antalya",
+        "rehberlik",
+        "mevzuat"
+      ],
+      "not": "Meslek kanunu, yönetmelik, örnek sözleşme ve ücret sayfası bağlantıları gözden geçirildi."
+    },
+    {
+      "url": "https://www.izro.org.tr/",
+      "baslik": "İzmir Turist Rehberleri Odası, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İzmir",
+        "rehberlik",
+        "mevzuat"
+      ],
+      "not": "Meslek mevzuatı ve denetim başlıkları ile üye işlemlerine yönelik açık bağlantılar incelendi."
+    },
+    {
+      "url": "https://nero.org.tr/",
+      "baslik": "Nevşehir Turist Rehberleri Odası, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Nevşehir",
+        "rehberlik",
+        "meslek örgütleri"
+      ],
+      "not": "Ana sayfadaki etkinlik ve duyuru alanında daha önceki dönemlerin kayıtları görünüyor."
+    },
+    {
+      "url": "https://www.feg-touristguides.com/",
+      "baslik": "FEG, European Federation of Tourist Guide Associations ana sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Avrupa",
+        "rehberlik",
+        "FEG"
+      ],
+      "not": "Federasyonun kamuya açık ana sayfasındaki kurumsal bağlantılar ve görünür program başlıkları tarandı."
+    },
+    {
+      "url": "https://www.etoa.org/",
+      "baslik": "ETOA, Avrupa turizm birliği ana sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Avrupa",
+        "tur operatörleri",
+        "etkinlik takvimi"
+      ],
+      "not": "Ocak 2027’deki otobüs turizmi günü ve Britain & Ireland Marketplace tarihleri ile turistik vergilere ilişkin bağlantılar görüldü."
+    },
+    {
+      "url": "https://transport.ec.europa.eu/news-events/news_en",
+      "baslik": "Avrupa Komisyonu, Ulaştırma ve Hareketlilik haberleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "AB",
+        "ulaşım",
+        "turizm"
+      ],
+      "not": "18 Aralık ReFuelEU görüş çağrısı, 17 Aralık Ukrayna karayolu anlaşması uzatımı ve 16 Aralık vergi teklifi listeleniyor."
+    },
+    {
+      "url": "https://transport.ec.europa.eu/news-events/news/commission-welcomes-agreement-modernising-eu-rules-weights-and-dimensions-heavy-duty-vehicles-2026-12-16_en",
+      "baslik": "Avrupa Komisyonu, ağır taşıtların ağırlık ve boyutlarına ilişkin siyasi anlaşma",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "AB",
+        "ulaşım",
+        "ağır taşıtlar"
+      ],
+      "not": "16 Aralık tarihli duyuru, Parlamento ve Konsey arasındaki siyasi anlaşmayı açıklıyor."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/",
+      "baslik": "Millî Saraylar Başkanlığı, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "müze",
+        "Millî Saraylar"
+      ],
+      "not": "Edirne Sarayı restorasyonu ile Darphâne-i Âmire açılışı haberlerine ve ziyaret bilgilerine bağlantılar yer alıyor."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Kurumsal/KurumsalDuyuru",
+      "baslik": "Millî Saraylar Başkanlığı, kurumsal duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Millî Saraylar",
+        "kamu duyuruları"
+      ],
+      "not": "Açık duyuru dizininde Millî Saraylar yapılarının satın alma ve bakım kayıtları yer alıyor."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Kurumsal/Haberler",
+      "baslik": "Millî Saraylar Başkanlığı, haberler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Millî Saraylar",
+        "müze",
+        "restorasyon"
+      ],
+      "not": "Edirne Sarayı haberinin 2 Aralık, Darphâne-i Âmire açılış haberinin 26 Ekim 2026 tarihini taşıdığı görüldü."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Kurumsal/HaberDetay/1138/EDIRNE-SARAYI-NIN-IHYASINDA-SON-YILA-GIRILDI",
+      "baslik": "Millî Saraylar Başkanlığı, Edirne Sarayı’nın ihyasında son yıla girildi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Edirne",
+        "saray",
+        "restorasyon"
+      ],
+      "not": "Kurum, ana yapılarda yüzde 95 seviyesini ve proje için 2027 sonu hedefini bildiriyor."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Kurumsal/HaberDetay/1137/TOPKAPI-SARAYI-DARPH-NE-I-MIRE-MUZELERI-CUMHURBASKANI-ERDOGAN-IN-KATILDIGI-TORE",
+      "baslik": "Millî Saraylar Başkanlığı, Topkapı Sarayı Darphâne-i Âmire müzelerinin açılışı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Darphâne-i Âmire",
+        "müze"
+      ],
+      "not": "Açılış duyurusunda yeni müze adasının beş ihtisas müzesi içerdiği belirtiliyor."
+    },
+    {
+      "url": "https://www.kulturportali.gov.tr/",
+      "baslik": "Kültür Portalı, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Türkiye",
+        "kültür rotaları"
+      ],
+      "not": "Kültür rotaları ve antik kent rehberi bağlantıları görüldü."
+    },
+    {
+      "url": "https://presse.louvre.fr/fr/?lang=fr",
+      "baslik": "Louvre Müzesi, basın portalı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Paris",
+        "Louvre",
+        "basın"
+      ],
+      "not": "Müzenin Fransızca basın portalındaki kamuya açık dizin tarandı. Grup koşulları ziyaret sayfasından okundu."
+    },
+    {
+      "url": "https://www.museivaticani.va/content/museivaticani/en/info/orari-musei-vaticani.html",
+      "baslik": "Vatikan Müzeleri, ziyaret saatleri ve kapanışlar",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Vatikan",
+        "müze",
+        "ziyaret"
+      ],
+      "not": "Kurumun ziyaret programı ve son giriş bilgileri incelendi."
+    },
+    {
+      "url": "https://www.gov.uk/eta",
+      "baslik": "Birleşik Krallık hükûmeti, elektronik seyahat izni başvurusu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Birleşik Krallık",
+        "seyahat izni",
+        "sınır"
+      ],
+      "not": "ETA başvurusunun kimler için gerektiğine ve uygunluk kontrolüne ilişkin resmî rehber incelendi."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi",
+      "baslik": "Millî Saraylar Başkanlığı, Topkapı Sarayı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Topkapı Sarayı",
+        "kültür mirası"
+      ],
+      "not": "Sarayın kurumsal tanıtımı ve ziyaret bağlantıları incelendi."
+    },
+    {
+      "url": "https://www.peramuzesi.org.tr/pera-muzesi-hakkinda",
+      "baslik": "Pera Müzesi, Hakkımızda ve Bina Tarihçesi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Beyoğlu",
+        "Bristol Oteli",
+        "Meşrutiyet Caddesi",
+        "kent tarihi"
+      ],
+      "not": "Bristol Oteli’nin mimarını, 1893 bitiş tarihini, otel ve bitişik konut cephelerinin korunarak parsellerin birleşmesini ve 2005’te müze açılışını anlatıyor."
+    },
+    {
+      "url": "https://www.peramuzesi.org.tr/blog/istanbul-oncesi-sonrasi/1605",
+      "baslik": "Pera Müzesi, İstanbul: Öncesi & Sonrası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Beyoğlu",
+        "Bristol Oteli",
+        "fotoğraf arşivi",
+        "Tepebaşı"
+      ],
+      "not": "Vakfın koleksiyonundaki Bristol Oteli’nin 1909 görüntüsü ile aynı yerde çekilen 2023 görüntüsünü bir arada gösteriyor."
+    },
+    {
+      "url": "https://saltonline.org/tr/salt-ta-15-yil-sergi-afisleri-3091",
+      "baslik": "Salt’ta 15 Yıl: Sergi Afişleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Salt Beyoğlu",
+        "sergi",
+        "grafik tasarım",
+        "kültür rotası"
+      ],
+      "not": "Salt Beyoğlu giriş katındaki afiş yerleştirmesinin 27 Aralık 2026’da sona ereceğini ve Salt Beyoğlu ile Salt Galata’nın 15 yıllık sergilerine ait görsel kayıtlara odaklandığını gösteriyor."
+    },
+    {
+      "url": "https://www.sakipsabancimuzesi.org/sergiler-ve-etkinlikler/sergi/78",
+      "baslik": "Sakıp Sabancı Müzesi, Yoko Ono: İçses ve İçyapı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Sakıp Sabancı Müzesi",
+        "Emirgan",
+        "Yoko Ono",
+        "sergi"
+      ],
+      "not": "Serginin 25 Haziran–27 Aralık 2026 tarihlerini, pazartesi dışındaki 10.00–18.00 ziyaret saatini ve katılımcı işlerin de bulunduğu sergi içeriğini doğruluyor."
+    },
+    {
+      "url": "https://www.peramuzesi.org.tr/etkinlik/turk-muzigi-konserleri-yeni-yil-konseri/7756",
+      "baslik": "Pera Müzesi, Türk Müziği Konserleri: Yeni Yıl Konseri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Beyoğlu",
+        "Türk müziği",
+        "konser",
+        "Pera Müzesi"
+      ],
+      "not": "27 Aralık saat 15.30’da planlanan, sınırlı ve numaralı oturma düzenine sahip konser için 500 TL bilet duyuruluyor. Satış kanalı ve konser günü resepsiyon seçeneği yazılı."
+    },
+    {
+      "url": "https://www.sakipsabancimuzesi.org/",
+      "baslik": "Sakıp Sabancı Müzesi, Güncel Müze Programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Emirgan",
+        "sergi",
+        "müze programı"
+      ],
+      "not": "Güncel programda Yoko Ono sergisinin 27 Aralık 2026 kapanışı ve süren koleksiyon sergileri listeleniyor."
+    },
+    {
+      "url": "https://www.peramuzesi.org.tr/",
+      "baslik": "Pera Müzesi, Güncel Program",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Beyoğlu",
+        "sergi",
+        "konser",
+        "ziyaret"
+      ],
+      "not": "Güncel takvimde 27 Aralık 15.30 konseri, ziyaret alanında pazar için 12.00–18.00 ve pazartesi kapanışı listeleniyor."
+    },
+    {
+      "url": "https://saltonline.org/tr/osmanli-bankasi-muzesi",
+      "baslik": "Salt, Osmanlı Bankası Müzesi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Karaköy",
+        "Salt Galata",
+        "Osmanlı Bankası",
+        "banka arşivi"
+      ],
+      "not": "1892–1999 genel müdürlük binasında 2002’de kurulan müzenin kasa daireleriyle katlara yayılan düzenini ve arşiv malzemesini açıklıyor."
+    },
+    {
+      "url": "https://kultur.istanbul/muze-biletleri-artik-radar-turkiyede/",
+      "baslik": "İBB Kültür AŞ, Müze biletleri artık Radar Türkiye’de satışta",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Radar Türkiye",
+        "bilet",
+        "Miniatürk",
+        "Panorama 1453"
+      ],
+      "not": "16 Aralık duyurusu üç kurumun biletinin uygulamadan satın alınabildiğini belirtiyor. Uygulamanın içindeki grup ve güncel stok koşulları bu sayfadan çıkarılamıyor."
+    },
+    {
+      "url": "https://kultur.istanbul/kultur-as-43-uluslararasi-istanbul-kitap-fuarinda-ziyaretcilerle-bulusuyor/",
+      "baslik": "İBB Kültür AŞ, 43. Uluslararası İstanbul Kitap Fuarı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "TÜYAP",
+        "kitap fuarı",
+        "İstanbul"
+      ],
+      "not": "Kurumun kendi katılım koşulları, 12–20 Aralık fuar tarihleri ve çocuk atölyelerinin konumu açıklanıyor."
+    },
+    {
+      "url": "https://ataturkkitapligi.ibb.gov.tr/tr/Anasayfa",
+      "baslik": "İBB Atatürk Kitaplığı, Ana Sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kütüphane",
+        "dijital koleksiyon"
+      ],
+      "not": "Dijital koleksiyonlar dizini, müzeler listesi ve müze/kütüphane çalışma programı duyuruları arasında araştırma yapıldı."
+    },
+    {
+      "url": "https://ataturkkitapligi.ibb.gov.tr/tr/Kitaplik/Muzelerimiz",
+      "baslik": "İBB Atatürk Kitaplığı, Müzelerimiz",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Aşiyan",
+        "müze dizini"
+      ],
+      "not": "Aşiyan Müzesi ve kara surlarındaki ziyaretçi merkezlerinin kurum dizinindeki yerleri ve adresleri kontrol edildi."
+    },
+    {
+      "url": "https://goturkiye.com/istanbul",
+      "baslik": "GoTürkiye, İstanbul Seyahat ve Kültür Rehberi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Beyoğlu",
+        "kültür rotası"
+      ],
+      "not": "İstanbul rotaları, Beyoğlu mahalle dizini ve müze başlıkları kontrol edildi. Yerel etkinlik saati bu sayfadan alınmadı."
+    },
+    {
+      "url": "https://www.borusansanat.com/tr/etkinlikler",
+      "baslik": "Borusan Sanat, Etkinlikler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "konser",
+        "klasik müzik"
+      ],
+      "not": "Güncel sayfada sezon programı ve 14 Ocak 2027 konser kaydı görüldü. Bu sayfadan 27 Aralık için ek program teyit edilmedi."
+    },
+    {
+      "url": "https://www.istanbulmodern.org/",
+      "baslik": "İstanbul Modern, Güncel Müze Programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Karaköy",
+        "İstanbul Modern",
+        "müze programı"
+      ],
+      "not": "Müzenin sergi ve ziyaret bağlantılarıyla aralık ayındaki yeni yıl kampanyası incelendi."
+    },
+    {
+      "url": "https://www.istanbulmodern.org/etkinlikler/yeni-yila-sanat-dolu-bir-baslangic",
+      "baslik": "İstanbul Modern, Yeni Yıla Sanat Dolu Bir Başlangıç",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul Modern",
+        "üyelik",
+        "Aralık 2026"
+      ],
+      "not": "Aralık duyurusundaki uygulamanın müze üyeliğine ilişkin olduğu, bağımsız tek günlük konser ilanı içermediği doğrulandı."
+    },
+    {
+      "url": "https://www.istanbulkitapcisi.com/",
+      "baslik": "İstanbul Kitapçısı, Ana Sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul Kitapçısı",
+        "yayıncılık",
+        "İBB Yayınları"
+      ],
+      "not": "İBB Yayınları ve diğer yayınevlerinin ürün dizini ile İstanbul Kitapçısı’nın genel yayın kataloğu tarandı."
+    },
+    {
+      "url": "https://ec-patr.org/oikoymeniko-patriarxeio/ekklisiastiko-imerologio/",
+      "baslik": "Fener Rum Ortodoks Patrikhanesi, kilise takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "fener",
+        "rum ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Aralık 2026 tablosu 20 Aralık hücresinde özel etkinlik listelemiyor."
+    },
+    {
+      "url": "https://ec-patr.org/category/anakoinoseis-k/",
+      "baslik": "Fener Rum Ortodoks Patrikhanesi, resmî duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "fener",
+        "rum ortodoks"
+      ],
+      "not": "İncelenen resmî duyurularda 20 Aralık için güncel özel ayin saati doğrulanamadı."
+    },
+    {
+      "url": "https://ec-patr.org/?s=20%20%CE%94%CE%B5%CE%BA%CE%B5%CE%BC%CE%B2%CF%81%CE%AF%CE%BF%CF%85%202026",
+      "baslik": "Fener Rum Ortodoks Patrikhanesi, 20 Aralık duyuru araması",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "fener",
+        "rum ortodoks"
+      ],
+      "not": "Patrikhanenin kendi dizininde tarih arandı. Okunabilen bildiriler İstanbul’da 20 Aralık’a özgü bir ayin saati vermiyor."
+    },
+    {
+      "url": "https://ec-patr.org/tr/ibadet-mekanlari/patriklik-kilisesi/dua-ve-ayin-programi/",
+      "baslik": "Fener Patrikhanesi, Aya Yorgi’nin olağan dua ve ayin programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "aya yorgi",
+        "rum ortodoks"
+      ],
+      "not": "Olağan pazar satırında Orthros 08.00, İlahi Litürji 09.30, Vespers 16.00. Özel gün programları değişebilir."
+    },
+    {
+      "url": "https://digitalchantstand.goarch.org/goa/dcs/h/s/2026/12/20/ma/gr-en/index.html",
+      "baslik": "Amerika Rum Ortodoks Başpiskoposluğu, 20 Aralık sabah duası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "rum ortodoks",
+        "aziz ignatios",
+        "noel",
+        "inanç takvimi"
+      ],
+      "not": "20 Aralık 2026 tarihli sabah duası Noel’den önceki pazarı ve Aziz İgnatios anmasını içeriyor."
+    },
+    {
+      "url": "https://digitalchantstand.goarch.org/goa/dcs/h/s/2026/12/20/h91/gr-en/index.html",
+      "baslik": "Amerika Rum Ortodoks Başpiskoposluğu, 20 Aralık litürji okumaları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "rum ortodoks",
+        "aziz ignatios",
+        "noel orucu",
+        "inanç takvimi"
+      ],
+      "not": "Tarihli metin Noel öncesi pazar okumalarını, Noel orucunu ve Tanrı Taşıyan Aziz İgnatios anmasını veriyor."
+    },
+    {
+      "url": "https://www.armenianchurch.org/en/",
+      "baslik": "Eçmiadzin, Ermeni Apostolik Kilisesi günlük takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ermeni apostolik",
+        "noel hazırlığı",
+        "inanç takvimi"
+      ],
+      "not": "Gün seçicisinde 20 Aralık 2026 için Noel’e hazırlığın beşinci pazarı kayıtlı."
+    },
+    {
+      "url": "https://www.armenianchurch.org/en/Liturgical-Calendar/",
+      "baslik": "Eçmiadzin, litürji takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ermeni apostolik",
+        "inanç takvimi"
+      ],
+      "not": "Eçmiadzin’in litürjik takvim sayfası. 20 Aralık için beşinci pazar kaydı ana sayfanın tarih seçicisinde ayrıca okundu."
+    },
+    {
+      "url": "https://armenianprelacy.org/wp-content/uploads/2026/01/12-December-2026.pdf#page=2",
+      "baslik": "Ermeni Apostolik Kilisesi, Aralık 2026 günlük okumaları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ermeni apostolik",
+        "noel hazırlığı",
+        "inanç takvimi"
+      ],
+      "not": "Aralık okumalarının 20 Aralık satırı Noel’e hazırlığın beşinci pazarı olarak işaretli."
+    },
+    {
+      "url": "https://armeniancatholic.org/temer/%D5%BA%D5%B8%D5%AC%D5%AB%D5%BD-%D5%A9%D5%B8%D6%82%D6%80%D6%84%D5%AB%D5%A1/",
+      "baslik": "Ermeni Katolik Patrikhanesi, İstanbul Arşeparşisi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "ermeni katolik",
+        "inanç takvimi"
+      ],
+      "not": "Arşeparşi sayfası İstanbul kilise yapısına ilişkin bilgi veriyor. 20 Aralık’a özel yerel ayin saati bulunamadı."
+    },
+    {
+      "url": "https://armeniancatholic.org/",
+      "baslik": "Ermeni Katolik Patrikhanesi, resmî duyuru dizini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "ermeni katolik",
+        "inanç takvimi"
+      ],
+      "not": "Duyurularda 20 Aralık için İstanbul’a ait tarihli ayin programı teyit edilemedi."
+    },
+    {
+      "url": "https://armeniancatholic.org/dzess/%D5%AE%D5%AB%D5%BD%D5%A1%D5%AF%D5%A1%D5%B6-%D6%85%D6%80%D5%A1%D6%81%D5%B8%D5%B5%D6%81/",
+      "baslik": "Ermeni Katolik Patrikhanesi, litürji takvimi sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ermeni katolik",
+        "inanç takvimi"
+      ],
+      "not": "Takvim sayfası 2022 başlıklı PDF’ye bağlanıyor. 2026 verisi olarak kullanılmadı."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/hy/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, Ermeni Katolik cemaatinin sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "ermeni katolik"
+      ],
+      "not": "Ermenice sayfada Türkiye arşeparşisi bilgileri yer alıyor. 20 Aralık’a ait yerel program gösterilmiyor."
+    },
+    {
+      "url": "https://www.vosgeperan.org/etkinlikler",
+      "baslik": "İstanbul Vosgeperan Ermeni Katolik Kilisesi, etkinlik duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "beyoğlu",
+        "ermeni katolik"
+      ],
+      "not": "Etkinlik arşivinde 20 Aralık 2026’ya ilişkin tarihli duyuru doğrulanamadı."
+    },
+    {
+      "url": "https://bible.usccb.org/bible/readings/122026.cfm",
+      "baslik": "ABD Katolik Piskoposlar Konferansı, 20 Aralık okumaları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "advent",
+        "inanç takvimi"
+      ],
+      "not": "20 Aralık 2026, dördüncü Advent pazarı olarak geçiyor."
+    },
+    {
+      "url": "https://www.vaticannews.va/en/word-of-the-day/2026/12/20.html",
+      "baslik": "Vatican News, 20 Aralık 2026 günün okumaları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "advent",
+        "inanç takvimi"
+      ],
+      "not": "20 Aralık 2026 tarihli kayıt Noel’e hazırlık döneminin dördüncü pazarı."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/noele-hazirlik-devresi-4-pazar-b-yili/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, Noel’e Hazırlık Devresi’nin dördüncü pazarı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "advent",
+        "inanç takvimi"
+      ],
+      "not": "15 Aralık tarihli yazı Noel’e hazırlık devresinin son pazarını ve okumalarını açıklıyor."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/2026/12/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, Aralık 2026 arşivi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "advent",
+        "inanç takvimi"
+      ],
+      "not": "Aralık arşivinde 15 Aralık tarihli Noel’e hazırlık devresinin dördüncü pazarı yazısı var."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "inanç takvimi"
+      ],
+      "not": "Türkiye’deki Katolik episkoposlarının kurul sayfası, bağlı cemaatlere ve litürji yazılarına yönlendiriyor."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/category/tur/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, Türkçe haberler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "istanbul",
+        "inanç takvimi"
+      ],
+      "not": "Haber arşivinde 20 Aralık için İstanbul kiliselerine ait özel ziyaret düzeni bulunamadı."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/category/lit-b-tur/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, B yılı Türkçe litürji metinleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "advent",
+        "inanç takvimi"
+      ],
+      "not": "Noel’e hazırlık döneminin ilk üç pazarı için Türkçe metinleri listeliyor."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/category/lit-a-tur/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, A yılı Türkçe litürji metinleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "latin katolik",
+        "inanç takvimi"
+      ],
+      "not": "A yılı arşivi kontrol edildi. Aralık 2026 Advent yazıları B yılıyla yayımlanmış."
+    },
+    {
+      "url": "https://www.sentantuan.com/ayin/ayin-saatleri/",
+      "baslik": "Sent Antuan Bazilikası, olağan ayin saatleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "beyoğlu",
+        "latin katolik"
+      ],
+      "not": "Kış pazar çizelgesinde İngilizce ayin 10.00, İtalyanca ve Lehçe 11.30, Türkçe 18.00. Sitede özel gün çizelgesi ayrı."
+    },
+    {
+      "url": "https://www.sentantuan.com/",
+      "baslik": "Sent Antuan Bazilikası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "beyoğlu",
+        "latin katolik"
+      ],
+      "not": "Bazilikanın resmî ana sayfası olağan ayin saatleri ile özel günler sayfasına yönlendiriyor."
+    },
+    {
+      "url": "https://www.sentantuan.com/ayin/ozel-gunler/",
+      "baslik": "Sent Antuan Bazilikası, özel günler programı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "beyoğlu",
+        "latin katolik",
+        "noel"
+      ],
+      "not": "Noel bölümündeki 24 ve 25 Aralık gün adları 2026 takvimine uymuyor. Eski Noel programından 2026 ayin saati çıkarılmadı."
+    },
+    {
+      "url": "https://www.suryanikadim.org/",
+      "baslik": "İstanbul ve Ankara Süryani Kadim Metropolitliği, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "süryani ortodoks",
+        "inanç takvimi",
+        "cemaat"
+      ],
+      "not": "Yerel kurum ana sayfada 2026 takvimine bağlantı veriyor. Görünür tarihli duyurular 20 Aralık 2026 ayin saatini içermiyor."
+    },
+    {
+      "url": "https://www.suryanikadim.org/takvim.php",
+      "baslik": "İstanbul Süryani Kadim Metropolitliği, takvim sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "süryani ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Sayfa 2026 başlığını taşıyor. Kasım ve Aralık için iliştirilen görselin gün tablosu 2025 yılına ait."
+    },
+    {
+      "url": "https://www.suryanikadim.org/images/takvim/Orj/0006.jpg",
+      "baslik": "İstanbul Süryani Ortodoks Kilisesi, Kasım ve Aralık takvim görseli",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "süryani ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Kasımın birinci günü cumartesi, aralığın birinci günü pazartesi görünüyor. Görselin gün tablosu 2025 yılına ait ve 20 Aralık 2026 için kullanılmadı."
+    },
+    {
+      "url": "https://syriacpatriarchate.org/",
+      "baslik": "Antakya Süryani Ortodoks Patrikhanesi, ana sayfa",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "inanç takvimi",
+        "patrikhane"
+      ],
+      "not": "Patrikhanenin ulaşılabilen duyuru dizininde 20 Aralık’a ilişkin tarihli İstanbul litürji programı yer almıyor."
+    },
+    {
+      "url": "https://protestankiliseler.org/duyurular-ve-haberler/",
+      "baslik": "Protestan Kiliseler Derneği, duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "protestan",
+        "inanç takvimi"
+      ],
+      "not": "Kamusal duyuru arşivinde 20 Aralık için tarihli İstanbul kilise programı doğrulanamadı."
+    },
+    {
+      "url": "https://protestankiliseler.org/kilise-rehberi/",
+      "baslik": "Protestan Kiliseler Derneği, üye kiliseler rehberi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "protestan",
+        "inanç takvimi"
+      ],
+      "not": "Dernek üye kiliseler için rehber yayımlıyor. Bu sayfa 20 Aralık’a özel program veya ziyaret duyurusu vermiyor."
+    },
+    {
+      "url": "https://bg-patriarshia.bg/calendar/2026-12",
+      "baslik": "Bulgar Ortodoks Patrikhanesi, Aralık 2026 takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "bulgar ortodoks",
+        "inanç takvimi",
+        "noel"
+      ],
+      "not": "20 Aralık satırında Noel öncesi pazar ve Kronstadtlı Aziz Yuhanna anması var. Aziz İgnatios aynı aylık tabloda 19 Aralık satırında."
+    },
+    {
+      "url": "https://bg-patriarshia.bg/saint-ignatius",
+      "baslik": "Bulgar Ortodoks Patrikhanesi, Aziz İgnatios’un yaşamı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "bulgar ortodoks",
+        "inanç takvimi",
+        "aziz ignatios"
+      ],
+      "not": "Azizin yaşamı sayfası 20 Aralık tarihini taşırken 2026 aylık tabloda anma 19 Aralık satırında yer alıyor."
+    },
+    {
+      "url": "https://bg-patriarshia.bg/sv-stefan-church",
+      "baslik": "Bulgar Ortodoks Patrikhanesi, İstanbul Sveti Stefan Kilisesi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "bulgar ortodoks",
+        "balat"
+      ],
+      "not": "Patrikhanenin demir kilise sayfasında yapı hakkında bilgi var. 20 Aralık 2026 ayin çizelgesi yayımlanmamış."
+    },
+    {
+      "url": "https://bg-patriarshia.bg/news/local-churches",
+      "baslik": "Bulgar Ortodoks Patrikhanesi, yerel kiliseler haberleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "bulgar ortodoks"
+      ],
+      "not": "Haber dizininde 20 Aralık için İstanbul Sveti Stefan Kilisesi’ne özgü bir ayin saati görülmedi."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/links-tur/",
+      "baslik": "Türkiye Katolik Ruhani Reisler Kurulu, cemaat bağlantıları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "ermeni katolik",
+        "latin katolik"
+      ],
+      "not": "Kurulun kamusal bağlantı dizini incelendi. 20 Aralık İstanbul yerel programını belirten bir duyuru teyit edilmedi."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=dini-bayramlar-ve-kutsal-gunler&category=",
+      "baslik": "Türk Yahudi Toplumu, dinî bayramlar ve kutsal günler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "tevet",
+        "oruç",
+        "inanç takvimi"
+      ],
+      "not": "Asara Betevet, Babil ordusunun Kudüs’ü kuşatmasının anısına Tevet ayının onuncu günü tutulan matem orucudur."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=oruc&category=",
+      "baslik": "Türk Yahudi Toplumu, oruç",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "oruç",
+        "inanç takvimi"
+      ],
+      "not": "Kurum, Yahudi inanç pratiğindeki oruç günleri ve genel uygulamayı tanıtıyor."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=sabat&category=",
+      "baslik": "Türk Yahudi Toplumu, Şabat",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "şabat",
+        "inanç takvimi"
+      ],
+      "not": "Şabat’ın cuma gün batımında başlayıp cumartesi akşamı biten haftalık kutsal gün olduğu açıklanıyor."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=duyurular&category=duyurular",
+      "baslik": "Türk Yahudi Toplumu, duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "istanbul",
+        "hahambaşılık"
+      ],
+      "not": "Kurumun duyurularında 20 Aralık 2026’ya özel bir sinagog programı görülmedi."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=sinagog-ziyaretleri&category=",
+      "baslik": "Türk Yahudi Toplumu, sinagog ziyaretleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "istanbul",
+        "ziyaret",
+        "sinagog"
+      ],
+      "not": "Sinagogların kabul koşulları farklı. Neve Şalom girişinde müze güzergâhı ve ziyaret saatleri veriliyor."
+    },
+    {
+      "url": "https://www.muze500.com/tr/ziyaret.html",
+      "baslik": "500. Yıl Vakfı Türk Musevileri Müzesi, ziyaret bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "galata",
+        "müze",
+        "ziyaret",
+        "yahudilik"
+      ],
+      "not": "Olağan pazar 10.00–17.00, son giriş kapanıştan 45 dakika önce. Müze kimlik ya da pasaport istiyor. Sayfa 20 Aralık için tarihli özel açılış ilanı vermiyor."
+    },
+    {
+      "url": "https://www.nevesalom.org/",
+      "baslik": "Neve Şalom Sefarad Sinagogları Vakfı, ziyaret bilgileri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "neve şalom",
+        "ziyaret",
+        "istanbul"
+      ],
+      "not": "Vakıf olağan pazar ziyareti için 10.00–17.00 bilgisini yayımlıyor."
+    },
+    {
+      "url": "https://balatsinagoglari.com/",
+      "baslik": "Balat Ahrida Musevi Sinagogu Vakfı, haftalık dizin",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "balat",
+        "yahudilik",
+        "inanç takvimi"
+      ],
+      "not": "Görünen haftalık dizin 12–18 Aralık 2026’yı kapsıyor. 20 Aralık’taki yerel bir program için kullanılamaz."
+    },
+    {
+      "url": "https://www.hebcal.com/shabbat/?geo=geoname&geonameid=745044&start=2026-12-18&end=2026-12-20",
+      "baslik": "Hebcal, İstanbul Şabat ve oruç saatleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "istanbul",
+        "tevet",
+        "oruç"
+      ],
+      "not": "20 Aralık Pazar için oruç başlangıcını 06.56 ve bitişini 18.16 olarak hesaplıyor."
+    },
+    {
+      "url": "https://www.hebcal.com/shabbat?cfg=json&geo=geoname&geonameid=745044&start=2026-12-18&end=2026-12-20",
+      "baslik": "Hebcal, 18–20 Aralık İstanbul takvimi veri çıktısı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "istanbul",
+        "tevet",
+        "oruç"
+      ],
+      "not": "Çıktı oruç başlangıcı ve bitişinin +03.00 saat diliminde 06.56 ve 18.16 olduğunu doğruluyor."
+    },
+    {
+      "url": "https://www.hebcal.com/holidays/asara-btevet-2026",
+      "baslik": "Hebcal, Asara B’Tevet 2026",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "tevet",
+        "oruç",
+        "inanç takvimi"
+      ],
+      "not": "5787 yılındaki 10 Tevet orucunu 20 Aralık 2026 Pazar günü olarak gösteriyor."
+    },
+    {
+      "url": "https://www.hebcal.com/sedrot/vayigash-20261219",
+      "baslik": "Hebcal, Vayigash parşası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "yahudilik",
+        "tora",
+        "inanç takvimi"
+      ],
+      "not": "Vayigash okuması 19 Aralık Cumartesiye, 9 Tevet’e ait. 20 Aralık’a taşınmadı."
+    },
+    {
+      "url": "https://www.suryanikadim.org/images/takvim/2026-Takvim.pdf#page=6",
+      "baslik": "İstanbul, Ankara ve İzmir Süryani Ortodoks Metropolitliği, 2026 takvimi, aralık",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "istanbul",
+        "yaldo",
+        "doğuş perhizi",
+        "inanç takvimi"
+      ],
+      "not": "Türkçe satırlarda 15 Aralık on günlük Doğuş perhizinin başlangıcı, 20 Aralık Doğuş Bayramından önceki Pazar ve Matta 1:1–18, 25 Aralık Mesih’in Doğuşu (Yaldo)."
+    },
+    {
+      "url": "https://www.suryanikadim.org/duyurular.php",
+      "baslik": "Süryani Kadim Metropolitliği, yerel duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "istanbul",
+        "ayin"
+      ],
+      "not": "Açık duyuru arşivindeki Doğuş programları eski yıllara ait. 20 Aralık 2026’ya özel İstanbul programı bulunamadı."
+    },
+    {
+      "url": "https://www.suryanikadim.org/duyuru_detay.php?id=546",
+      "baslik": "Süryani Kadim Metropolitliği, 25 Aralık bayram duyuruları arşivi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "istanbul",
+        "yaldo",
+        "ayin"
+      ],
+      "not": "Duyurudaki 26 Aralık Perşembe ve 29 Aralık Pazar önceki döneme ait. Saatler 2026 için kullanılmadı."
+    },
+    {
+      "url": "https://www.suryanikadim.org/duyuru_detay.php?id=547",
+      "baslik": "Süryani Kadim Metropolitliği, arşivdeki Doğuş Bayramı mesajı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "istanbul",
+        "yaldo"
+      ],
+      "not": "Metropolit mesajı Doğuş Bayramı’nın yerel adını ve inanç bağlamını gösteriyor, güncel ayin saati içermiyor."
+    },
+    {
+      "url": "https://www.suryanikadim.org/duyuru_detay.php?id=548",
+      "baslik": "Süryani Kadim Metropolitliği, 29 Aralık duyuru arşivi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "istanbul",
+        "ayin"
+      ],
+      "not": "Arşiv duyurusu eski yılın 29 Aralık ve 5 Ocak programlarını kapsıyor."
+    },
+    {
+      "url": "https://www.soc-wus.org/",
+      "baslik": "Süryani Ortodoks Kilisesi Batı ABD Başpiskoposluğu, kurum sayfası",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Başpiskoposluk kendi takvimine bağlantı veriyor. Takvim İstanbul’un yerel programı yerine geçmez."
+    },
+    {
+      "url": "https://www.soc-wus.org/Calendar.htm",
+      "baslik": "Süryani Ortodoks Kilisesi Batı ABD Başpiskoposluğu, 2026 takvim dizini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Dizin, Aralık 2026 dahil yılın aylık görsellerini listeliyor."
+    },
+    {
+      "url": "https://www.soc-wus.org/ourchurch/calendar%20and%20dates.htm",
+      "baslik": "Süryani Ortodoks Kilisesi Batı ABD Başpiskoposluğu, Diriliş günü tarihleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "süryani ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Yıllara göre Diriliş Bayramı tarih listesidir. Aralık yortuları için kullanılmadı."
+    },
+    {
+      "url": "https://mosc.in/",
+      "baslik": "Malankara Ortodoks Süryani Kilisesi, kurum kaynakları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "malankara ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Kilise kendi takvim ve litürji dizinlerine bağlantı veriyor. Kurumun takvimi İstanbul’un yerel duyurusu değildir."
+    },
+    {
+      "url": "https://mosc.in/calendar/",
+      "baslik": "Malankara Ortodoks Süryani Kilisesi, takvim dizini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "malankara ortodoks",
+        "inanç takvimi"
+      ],
+      "not": "Takvim dizininde oruçlar ve yortular ayrı kategorilerdir. İstanbul yayını için yerel Metropolitlik belgesi kullanıldı."
+    },
+    {
+      "url": "https://jesiden.org/fest-zu-ehren-des-siltan-ezid/",
+      "baslik": "Ezidi İşleri Kuruluşu, Siltan Êzîd Bayramı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ezidi",
+        "êzî bayramı",
+        "inanç takvimi"
+      ],
+      "not": "Bayram eski Jülyen takviminde Aralık ayının ilk cumasıdır; 2026’da Miladî karşılığı 18 Aralık. Yazı bayram öncesinde üç günlük orucu anlatır, 20 Aralık için ayrı gün tanımlamaz."
+    },
+    {
+      "url": "https://jesiden.org/",
+      "baslik": "Ezidi İşleri Kuruluşu, kamusal duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ezidi",
+        "inanç takvimi"
+      ],
+      "not": "20 Aralık için Türkiye’de halka açık bayram etkinliği doğrulanamadı."
+    },
+    {
+      "url": "https://www.yazda.org/",
+      "baslik": "Yazda, kamusal duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ezidi",
+        "inanç takvimi"
+      ],
+      "not": "Duyurularda Anadolu’da 20 Aralık 2026’ya özel halka açık Êzî töreni görülmedi."
+    },
+    {
+      "url": "https://www.diyarbakir.bel.tr/",
+      "baslik": "Diyarbakır Büyükşehir Belediyesi, kültür ve etkinlik duyuruları",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "diyarbakır",
+        "etkinlik",
+        "ezidi"
+      ],
+      "not": "Belediyenin güncel açık kültür programında 20 Aralık’a özgü halka açık bir Êzî töreni bulunmadı."
+    },
+    {
+      "url": "https://www.diyarbakir.bel.tr/etkinlikler",
+      "baslik": "Diyarbakır Büyükşehir Belediyesi, etkinlik dizini",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "diyarbakır",
+        "etkinlik",
+        "ezidi"
+      ],
+      "not": "20 Aralık takviminde tiyatro gösterisi görülüyor. Êzî töreni duyurusu bulunmadı."
+    },
+    {
+      "url": "https://www.besiri.bel.tr/",
+      "baslik": "Beşiri Belediyesi, güncel duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "batman",
+        "beşiri",
+        "ezidi"
+      ],
+      "not": "Açık belediye duyurularında 20 Aralık tarihli bir kutlama ilanı görülmedi."
+    },
+    {
+      "url": "https://www.batman.bel.tr/",
+      "baslik": "Batman Belediyesi, duyurular ve etkinlikler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "batman",
+        "ezidi",
+        "etkinlik"
+      ],
+      "not": "Belediyenin incelenen açık dizinlerinde 20 Aralık’a özel Êzî töreni bilgisi görülmedi."
+    },
+    {
+      "url": "https://www.cemvakfi.org/",
+      "baslik": "CEM Vakfı, güncel haber ve etkinlikler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "alevi bektaşi",
+        "cemevi",
+        "istanbul"
+      ],
+      "not": "Vakfın 19 Aralık tarihli Maraş anma yazısı ana sayfada yer alıyor."
+    },
+    {
+      "url": "https://www.cemvakfi.org/pages/Haber/3564/maras-katliami%E2%80%99ni-unutmadik",
+      "baslik": "CEM Vakfı, Maraş Katliamı anma mesajı",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "alevi bektaşi",
+        "maraş",
+        "anma"
+      ],
+      "not": "19 Aralık 2026 tarihli yazı 19–26 Aralık 1978’de yaşamını yitirenleri anıyor. Tören yeri veya saati açıklanmıyor."
+    },
+    {
+      "url": "https://www.cemvakfi.org/pages/Etkinlikler",
+      "baslik": "CEM Vakfı, etkinlik takvimi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "alevi bektaşi",
+        "cemevi",
+        "istanbul"
+      ],
+      "not": "Yenibosna’daki ilanlı Birlik Cemi 13 Aralık’taydı. 20 Aralık’ta cem programı teyit edilemedi."
+    },
+    {
+      "url": "https://www.cemvakfi.org/pages/inancHizmetleri/1/haftalik-cem-sohbetleri",
+      "baslik": "CEM Vakfı, haftalık cem sohbetleri",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "alevi bektaşi",
+        "cemevi",
+        "inanç takvimi"
+      ],
+      "not": "İnanç Hizmetleri dizininde 20 Aralık tarihli yer ve saat ilanı görülmedi."
+    },
+    {
+      "url": "https://karacaahmet.com.tr/",
+      "baslik": "Karacaahmet Sultan Derneği, açık duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "alevi bektaşi",
+        "karacaahmet",
+        "istanbul"
+      ],
+      "not": "Açık duyuru dizininde 20 Aralık tarihli bir İstanbul anması veya ziyaret programı doğrulanamadı."
+    },
+    {
+      "url": "https://vakithesaplama.diyanet.gov.tr/dinigunler.php?yil=2026",
+      "baslik": "Diyanet, 2026 dinî günler listesi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "sünni islam",
+        "recep",
+        "inanç takvimi"
+      ],
+      "not": "Üç ayların başlangıcı ve Regaib Kandili 10 Aralık. Listede 20 Aralık için ayrı bayram veya kandil yok."
+    },
+    {
+      "url": "https://istanbul.diyanet.gov.tr/Sayfalar/home.aspx",
+      "baslik": "İstanbul İl Müftülüğü, kamusal duyurular",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "istanbul",
+        "sünni islam",
+        "inanç takvimi"
+      ],
+      "not": "İncelenen kamusal duyurularda 20 Aralık’a özel yerel bir kutlama ilanı teyit edilemedi."
+    },
+    {
+      "url": "https://yevmiye.barispartal.com/yevmiye/2026-12-18.html",
+      "baslik": "YEVMİYE, 18 Aralık 2026",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "hafta özeti",
+        "tur planı",
+        "müze biletleri",
+        "mevzuat"
+      ],
+      "not": "18 Aralık sayısında Pompeii’nin 1 Ocak bilet değişikliği ve rehberin saha denetiminde çalışma kartı ile sözleşme yükümlülükleri incelendi."
+    },
+    {
+      "url": "https://www.louvre.fr/visiter/horaires-tarifs",
+      "baslik": "Louvre Müzesi, Fransızca ziyaret saatleri ve biletler",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Paris",
+        "Louvre",
+        "rezervasyon"
+      ],
+      "not": "19 Aralık–4 Ocak rezervasyon koşulları, geçerli belgeyle tanınan istisnalar ve 24/31 Aralık 17.00 kapanışı Fransızca sayfada da yayımlanıyor."
+    },
+    {
+      "url": "https://www.kulturportali.gov.tr/turkiye/bursa/gezilecekyer/iznik-muzesi",
+      "baslik": "Kültür Portalı, İznik Müzesi",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İznik",
+        "müze",
+        "kültür rotaları"
+      ],
+      "not": "Kültür Portalı, müzeyi İznik’in Yeni Mahallesi’nde gösteriyor. Eylül güncellemesi müzenin kurumsal tanıtımını içeriyor."
+    },
+    {
+      "url": "https://www.easa.europa.eu/en/newsroom-and-events/news/easa-publishes-report-analysing-book-and-claim-approaches-sustainable-aviation-fuel-eu",
+      "baslik": "Avrupa Birliği Havacılık Emniyeti Ajansı, sürdürülebilir havacılık yakıtı raporu duyurusu",
+      "erisim_tarihi": "2026-12-19",
+      "gorunurluk": "kamu",
+      "konular": [
+        "AB",
+        "sürdürülebilir yakıt",
+        "havacılık"
+      ],
+      "not": "18 Aralık duyurusu, fiziksel yakıt tedariği ile sürdürülebilir yakıt muhasebesindeki hakların ayrı izlenmesini inceleyen bir raporu özetliyor. Araştırma yeni bir kural getirmiyor."
+    }
+  ]
+}
