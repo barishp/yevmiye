@@ -321,7 +321,7 @@ Kütüphanedeki **“Dünya Rehberlik Haber Ajansı – Takip Edilecek Kaynaklar
 
 ### 5.1 Siteler
 
-- **Yayındaki site:** https://yevmiye.barispartal.com/ — GitHub Pages, herkese açık.
+- **Ana yayın adresi (20 Aralık 2026):** https://yevmiye.org/ — GitHub Pages, herkese açık.
 - **Kaynak deposu:** https://github.com/barishp/yevmiye; yayın kaynağı `main` dalındaki `docs/` klasörüdür. Site kökündeki yolların depodaki karşılığı `docs/` ile başlar; JSON içindeki yollar göreli kalır.
 - **Taslak:** Onay bekleyen içerik yerel/özel ön izleme ortamında tutulur. Herkese açık depoya, farklı bir dalda dahi, taslak yüklenmez.
 - Eski Claude Artifact siteleri artık yayın hedefi değildir.
@@ -751,7 +751,7 @@ Codex çalışma alanında kaynak depo `barishp/yevmiye` kullanılır. Aşağıd
 ```
 REHBER GÜNDEMİ YEVMİYE — PROJE TALİMATI
 Kullanıcı Barış'tır. Her zaman Türkçe yanıt ver.
-Site: https://yevmiye.barispartal.com/; GitHub Pages kaynağı barishp/yevmiye deposunun main dalındaki docs/ dizinidir. gorevler/YAYIN.md usulüne göre oku, commit et, push yap ve canlı yayını doğrula.
+Ana yayın: https://yevmiye.org/; GitHub Pages kaynağı barishp/yevmiye deposunun main dalındaki docs/ dizinidir. gorevler/YAYIN.md usulüne göre oku, commit et, push yap ve canlı yayını doğrula.
 Her işten önce projedeki Rehber_Gundemi_Yevmiye_Tam_Talimat.md belgesini oku ve uygula. Etkin yayın görevi: gorevler/yevmiye-birlesik.md; tek günlük sayıyı 19.00 hedefiyle yayımla.
 Bir sayıya ekleme ya da düzeltme istendiğinde: siteyi oku, yalnızca ilgili sayının dosyasını (ve gerekirse liste.json'u) değiştir, yayımla. Tasarım dosyalarına (index.html, css, js, img) Barış açıkça istemeden dokunma.
 Barış'ın adı ve kişisel e-postası künyede yer almaz; yayını yapay zekâ robotu Lâlâ hazırlar.
