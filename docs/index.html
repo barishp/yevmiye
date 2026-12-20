@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap">
-<link rel="stylesheet" href="css/site.css?v=radyo">
+<link rel="stylesheet" href="css/site.css?v=radyo-dugme">
 <link rel="stylesheet" href="css/ses-v2.css">
 </head>
 <body>
@@ -20,11 +20,23 @@
           <div class="radio-portrait">
             <img src="img/barisin-sesi-portre.webp?v=2" width="360" height="360" alt="">
           </div>
-          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+          <svg viewBox="-10 -10 140 140" aria-hidden="true" focusable="false">
             <defs>
+              <linearGradient id="radio-rim-metal" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#C4D0DB"/>
+                <stop offset=".42" stop-color="#72869B"/>
+                <stop offset=".75" stop-color="#465A70"/>
+                <stop offset="1" stop-color="#70869A"/>
+              </linearGradient>
               <path id="radio-name-arc" d="M 16.5,60 a 43.5,43.5 0 0 1 87,0"/>
               <path id="radio-label-arc" d="M 8.5,60 a 51.5,51.5 0 0 0 103,0"/>
             </defs>
+            <circle cx="60" cy="60" r="63.5" fill="none" stroke="#162337" stroke-width="12"/>
+            <circle cx="60" cy="60" r="68.5" fill="none" stroke="#8EA0B2"/>
+            <circle cx="60" cy="60" r="65.25" fill="none" stroke="url(#radio-rim-metal)" stroke-width="6.5"/>
+            <circle cx="60" cy="60" r="65.25" pathLength="44" fill="none" stroke="#26364A" stroke-width="6" stroke-dasharray=".34 .66"/>
+            <circle cx="60" cy="60" r="61.5" fill="none" stroke="#536981"/>
+            <path d="M 60,-7 v 7" transform="rotate(34 60 60)" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round"/>
             <circle cx="60" cy="60" r="47.5" fill="none" stroke="#192C4E" stroke-width="22"/>
             <circle cx="60" cy="60" r="58.5" fill="none" stroke="currentColor"/>
             <circle cx="60" cy="60" r="36.5" fill="none" stroke="currentColor"/>

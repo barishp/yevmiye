@@ -44,14 +44,14 @@ a:hover { text-decoration: underline; }
 .radio-badge {
   flex: 0 0 auto;
   position: relative;
-  width: clamp(68px, 20cqw, 112px);
+  width: clamp(76px, 22cqw, 126px);
   aspect-ratio: 1;
   border-radius: 50%;
   color: var(--saffron);
 }
 .radio-portrait {
   position: absolute;
-  inset: 20%;
+  inset: 24%;
   overflow: hidden;
   border-radius: 50%;
 }
