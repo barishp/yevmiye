@@ -476,8 +476,26 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 /* Başlıkta Lâlâ’ya Sor; dil seçeneği sayfanın altında. */
 .mast .mast-in { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,420px); gap: 24px; align-items: start; }
 .mast-brand { min-width: 0; container-type: inline-size; }
-.lala-ask { padding: 16px 18px; background: #162A4A; border: 1px solid #4A79B8; border-top: 3px solid var(--saffron); border-radius: 8px; font-family: var(--ui); }
-.lala-ask h2 { color: #fff; font: 700 23px/1.2 var(--display); margin: 0 0 6px; }
+.mast-tools { align-self: center; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.mast-tools > .sesli-dinle { margin-top: 0; }
+.mast-tools > .mast-panel[open] { flex-basis: 100%; }
+.lala-ask { background: #162A4A; border: 1px solid #4A79B8; border-top: 3px solid var(--saffron); border-radius: 8px; font-family: var(--ui); }
+details.mast-panel { padding: 0; }
+details.mast-panel:not([open]) { width: fit-content; }
+.mast-panel > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px;
+  border-radius: 5px; color: #fff; font: 700 14px/1.3 var(--ui); cursor: pointer; list-style: none;
+}
+.mast-panel > summary::-webkit-details-marker { display: none; }
+.mast-panel > summary:hover { background: #203959; }
+.mast-panel > summary > img { flex: none; display: block; border-radius: 4px; object-fit: contain; }
+.mast-panel > summary > svg { flex: none; color: var(--saffron); }
+.mast-panel > summary::after {
+  content: ""; flex: none; width: 7px; height: 7px; margin: -3px 2px 0 auto;
+  border-right: 2px solid var(--band-sub); border-bottom: 2px solid var(--band-sub); transform: rotate(45deg);
+}
+.mast-panel[open] > summary::after { margin-top: 3px; transform: rotate(225deg); }
+.mast-panel-content { padding: 12px; border-top: 1px solid #3B5A83; }
 .lala-ask p { color: var(--band-sub); font-size: 13px; margin: 0 0 9px; line-height: 1.45; }
 .lala-input { display:flex; gap: 7px; }
 .lala-input input { min-width: 0; flex: 1; width: 100%; padding: 10px; font: 15px var(--ui); color:var(--ink); border: 1px solid var(--rule); border-radius: 5px; background: #fff; }
@@ -495,8 +513,8 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 .lala-results a { color:var(--link); font-weight:700; text-decoration:underline; }
 .footer-language { margin: 15px 0; }
 .footer-language .ydil-yuzen { max-width:100%; height:auto; min-height:44px; white-space:normal; text-align:left; line-height:1.3; padding:10px 14px; }
-@media(max-width: 960px) { .mast .mast-in { grid-template-columns: minmax(0,1fr); gap:16px; } .lala-ask { max-width: 580px; } }
-@media(max-width: 480px) { .mast .mast-in { padding-top:18px; padding-bottom:14px; } .lala-ask { padding:13px; } .lala-input input { font-size:16px; } .lala-input button { padding:10px 14px; } }
+@media(max-width: 960px) { .mast .mast-in { grid-template-columns: minmax(0,1fr); gap:16px; } .mast-tools { max-width: 580px; } }
+@media(max-width: 480px) { .mast .mast-in { padding-top:18px; padding-bottom:14px; } .mast-panel > summary { padding-inline: 8px; } .lala-input input { font-size:16px; } .lala-input button { padding:10px 14px; } }
 @media print { .lala-ask,.footer-language { display:none!important; } .mast .mast-in { display:block; } }
 .lala-scope { display:flex; align-items:center; gap:6px; margin-top:10px; color:var(--band-sub); font:12px var(--ui); }
 .lala-scope select { min-width:0; flex:1; color:var(--ink); background:#fff; border:1px solid var(--rule); border-radius:4px; font:12px var(--ui); padding:6px; }
