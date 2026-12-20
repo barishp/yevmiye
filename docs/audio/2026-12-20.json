@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-20",
   "voice": "Yapay zekâ erkek anlatıcısı · sıcak, orta-tok ses",
-  "source_sha256": "01da3d7a9154c78bcf842107a40b5a389bd690bf34da948ddb8fe023e717a51e",
+  "source_sha256": "5d515af9a8a1bb7a543af2198a4f6519dbdfcbada7989fbd7aa098ea862ed556",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -16,7 +16,7 @@
       "kind": "saha",
       "label": "Takvim ve gökyüzü",
       "file": "audio/2026-12-20-01.mp3",
-      "duration_seconds": 86.69
+      "duration_seconds": 85.13
     },
     {
       "kind": "saha",
@@ -92,5 +92,5 @@
     }
   ],
   "full_file": "audio/2026-12-20-tum.mp3",
-  "full_duration_seconds": 845.54
+  "full_duration_seconds": 843.98
 }
