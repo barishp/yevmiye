@@ -4,4 +4,4 @@
 - Türkçe çalış. Ana yayın adresi https://yevmiye.org/ ve kaynağı `barishp/yevmiye` deposunun `main:docs/` dizinidir.
 - Onay usulü ana belgenin 1.4 bölümündedir. Onay bekleyen içerikleri herkese açık depoya yükleme. Tasarım değişiklikleri için Barış'ın açık onayı gerekir.
 - Yalnızca göreve ait dosyaları değiştir; eski içerikleri, arşivi, `docs/CNAME` ve `docs/.nojekyll` dosyalarını koru. Force push yapma.
-- Yayın öncesi güncel uzak dalı kontrol et; yayın sonrası canlı siteyi doğrula.
+- Yayın öncesi güncel uzak dalı kontrol et; her başarılı yayın veya düzeltme gönderiminin hemen ardından `gorevler/YAYIN.md` uyarınca `barishp/yevmiye-org` dağıtımını başlat. İki canlı adresi de doğrula.
