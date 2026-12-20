@@ -32,10 +32,46 @@ a:hover { text-decoration: underline; }
 /* ---------- Başlık bandı ---------- */
 .mast { background: var(--night); color: #fff; }
 .mast .mast-in { padding-top: 26px; padding-bottom: 14px; }
-.wordmark { margin: 0; font-family: var(--display); font-weight: 700; font-size: clamp(26.4px, 5.4vw, 50.4px); line-height: 1; letter-spacing: -.01em; color: #fff; }
-.wordmark { display: inline-block; position: relative; }
-.wordmark .wm-fig { position: absolute; left: 100%; top: .1em; bottom: 0; margin-left: .42em; display: block; }
-.wordmark .wm-fig img { display: block; height: 100%; width: auto; }
+.mast-heading {
+  --wordmark-size: clamp(19px, calc((100cqw - 98px) / 10.4), 50.4px);
+  display: flex;
+  align-items: center;
+  gap: clamp(7px, 2cqw, 19px);
+}
+.wordmark { margin: 0; font-family: var(--display); font-weight: 700; font-size: var(--wordmark-size); line-height: 1; letter-spacing: -.01em; color: #fff; }
+.mast-heading .wm-fig { flex: 0 0 auto; display: block; height: calc(2.35 * var(--wordmark-size)); }
+.mast-heading .wm-fig img { display: block; height: 100%; width: auto; }
+.radio-badge {
+  flex: 0 0 auto;
+  position: relative;
+  width: clamp(68px, 20cqw, 112px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  color: var(--saffron);
+}
+.radio-portrait {
+  position: absolute;
+  inset: 20%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.radio-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.radio-badge svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  font-family: var(--ui);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: .85px;
+  fill: currentColor;
+}
 .wordmark .wm-l1 { display: block; white-space: nowrap; }
 .wordmark .wm-l1 span { color: var(--saffron); }
 .wordmark .wm-l2 i.r { color: var(--red); }
@@ -439,7 +475,7 @@ details.yr[open] > summary { border-bottom: 3px solid var(--night); }
 
 /* Başlıkta Lâlâ’ya Sor; dil seçeneği sayfanın altında. */
 .mast .mast-in { display: grid; grid-template-columns: minmax(0,1fr) minmax(300px,420px); gap: 24px; align-items: start; }
-.mast-brand { min-width: 0; }
+.mast-brand { min-width: 0; container-type: inline-size; }
 .lala-ask { padding: 16px 18px; background: #162A4A; border: 1px solid #4A79B8; border-top: 3px solid var(--saffron); border-radius: 8px; font-family: var(--ui); }
 .lala-ask h2 { color: #fff; font: 700 23px/1.2 var(--display); margin: 0 0 6px; }
 .lala-ask p { color: var(--band-sub); font-size: 13px; margin: 0 0 9px; line-height: 1.45; }
