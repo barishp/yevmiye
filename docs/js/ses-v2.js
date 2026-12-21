@@ -57,6 +57,12 @@
       "empiriolabsai/canora-turkish": {
         label: "Canora Turkish · Emre (EmpirioLabs AI)", model_url: "https://huggingface.co/empiriolabsai/canora-turkish",
         license: "Apache-2.0", license_url: "https://www.apache.org/licenses/LICENSE-2.0", voice: "emre"
+      },
+      "coqui/XTTS-v2": {
+        label: "Coqui XTTS-v2", model_url: "https://huggingface.co/coqui/XTTS-v2",
+        license: "Coqui Public Model License 1.0.0", license_url: "https://huggingface.co/coqui/XTTS-v2/blob/v2.0.2/LICENSE.txt",
+        voice: "baris-referansli", record_label: "Barış Partal · doğal ve yapay ses",
+        introduction: "Barış Partal’ın sesi esas alındı; kayıtta yapay ses kullanılmıştır: "
       }
     };
     var shownNarrator = null;
@@ -67,7 +73,8 @@
         a.license === n.license && a.license_url === n.license_url ? n : null;
     }
     function recordLabel() {
-      return recording && verifiedNarrator(recording.attribution) ? "Erkek anlatıcı" : "Anlatıcı";
+      var n = recording && verifiedNarrator(recording.attribution);
+      return n ? (n.record_label || "Erkek anlatıcı") : "Anlatıcı";
     }
     function renderAttribution() {
       if (!attribution) return;
@@ -75,7 +82,7 @@
       attribution.hidden = !n;
       if (!n || shownNarrator === n) return;
       shownNarrator = n;
-      attribution.textContent = "Sentetik anlatıcı: ";
+      attribution.textContent = n.introduction || "Sentetik anlatıcı: ";
       function link(url, label) {
         var a = document.createElement("a");
         a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
@@ -329,7 +336,10 @@
       renderAttribution();
       if (mp3Link) {
         mp3Link.hidden = !(recording && recording.full_file);
-        if (!mp3Link.hidden) mp3Link.setAttribute("href", recording.full_file);
+        if (!mp3Link.hidden) {
+          mp3Link.setAttribute("href", recording.full_file);
+          mp3Link.textContent = (recording.attribution.model === "coqui/XTTS-v2" ? "1,20× · " : "Erkek anlatıcı · ") + "Tam ses kaydını aç (MP3)";
+        }
         else mp3Link.removeAttribute("href");
       }
       panel.setAttribute("data-ses-durum", state);
