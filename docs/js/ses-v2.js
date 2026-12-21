@@ -72,17 +72,26 @@
       return a.synthetic === true && a.voice === n.voice && a.model_url === n.model_url &&
         a.license === n.license && a.license_url === n.license_url ? n : null;
     }
+    function isFullySynthetic22() {
+      return recording && recording.tarih === "2026-12-22" &&
+        recording.attribution && recording.attribution.model === "coqui/XTTS-v2" &&
+        recording.attribution.synthetic_only === true;
+    }
     function recordLabel() {
       var n = recording && verifiedNarrator(recording.attribution);
+      if (n && isFullySynthetic22()) return "Barış Partal referanslı · tamamen yapay ses";
       return n ? (n.record_label || "Erkek anlatıcı") : "Anlatıcı";
     }
     function renderAttribution() {
       if (!attribution) return;
       var n = recording ? verifiedNarrator(recording.attribution) : null;
       attribution.hidden = !n;
-      if (!n || shownNarrator === n) return;
-      shownNarrator = n;
-      attribution.textContent = n.introduction || "Sentetik anlatıcı: ";
+      var synthetic22 = !!isFullySynthetic22();
+      var narratorKey = n && (n.model_url + (synthetic22 ? "|2026-12-22-synthetic" : ""));
+      if (!n || shownNarrator === narratorKey) return;
+      shownNarrator = narratorKey;
+      attribution.textContent = synthetic22 ? "Barış Partal’ın sesi referans alındı; kaydın tamamı yapay sestir: " :
+        (n.introduction || "Sentetik anlatıcı: ");
       function link(url, label) {
         var a = document.createElement("a");
         a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
