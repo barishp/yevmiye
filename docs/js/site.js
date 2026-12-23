@@ -407,6 +407,21 @@
     yvSection.hidden = false;
     getText(g.dosya).then(function (html) {
       yvBox.innerHTML = html;
+      // Gündüzde doğuş / batış ve süreyi tek görsel kutuda birleştir.
+      var sky=yvBox.querySelector(".yv-birlesik .yv-sky");
+      if(sky){
+        var items=Array.from(sky.children);
+        function byName(name){return items.find(function(li){var b=li.querySelector("b");return b&&b.textContent.trim().toLocaleLowerCase("tr-TR")===name;});}
+        var rise=byName("gün doğumu"),set=byName("gün batımı"),day=byName("gündüz");
+        if(rise&&set&&day){
+          var times=document.createElement("div");times.className="yv-gunes-saatleri";
+          [rise,set].forEach(function(li){var part=document.createElement("div");while(li.firstChild)part.appendChild(li.firstChild);times.appendChild(part);li.remove();});
+          day.insertBefore(times,day.firstChild);day.classList.add("yv-gunduz");
+          sky.classList.add("yv-sky-grouped");
+        }
+        items.forEach(function(li){if(/meteor/i.test((li.querySelector("b")||{}).textContent||""))li.classList.add("yv-meteor");});
+      }
+
       // Takvim yaprağını sayı metninde sakla (arşiv ve ses işlevleri için),
       // görünür eşini yalnız birleşik sayı görünümünde logo altına al.
       var mastCal=document.getElementById("mast-calendars");

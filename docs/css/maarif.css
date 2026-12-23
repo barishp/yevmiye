@@ -139,3 +139,14 @@ body{background:#f1ead9}
 .foot p{color:#252a29}
 @media (prefers-reduced-motion:reduce){.radio-badge img{transition:none}}
 @media(max-width:360px){.mast-heading{--wordmark-size:17px;gap:5px}.radio-badge{width:50px}.mast-panel>summary>img,.mast-panel>summary>svg{width:18px;height:18px}.mast-calendars .yv-cal dd{font-size:11px}.mast-tools>.mast-panel>summary{font-size:11px}}
+
+/* Gün doğumu, gün batımı ve gündüz aynı kutuda; meteor tam satırda. */
+.mast-publication-date>#issue-date{display:none}
+.mast-publication-date{margin-bottom:2px}
+.yv-sky-grouped>li:nth-child(-n+2){font:14px/1.5 var(--ui);font-weight:400}
+.yv-sky-grouped>li:nth-child(-n+2)>b{display:inline;font:700 14px/1.5 var(--ui);text-transform:none;letter-spacing:0}
+.yv-sky-grouped .yv-gunes-saatleri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid #d6cbbb}
+.yv-gunes-saatleri>div{font:700 30px/1.1 var(--display)}
+.yv-gunes-saatleri>div>b{display:block;font:700 11px var(--ui);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+.yv-sky li.yv-meteor{grid-column:1/-1}
+@media(max-width:600px){.yv-sky-grouped{grid-template-columns:minmax(0,1fr)}.yv-sky-grouped>li{grid-column:1/-1}}
