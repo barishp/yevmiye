@@ -150,3 +150,7 @@ body{background:#f1ead9}
 .yv-gunes-saatleri>div>b{display:block;font:700 11px var(--ui);text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
 .yv-sky li.yv-meteor{grid-column:1/-1}
 @media(max-width:600px){.yv-sky-grouped{grid-template-columns:minmax(0,1fr)}.yv-sky-grouped>li{grid-column:1/-1}}
+
+/* 23 Aralık: takvim adı ve uyumlu Güncel şeridi. */
+.yv-intro::before{content:"TAKVİM"}
+.birlesik-gun-baslik{background:#e7d4a4;color:#252a29;border-bottom:2px solid #874333}
