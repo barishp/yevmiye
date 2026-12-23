@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-23",
   "voice": "Yapay zekâ erkek anlatıcısı · sıcak, orta-tok ses",
-  "source_sha256": "5d0b9f77d54c471af08a4f94216e44ff0b6d64b52326b929b424628a53abc0c5",
+  "source_sha256": "e4c33e4c80f422f29eeb927c5623308d9bd77ebc2db1d961361f19d761a88a28",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -58,7 +58,7 @@
       "kind": "saha",
       "label": "Törenler ve organizasyonlar",
       "file": "audio/2026-12-23-08.mp3",
-      "duration_seconds": 22.7
+      "duration_seconds": 54.94
     },
     {
       "kind": "saha",
@@ -76,7 +76,7 @@
       "kind": "nostaljik",
       "label": "NOSTALJİ",
       "file": "audio/2026-12-23-11.mp3",
-      "duration_seconds": 60.46
+      "duration_seconds": 62.5
     },
     {
       "kind": "tema",
@@ -92,5 +92,5 @@
     }
   ],
   "full_file": "audio/2026-12-23-tum.mp3",
-  "full_duration_seconds": 657.53
+  "full_duration_seconds": 691.8
 }
