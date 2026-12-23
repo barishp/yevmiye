@@ -122,6 +122,7 @@
   }
   archiveFilter.addEventListener("input",paintArchive);
   function renderArchive(year, anchor) {
+    var mastCal=document.getElementById("mast-calendars"); if(mastCal){mastCal.hidden=true; mastCal.replaceChildren();}
     var modes={"yv-arsiv":"saha","gundem-arsiv":"gundem","hf-arsiv":"nostaljik","archive-old":"old"};
     archiveMode=year?"old":modes[anchor]||"all";
     var version=++archiveRun;
@@ -406,6 +407,17 @@
     yvSection.hidden = false;
     getText(g.dosya).then(function (html) {
       yvBox.innerHTML = html;
+      // Takvim yaprağını sayı metninde sakla (arşiv ve ses işlevleri için),
+      // görünür eşini yalnız birleşik sayı görünümünde logo altına al.
+      var mastCal=document.getElementById("mast-calendars");
+      if(mastCal){
+        mastCal.replaceChildren();mastCal.hidden=true;
+        var leaf=yvBox.querySelector(".yv-birlesik > .yv-leaf");
+        if(g.birlesik && leaf && !yvSection.hidden){
+          mastCal.appendChild(leaf.cloneNode(true));mastCal.hidden=false;leaf.hidden=true;
+        }
+      }
+
       yvBox.querySelectorAll(".yv-credit").forEach(function(el){el.remove();});
       if (g.birlesik) {
         // Bölüm adları güncel yayın kimliğidir; geçmiş sayı metnini değiştirmeden göster.

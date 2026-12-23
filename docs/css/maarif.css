@@ -1,0 +1,141 @@
+/* 03 – Saatli Maarif Takvimi; yalnız görsel düzen, özgün sayı korunur. */
+@font-face{font-family:Maarif;src:url(maarif-serif.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--paper:#f1ead9;--ink:#252a29;--ink-2:#544f45;--rule:#d6cbbb;--saffron-ink:#874333;--saffron-tint:#eee4ce;--link:#1a4f94;--display:Maarif,Georgia,serif}
+body{background:#f1ead9}
+.wrap{max-width:1230px}
+.mast{background:#f1ead9;color:#252a29}
+.mast .mast-in{grid-template-columns:minmax(0,1fr) minmax(0,340px);align-items:center;padding-top:18px;padding-bottom:14px;gap:16px}
+.mast-brand{container-type:inline-size}
+.mast-heading{--wordmark-size:clamp(18px,calc((100cqw - 110px)/8.2),42px);gap:14px}
+.wordmark{color:#252a29;line-height:.95}
+.wordmark .wm-l1{font-family:var(--ui);font-size:.52em;text-transform:uppercase;letter-spacing:.035em;color:#874333}
+.wordmark .wm-l1 span{color:inherit}
+.wordmark .wm-l2{background:none;color:#252a29;padding:0;font-size:1.65em;letter-spacing:-.045em;justify-content:flex-start}
+.wordmark .wm-l2 i.r{color:inherit}
+.radio-badge{width:clamp(56px,15cqw,98px)}
+.mast-heading .wm-fig{height:clamp(57px,16cqw,112px)}
+.mast-tools{justify-content:flex-end}
+.mast-panel.sesli-dinle,.mast-panel.lala-ask{background:#fffdf6;border:1px solid #a45d48;border-radius:0;color:#252a29}
+.mast-panel>summary{color:#252a29;border-radius:0}
+.mast-panel>summary:hover{background:#eae1cc}
+.mast-panel>summary>svg{color:#874333}
+.mast-panel>summary:after{border-color:#874333}
+.mast-panel-content{border-top:1px solid #d6cbbb}
+.mast-panel .ses-durum,.mast-panel .ses-not,.mast-panel .ses-ayar-panel summary,.mast-panel .ses-mp3-link,.mast-panel .ses-ayarlar label,.mast-panel .ses-voice,.lala-ask p,.lala-ask .lala-scope{color:#252a29}
+.mast-panel .ses-not a{color:#1a4f94}
+.mast-panel .sesli-dinle button,.mast-panel .lala-examples button{color:#252a29;background:#f1ead9;border-color:#bdad94}
+.mast-panel .ses-play,.lala-input button{background:#874333!important;color:#fff!important;border-color:#874333!important}
+.datebar{border-top:1px solid #b59783;border-bottom:1px solid #b59783}
+.datebar .wrap{justify-content:space-between;letter-spacing:.05em}
+.datebar .datebar-sub{color:#4d463e;text-align:left}
+.datebar .weekly{color:#4d463e}
+.secnav{background:#f1ead9;border-top:0;border-bottom:2px solid #874333}
+.secnav button{border-radius:0;background:transparent;color:#252a29;border:1px solid transparent;padding:6px 10px}
+.secnav button:hover{background:#e7dec9}
+.yevmiye{padding-top:14px}
+.yv-birlesik{background:transparent;border:1px solid #b59783;border-top:2px solid #874333}
+.yv-birlesik .yv-leaf{background:#e8dfc9;border-bottom:1px solid #a45d48;padding:16px 22px;gap:3px 20px}
+.yv-birlesik .yv-cal{gap:8px;border-color:#b59783}
+.yv-birlesik .yv-cal dt{color:#874333}
+.yv-birlesik .yv-cal dd{font:600 15px/1.4 var(--ui)}
+.yv-day{color:#874333;font-family:Maarif,Georgia,serif;font-size:clamp(68px,9vw,104px)}
+.yv-label{color:#874333}
+.yv-birlesik .yv-body{background:#fdfbf6;padding:20px 24px}
+.birlesik-gun-baslik{padding:12px 16px;background:#f2a900;border:0;border-bottom:2px solid #874333;margin-bottom:14px}
+.birlesik-gun-baslik h2{font-family:var(--ui);font-size:20px}
+.yv-intro{border:1px solid #a45d48;background:#eae1cc;padding:14px 16px;font-size:18px;line-height:1.55}
+.yv-intro::before{content:"TAKDİM";display:block;font:800 12px/1.5 var(--ui);letter-spacing:.07em;color:#874333;margin-bottom:6px}
+.yv-sky{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yv-sky li{border-radius:0;border:1px solid #d6cbbb;background:#f5efe1;font-size:14px;padding:10px 12px;line-height:1.5;overflow-wrap:anywhere}
+.yv-sky li:nth-child(-n+2){font-size:34px;font-family:var(--display);font-weight:700;color:#252a29}
+.yv-sky li:nth-child(-n+2) b{display:block;font:700 12px var(--ui);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.yv-inanc{background:#fffdf7;border:1px solid #a45d48;border-top:3px solid #874333}
+.yv-inanc h3,.yv-icindekiler h3,.yv-h{color:#874333}
+.yv-inanc-gun h4{font-size:22px}
+.yv-inanc-gun p{font-size:15.5px}
+.yv-icindekiler{border:1px solid #a45d48;background:#f5efe1;border-top:3px solid #874333}
+.yv-h{border-bottom:2px solid #874333;font-size:15px}
+.yv-items{gap:14px}
+.yv-item{background:#fffdf7;border:1px solid #d6cbbb;padding:12px}
+.yv-item h4{font-family:var(--display);font-size:23px;line-height:1.1;color:#252a29}
+.yv-etki,.why{background:#f4eddb}
+#gunun-gundemi .birlesik-kart{border-radius:0;background:#fffdf7;border-color:#d6cbbb;border-left:4px solid #874333;padding:18px}
+#gunun-gundemi .birlesik-kart h3{font-size:28px}
+#gunun-nostaljigi{background:#f5efe1;border:1px solid #d6cbbb}
+#gunun-nostaljigi>h2{font-size:32px}
+.birlesik-tema{background:#fffdf7;border-color:#d6cbbb}
+.birlesik-tema>h2{font-size:28px}
+.yv-not{border-color:#d6cbbb}
+.yv-body>nav[aria-label="Kaynaklar"]{border:1px solid #a45d48;padding:12px;margin-top:16px;background:#fffdf7}
+.yv-body>nav[aria-label="Kaynaklar"] summary{color:#874333;font:800 16px var(--ui);cursor:pointer}
+.foot{background:#e8dfc9;color:#252a29;border-top:2px solid #874333}
+@media(max-width:960px){.mast .mast-in{grid-template-columns:minmax(0,1fr);gap:8px}.mast-tools{justify-content:flex-start}}
+@media(max-width:600px){.wrap{padding-inline:11px}.mast .mast-in{padding-block:12px}.mast-heading{gap:7px}.radio-badge{width:54px}.mast-heading .wm-fig{height:58px}.wordmark{font-size:clamp(21px,6.4vw,33px)}.wordmark .wm-l1{font-size:.52em}.mast-tools{gap:6px}.mast-panel>summary{font-size:12px}.datebar .wrap{gap:5px;padding-block:8px}.datebar .datebar-sub{font-size:12px}.yv-birlesik .yv-leaf{padding:12px 14px}.yv-birlesik .yv-body{padding:12px}.yv-sky li{font-size:13.5px}.yv-sky li:nth-child(n+3){grid-column:1/-1}.yv-item h4{font-size:21px}.yv-intro{padding:11px;font-size:16px}.yv-inanc{padding:12px}.yv-inanc-gun p{font-size:14.5px}#gunun-gundemi .birlesik-kart h3{font-size:25px}}
+/* 23 Aralık — Barış: orijinal logo, tüm tarihler logo altında, iki işlev yan yana. */
+.mast .mast-in{display:block;padding-block:18px 12px}
+.mast-brand{max-width:760px;margin-inline:auto}
+.mast-heading{justify-content:center;--wordmark-size:clamp(20px,calc((100cqw - 110px)/10.4),50.4px)}
+.wordmark{color:#252a29;font-size:var(--wordmark-size);line-height:1}
+.wordmark .wm-l1{font:inherit;letter-spacing:-.01em;text-transform:none;color:#252a29}
+.wordmark .wm-l1 span{color:#874333}
+.wordmark .wm-l2{display:flex;justify-content:space-between;margin-top:.14em;padding:.1em .22em .06em;background:#e7d4a4;color:#252a29;font-size:1.1667em;letter-spacing:0}
+.wordmark .wm-l2 i.r{color:#874333}
+.radio-badge{width:clamp(58px,22cqw,126px);color:#e7b85c}
+.mast-heading .wm-fig{height:calc(2.35 * var(--wordmark-size))}
+.mast .datebar{border:0}
+.datebar .wrap{display:block;padding-block:8px}
+.datebar .datebar-sub{text-align:center;margin:0 auto 8px;max-width:950px;color:#4b443c}
+.datebar .mast-publication-date{display:flex;justify-content:center;align-items:baseline;gap:6px 18px;flex-wrap:wrap}
+.mast-calendars{margin:8px auto 0;max-width:1150px}
+.mast-calendars .yv-leaf{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,2fr);grid-template-areas:"label label cal" "day when cal";align-items:center;background:#e8dfc9;border:1px solid #a45d48;padding:10px 16px;text-align:left}
+.mast-calendars .yv-label{font-size:10px}
+.mast-calendars .yv-day{font-size:57px;margin:0;line-height:.94}
+.mast-calendars .yv-wd{font-size:17px}
+.mast-calendars .yv-cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:0 0 0 14px;gap:10px;border-left:1px solid #b59783;border-top:0}
+.mast-calendars .yv-cal div{flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.mast-calendars .yv-cal dd{font-size:14px;line-height:1.4}
+.mast-calendars .yv-cal dt{color:#874333}
+.mast-calendars .yv-cal a{display:inline-block;font-size:11px}
+.mast-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:none;margin:7px auto 12px;gap:8px;align-items:start}
+.mast-tools>.mast-panel,.mast-tools>.mast-panel:not([open]){width:100%;max-width:100%;min-width:0}
+.mast-tools>.mast-panel>summary{min-height:48px;justify-content:center;gap:10px}
+.mast-tools>.mast-panel>summary:after{margin-left:5px}
+.mast-tools>.mast-panel[open]>summary:after{margin-left:5px}
+.mast-tools>.mast-panel[open]{min-width:0}
+.mast .wrap.mast-utility{padding-block:0 6px}
+@media(max-width:600px){
+.mast .mast-in{padding-block:12px 5px}
+.mast-heading{--wordmark-size:clamp(17px,5.6vw,29px);gap:7px}
+.radio-badge{width:clamp(50px,17vw,73px)}
+.wordmark{font-size:var(--wordmark-size)}
+.mast-heading .wm-fig{height:calc(2.35 * var(--wordmark-size))}
+.datebar .datebar-sub{font-size:12px;line-height:1.5}
+.mast-calendars .yv-leaf{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"label label" "day when" "cal cal";padding:10px 12px;gap:2px 10px}
+.mast-calendars .yv-day{font-size:56px}
+.mast-calendars .yv-cal{border-left:0;border-top:1px solid #b59783;padding:7px 0 0;gap:5px}
+.mast-calendars .yv-cal dt{font-size:10px}
+.mast-calendars .yv-cal dd{font-size:12px;overflow-wrap:anywhere}
+.mast-calendars .yv-cal a{font-size:10px}
+.mast-tools{gap:6px;margin:4px 0 7px}.mast-tools>.mast-panel>summary{min-height:44px;padding:6px;gap:5px;font-size:12px}
+.mast-tools>.mast-panel[open]{grid-column:1/-1}
+.mast-tools>.mast-panel:not([open]){grid-row:1}
+}
+
+.mast-heading .wm-fig img{filter:brightness(0) saturate(100%) invert(31%) sepia(18%) saturate(1819%) hue-rotate(330deg) brightness(91%) contrast(87%)}
+
+.radio-badge>img{width:100%;height:100%;display:block;object-fit:contain}
+/* Mevcut işlevlerin açık panel renkleri ve küçük ekran taşması. */
+.mast-panel.sesli-dinle button:not(.ses-play){color:#252a29;background:#f1ead9;border-color:#bdad94}
+.mast-panel.sesli-dinle .ses-ayar-panel summary{color:#252a29}
+.mast-panel.sesli-dinle .ses-mp3-link{color:#1a4f94}
+.mast-panel.lala-ask .lala-results a{color:#1a4f94}
+.mast-panel .lala-scope,.mast-panel .ses-ayarlar{min-width:0}
+.mast-panel .lala-input{flex-wrap:wrap}
+.mast-panel .lala-input input{min-width:110px}
+.mast-tools>.mast-panel>summary span{min-width:0}
+.mast-calendars .yv-cal a,.yv-birlesik .src{overflow-wrap:anywhere}
+.mast-tools .lala-ask,.mast-tools .sesli-dinle{justify-self:stretch}
+.mast-tools>.mast-panel[open] .mast-panel-content{overflow-wrap:anywhere}
+.foot p{color:#252a29}
+@media (prefers-reduced-motion:reduce){.radio-badge img{transition:none}}
+@media(max-width:360px){.mast-heading{--wordmark-size:17px;gap:5px}.radio-badge{width:50px}.mast-panel>summary>img,.mast-panel>summary>svg{width:18px;height:18px}.mast-calendars .yv-cal dd{font-size:11px}.mast-tools>.mast-panel>summary{font-size:11px}}
