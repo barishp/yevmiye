@@ -98,7 +98,55 @@
         "İstanbul",
         "müze"
       ],
-      "not": "İBB Kültür AŞ 18 Ağustos 2022 yazısı; 1906 tamamlanan ve şairin planını çizdiği ev, 1945 Edebiyat-ı Cedide Müzesi açılışı. TDV ve bu kaynak mezar nakli yılı konusunda farklı, bu nedenle metne kesin yıl alınmadı."
+      "not": "İBB Kültür AŞ 18 Ağustos 2022 yazısı; 1906 tamamlanan ve şairin planını çizdiği ev, 1945 Edebiyat-ı Cedide Müzesi açılışı. TDV ve bu kaynak mezar nakli yılı konusunda farklı, bu nedenle metne kesin yıl alınmadı. 24 Aralık 1961, Cumhuriyet'in 25 Aralık sayısındaki çağdaş haber ve İBB kitapçığının kronolojisi ile doğrulandı; TDV 1962 farklılığı açıklandı."
+    },
+    {
+      "url": "https://ataturkkitapligi.ibb.gov.tr/Content/publications/42/asiyan_muzesi.pdf#page=7",
+      "baslik": "İBB Atatürk Kitaplığı, Âşiyan Müzesi kitapçığı, s. 7",
+      "erisim_tarihi": "2026-12-24",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Tevfik Fikret",
+        "Âşiyan",
+        "İstanbul"
+      ],
+      "not": "İBB kitapçığının arama sonucundaki kronolojisi: 24 Aralık 1961 nakil, ardından müzenin adı değişti. Tam PDF web erişimi sonuç vermedi; çağdaş gazete kaydı ayrıca doğrulandı."
+    },
+    {
+      "url": "https://egazete.cumhuriyet.com.tr/en/catalog/192/1961/12/25/1",
+      "baslik": "Cumhuriyet, 25 Aralık 1961, s. 1",
+      "erisim_tarihi": "2026-12-24",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Tevfik Fikret",
+        "Âşiyan",
+        "İstanbul"
+      ],
+      "not": "Dönemin gazetesinin erişilebilir OCR kaydında 24 Aralık 1961 günü, 94. doğum yıl dönümünde Eyüp’ten Âşiyan’a nakil. Asıl sayfa görüntüsü abonelik gerektiriyor."
+    },
+    {
+      "url": "https://ataturkkitapligi.ibb.gov.tr/tr/Kitaplik/Muzelerimiz/Asiyan-Muzesi/1",
+      "baslik": "İBB Atatürk Kitaplığı, Âşiyan Müzesi",
+      "erisim_tarihi": "2026-12-24",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Tevfik Fikret",
+        "Âşiyan",
+        "İstanbul"
+      ],
+      "not": "1940 satın alma, 1945 açılış, 1961 mezar nakli, Hasan Âli Yücel’in rolü; sayfanın arama kaydı."
+    },
+    {
+      "url": "https://ataturkkitapligi.ibb.gov.tr/tr/Kitaplik/Kullanici-Hizmetleri/Kutuphane-Muzeler-Calisma-Saatleri/20",
+      "baslik": "İBB Atatürk Kitaplığı, müze çalışma saatleri",
+      "erisim_tarihi": "2026-12-24",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Tevfik Fikret",
+        "Âşiyan",
+        "İstanbul"
+      ],
+      "not": "Resmî sayfanın arama kaydı Âşiyan Müzesi’nde restorasyon başladığını ve geçici süre hizmet verilmediğini bildiriyor."
     }
   ]
 }
