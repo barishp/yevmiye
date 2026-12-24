@@ -24,3 +24,8 @@ Mevcut kiremit–krem tasarım, özgün YEVMİYE logosu, mobil uyum, üstte Bar�
 
 
 **Nostalji okuma düzeni (24 Aralık):** Uzun anlatının tamamını, paragraflarını ve kaynak bağlantılarını sayı HTML'inde koru; özeti ayrı yazıp kalanını silme. Site, 240 kelimeyi aşan çok paragraflı `#gunun-nostaljigi` bölümünü doğal paragraf sınırında yaklaşık ikiye böler. İlk yarı açık, kalan metin ve kaynaklar «Devamını oku» ile erişilebilir, «Daha az göster» ile kapanabilir. Kısa yazılar olduğu gibi görünür. Her yeni sayıda kontrol et; sesli nüsha kapsamını bu görsel katlama değiştirmez.
+
+
+## Tarihî kesişimler
+
+Tarihî kesişimler (Barış'ın 24 Aralık 2026 tarihli kararı): Her günlük Nostalji araştırmasında gün/ay bakımından aynı güne veya birbirine çok yakın günlere denk gelen anlamlı olayları ayrıca ara. Aynı kişi, mekân, kurum veya olgunun doğum/ölüm/nakil, kuruluş/açılış/yıkım/yeniden açılış, karar/uygulama/hatırlama törenleri gibi farklı yıllardaki bağlantılarını ve farklı kültürlerin takvim kesişimlerini somut kaynaklarla çapraz kontrol et. Örnek: 24 Aralık 1867 Tevfik Fikret'in doğumu ile 24 Aralık 1961 mezarının Âşiyan'a nakli (25 Aralık 1961 Cumhuriyet s.1 ve İBB müze kayıtları). Gerçek bir bağlantı, bilinçli yıl dönümü veya yalnızca takvim rastlantısı olup olmadığını ayırt et; tarih uyuşmazlıklarını, takvim dönüşümlerini ve kaynak niteliğini belirt, rastlantıya sebep-sonuç yakıştırma. Anlamlı kesişim bulursan Nostalji başlığında ya da kısa 'Aynı gün, başka yıl' ara kutusunda öne çıkar; bağlantı ziyaretçiyle tartışmaya değer bir hikâyeye dönüşsün. İlgisiz olayları sırf tarihler çakışıyor diye zorla birleştirme. Gelecek günlere de bakarak böyle fırsatları önceden saptamaya çalış.
