@@ -12,9 +12,29 @@
 <link rel="stylesheet" href="css/ses-v2.css">
 <link rel="stylesheet" href="css/maarif.css?v=20261223-04">
   <link rel="stylesheet" href="css/news-photos.css?v=20261224-03">
+  <style>
+    .yv-publisher-links{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-block:6px;border-bottom:1px solid #d6cbbb}
+    .yv-publisher-home,.yv-publisher-social a{display:inline-flex;align-items:center;gap:6px;color:#563c32;text-decoration:none}
+    .yv-publisher-home{background:#f5efe1;border:1px solid #d6cbbb;border-radius:3px;padding:6px 10px;font:700 13px/1.2 var(--ui,system-ui,sans-serif)}
+    .yv-publisher-home small{font-size:11px;font-weight:500}
+    .yv-publisher-social{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font:600 11px/1.4 var(--ui,system-ui,sans-serif)}
+    .yv-publisher-social a{padding:5px 4px}
+    .yv-publisher-social svg{flex:none}
+    .yv-publisher-links a:hover{text-decoration:underline;color:#874333}
+    .yv-publisher-links a:focus-visible{outline:2px solid #874333;outline-offset:3px}
+    @media(max-width:600px){.yv-publisher-links{justify-content:center;gap:5px;padding-block:6px}.yv-publisher-home{justify-content:center;width:100%;box-sizing:border-box}.yv-publisher-social{justify-content:center;text-align:center;font-size:11px}}
+  </style>
 </head>
 <body>
 <header class="mast">
+  <nav class="wrap yv-publisher-links" aria-label="Barış Partal ve sosyal medya">
+    <a class="yv-publisher-home" href="https://barispartal.com/"><span>Hasan Barış Partal</span> <small>barispartal.com</small><span aria-hidden="true">↗</span></a>
+    <div class="yv-publisher-social"><span>Barış’ın Sesi Radyosu</span>
+      <a href="https://www.youtube.com/@barisinsesiradyosu" aria-label="Barış’ın Sesi Radyosu YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 6 3-6 3Z" fill="#fff"/></svg>YouTube</a>
+      <a href="https://www.instagram.com/barisinsesiradyosu/" aria-label="Barış’ın Sesi Radyosu Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    </div>
+  </nav>
+
   <div class="wrap mast-in">
     <div class="mast-brand">
       <div class="mast-heading">
