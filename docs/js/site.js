@@ -401,11 +401,10 @@
     // Keep both navigation and the faith calendar near the beginning of the issue.
     // Move existing nodes, preserving sources, IDs and the article's content.
     var parent=saha.parentNode;
-    var sky=parent.querySelector(":scope > .yv-sky");
     var faith=parent.querySelector(":scope > .yv-inanc");
-    var anchor=sky||saha;
-    parent.insertBefore(nav,anchor);
-    if(faith)parent.insertBefore(faith,anchor);
+    // After the opening sky information, then contents, faith, and field reports.
+    parent.insertBefore(nav,saha);
+    if(faith)parent.insertBefore(faith,saha);
   }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
