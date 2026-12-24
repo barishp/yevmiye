@@ -34,3 +34,22 @@
  .yv-photo img{max-height:105px}
  .yv-news-medium .yv-photo img{max-height:125px}
 }
+
+/* Compact contents: place short groups alongside the larger two-column Güncel list. */
+.yv-icindekiler{padding:10px 12px;margin:12px 0}
+.yv-icindekiler h3{margin-bottom:8px;font-size:16px}
+.yv-icindekiler-grid{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px 16px;align-items:start}
+.yv-icindekiler-grid>div:first-child{grid-row:span 2;border-right:1px solid #d6cbbb;padding-right:12px}
+.yv-icindekiler-grid>div:first-child ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 10px}
+.yv-icindekiler-grup{margin-bottom:4px}
+.yv-icindekiler li{margin:2px 0;font-size:12px;line-height:1.35}
+.yv-icindekiler a{overflow-wrap:anywhere;padding:2px 0}
+.yv-icindekiler a:focus-visible{outline:2px solid #874333;outline-offset:2px}
+@media(max-width:700px){
+ .yv-icindekiler{padding:9px;margin-block:10px}
+ .yv-icindekiler-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+ .yv-icindekiler-grid>div:first-child{grid-row:auto;border-right:0;padding-right:0}
+ .yv-icindekiler-grid>div+div{border-top:1px solid #d6cbbb;padding-top:7px}
+ .yv-icindekiler li{margin:1px 0}
+ .yv-icindekiler a{padding:4px 0}
+}
