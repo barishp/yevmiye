@@ -53,3 +53,7 @@
  .yv-icindekiler li{margin:1px 0}
  .yv-icindekiler a{padding:4px 0}
 }
+
+/* Takvim tarihleri sade: görünür kaynaklar yalnızca ilgili haber ve kaynak dizininde kalır. */
+.yv-cal dd a.src[href*="namazvakitleri.diyanet.gov.tr"],
+.yv-cal dd a.src[href*="hebcal.com/converter"]{display:none}
