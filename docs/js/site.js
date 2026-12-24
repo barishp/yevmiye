@@ -406,6 +406,33 @@
     parent.insertBefore(nav,saha);
     if(faith)parent.insertBefore(faith,saha);
   }
+  // Long historical articles keep their full text and sources; fold at a paragraph boundary.
+  function foldNostalji() {
+    var section=yvBox.querySelector("#gunun-nostaljigi");
+    if(!section || section.querySelector(".yv-nostalji-devam"))return;
+    var children=Array.from(section.children);
+    var paragraphs=children.filter(function(node){return node.tagName==="P" && !node.classList.contains("birlesik-etiket") && !node.classList.contains("yv-not");});
+    function words(node){
+      var copy=node.cloneNode(true);
+      copy.querySelectorAll("a.src").forEach(function(a){a.remove();});
+      return copy.textContent.trim().split(/\s+/).filter(Boolean).length;
+    }
+    var counts=paragraphs.map(words), total=counts.reduce(function(a,b){return a+b;},0);
+    if(total<240 || paragraphs.length<2)return;
+    var running=0, best=Infinity, split=1;
+    for(var i=0;i<paragraphs.length-1;i++){
+      running+=counts[i];var distance=Math.abs(total/2-running);
+      if(distance<best){best=distance;split=i+1;}
+    }
+    var firstHidden=paragraphs[split];
+    var details=document.createElement("details");details.className="yv-nostalji-devam";
+    var summary=document.createElement("summary");
+    summary.textContent="Devamını oku";details.appendChild(summary);
+    details.addEventListener("toggle",function(){summary.textContent=details.open?"Daha az göster":"Devamını oku";});
+    section.insertBefore(details,firstHidden);
+    var next=details.nextElementSibling;
+    while(next){var following=next.nextElementSibling;details.appendChild(next);next=following;}
+  }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
     var list = yv.data.gunler, g = list[0];
@@ -449,6 +476,7 @@
         if(sahaHeading){sahaHeading.id="gunun-sahasi";sahaHeading.classList.add("yv-icindekiler-hedef");}
         assignArchiveTargets(yvBox,"gundem");assignArchiveTargets(yvBox,"nostaljik");
         buildYvContents();
+        foldNostalji();
       }
       yv.current = g.tarih;
       renderYvArch();
