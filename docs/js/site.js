@@ -404,8 +404,8 @@
     var sky=parent.querySelector(":scope > .yv-sky");
     var faith=parent.querySelector(":scope > .yv-inanc");
     var anchor=sky||saha;
-    if(faith)parent.insertBefore(faith,anchor);
     parent.insertBefore(nav,anchor);
+    if(faith)parent.insertBefore(faith,anchor);
   }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
