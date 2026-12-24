@@ -409,6 +409,10 @@
   // Long historical articles keep their full text and sources; fold at a paragraph boundary.
   function foldNostalji() {
     var section=yvBox.querySelector("#gunun-nostaljigi");
+    yvBox.querySelectorAll(".yv-nostalji-devam").forEach(function(d){
+      var s=d.querySelector("summary");
+      if(s)d.addEventListener("toggle",function(){s.textContent=d.open?"Daha az göster":"Devamını oku";});
+    });
     if(!section || section.querySelector(".yv-nostalji-devam"))return;
     var children=Array.from(section.children);
     var paragraphs=children.filter(function(node){return node.tagName==="P" && !node.classList.contains("birlesik-etiket") && !node.classList.contains("yv-not");});
