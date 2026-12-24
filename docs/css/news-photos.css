@@ -1,0 +1,22 @@
+/* Photographs scaled to their own editorial cards, independent of the issue text. */
+.yv-photo-card{display:flow-root}
+.yv-item.yv-photo-card{display:grid}
+.yv-inanc-gun.yv-photo-card,.yv-item.yv-photo-card>div,.birlesik-kart.yv-photo-card,.birlesik-kose.yv-photo-card{min-width:0;display:flow-root}
+.yv-news-visual{float:right;width:min(38%,180px);margin:5px 0 9px 12px;max-width:100%}
+.yv-news-visual.yv-news-medium{width:min(40%,240px);margin-left:16px}
+.yv-news-visual.yv-news-feature{width:min(45%,370px);margin:3px 0 16px 22px}
+.yv-news-visual.yv-news-duo{width:min(44%,190px)}
+.yv-photo{margin:0 0 9px}
+.yv-photo img{display:block;width:100%;height:auto;max-height:160px;object-fit:contain;background:#e7dfce;border:1px solid #d6cbbb;box-sizing:border-box}
+.yv-news-medium .yv-photo img{max-height:220px}
+.yv-news-feature .yv-photo img{max-height:330px}
+.yv-photo figcaption{font:400 10.5px/1.35 system-ui,sans-serif;color:#61584a;margin:4px 0 0;overflow-wrap:anywhere}
+.yv-photo figcaption a{color:#544f45;text-decoration:underline;text-decoration-thickness:1px}
+@media(max-width:700px){
+ .yv-news-visual{width:min(38%,138px);margin-left:10px}
+ .yv-news-visual.yv-news-medium{width:min(41%,170px);margin-left:12px}
+ .yv-news-visual.yv-news-feature{float:none;width:100%;max-width:100%;margin:9px 0 13px}
+ .yv-news-visual.yv-news-feature .yv-photo img{max-height:280px}
+ .yv-news-visual.yv-news-duo{width:min(42%,150px)}
+ .yv-photo img{max-height:132px}
+}
