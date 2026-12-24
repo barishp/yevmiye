@@ -57,3 +57,9 @@
 /* Takvim tarihleri sade: görünür kaynaklar yalnızca ilgili haber ve kaynak dizininde kalır. */
 .yv-cal dd a.src[href*="namazvakitleri.diyanet.gov.tr"],
 .yv-cal dd a.src[href*="hebcal.com/converter"]{display:none}
+
+/* Long Nostalji: reveal the second half without losing a word or source. */
+.yv-nostalji-devam{clear:both;margin:10px 0 0}
+.yv-nostalji-devam>summary{cursor:pointer;color:#874333;font-weight:700;font-size:14px;padding:8px 0;border-top:1px solid #d6cbbb;list-style-position:inside}
+.yv-nostalji-devam>summary:focus-visible{outline:2px solid #874333;outline-offset:3px}
+.yv-nostalji-devam[open]>summary{margin-bottom:8px}
