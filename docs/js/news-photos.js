@@ -3,6 +3,64 @@
 (function () {
   "use strict";
   const issueImages = {
+    "2026-12-25": [
+  [
+    "Fener’den Noel mesajı",
+    [
+      "aralik25-fener"
+    ],
+    "medium"
+  ],
+  [
+    "İstanbul’da Noel günü ayinleri",
+    [
+      "aralik25-sent"
+    ],
+    "compact"
+  ],
+  [
+    "Süryani Ortodoks ve Ermeni Apostolik takvimleri",
+    [
+      "aralik25-efrem"
+    ],
+    "compact"
+  ],
+  [
+    "Deniz ulaşımı",
+    [
+      "aralik25-galata"
+    ],
+    "medium"
+  ],
+  [
+    "Törenler ve organizasyonlar",
+    [
+      "aralik25-akademi"
+    ],
+    "medium"
+  ],
+  [
+    "Topkapı’da Adalet Kulesi ve Harem’e özel tur 1 Ocak’ta başlıyor",
+    [
+      "aralik25-topkapi"
+    ],
+    "feature"
+  ],
+  [
+    "Konaklama ilanlarında belge numarası teklifi komisyondan geçti",
+    [
+      "aralik25-tbmm"
+    ],
+    "medium"
+  ],
+  [
+    "Sirkeci’de eski bilet, yeni işletme",
+    [
+      "aralik25-sirkeci"
+    ],
+    "feature"
+  ]
+],
     "2026-12-24": [
   [
     "İstanbul’da Noel arifesi ayinleri",
@@ -127,6 +185,78 @@
 ]
   };
   const sources = {
+  "aralik25-fener": {
+    "title": "Church of St. George, Istanbul (August 2010).jpg",
+    "artist": "Klearchos Kapoutsis",
+    "license": "CC BY 2.0",
+    "caption": "Fener Aya Yorgi Kilisesi, 2010",
+    "page": "https://commons.wikimedia.org/wiki/File:Church_of_St._George,_Istanbul_(August_2010).jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/0/05/Church_of_St._George%2C_Istanbul_%28August_2010%29.jpg",
+    "thumb": "img/2026-12-25/fener.webp"
+  },
+  "aralik25-sent": {
+    "title": "Sent Antuan Kilisesi 6743.jpg",
+    "artist": "Dosseman",
+    "license": "CC BY-SA 4.0",
+    "caption": "Sent Antuan Kilisesi’nin içi, 2018",
+    "page": "https://commons.wikimedia.org/wiki/File:Sent_Antuan_Kilisesi_6743.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Sent_Antuan_Kilisesi_6743.jpg",
+    "thumb": "img/2026-12-25/sent.webp"
+  },
+  "aralik25-efrem": {
+    "title": "St Ephrem Syriac Orthodox Church In Yeşilköy, Istanbul.jpg",
+    "artist": "Alessandro57",
+    "license": "CC BY-SA 4.0",
+    "caption": "Yeşilköy Mor Efrem Süryani Ortodoks Kilisesi, 2023",
+    "page": "https://commons.wikimedia.org/wiki/File:St_Ephrem_Syriac_Orthodox_Church_In_Ye%C5%9Filk%C3%B6y,_Istanbul.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/3/3f/St_Ephrem_Syriac_Orthodox_Church_In_Ye%C5%9Filk%C3%B6y%2C_Istanbul.jpg",
+    "thumb": "img/2026-12-25/efrem.webp"
+  },
+  "aralik25-galata": {
+    "title": "Ferry Kaptan Ilyas Mert in front of the Galata Bridge and tower, March 2024 01.jpg",
+    "artist": "Calistemon",
+    "license": "CC BY-SA 4.0",
+    "caption": "Galata Köprüsü önünde Kaptan İlyas Mert vapuru, 25 Mart 2024",
+    "page": "https://commons.wikimedia.org/wiki/File:Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower,_March_2024_01.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/53/Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower%2C_March_2024_01.jpg",
+    "thumb": "img/2026-12-25/galata.webp"
+  },
+  "aralik25-akademi": {
+    "title": "Mimar Sinan Fine Arts University in 2026.jpg",
+    "artist": "Joseolgon",
+    "license": "CC BY 4.0",
+    "caption": "Mimar Sinan Güzel Sanatlar Üniversitesi Fındıklı yerleşkesi, 22 Ağustos 2026 (temsilî)",
+    "page": "https://commons.wikimedia.org/wiki/File:Mimar_Sinan_Fine_Arts_University_in_2026.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/59/Mimar_Sinan_Fine_Arts_University_in_2026.jpg",
+    "thumb": "img/2026-12-25/akademi.webp"
+  },
+  "aralik25-topkapi": {
+    "title": "Tower of Justice Topkapı.jpg",
+    "artist": "Joseolgon",
+    "license": "CC BY 4.0",
+    "caption": "Topkapı Sarayı Adalet Kulesi, Ağustos 2026",
+    "page": "https://commons.wikimedia.org/wiki/File:Tower_of_Justice_Topkap%C4%B1.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Tower_of_Justice_Topkap%C4%B1.jpg",
+    "thumb": "img/2026-12-25/topkapi.webp"
+  },
+  "aralik25-tbmm": {
+    "title": "TBMM meclis binası 4.jpg",
+    "artist": "Modern primat",
+    "license": "CC BY-SA 4.0",
+    "caption": "Ankara’da kullanılan üçüncü TBMM binası, 2023 (temsilî)",
+    "page": "https://commons.wikimedia.org/wiki/File:TBMM_meclis_binas%C4%B1_4.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/9/91/TBMM_meclis_binas%C4%B1_4.jpg",
+    "thumb": "img/2026-12-25/tbmm.webp"
+  },
+  "aralik25-sirkeci": {
+    "title": "Estación de Sirkeci, Estambul, Turquía, 2024-09-28, DD 76-78 HDR.jpg",
+    "artist": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "caption": "Sirkeci Garı, 28 Eylül 2024",
+    "page": "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3n_de_Sirkeci,_Estambul,_Turqu%C3%ADa,_2024-09-28,_DD_76-78_HDR.jpg",
+    "original": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Estaci%C3%B3n_de_Sirkeci%2C_Estambul%2C_Turqu%C3%ADa%2C_2024-09-28%2C_DD_76-78_HDR.jpg",
+    "thumb": "img/2026-12-25/sirkeci.webp"
+  },
   "istanbul-noel": {
     "title": "Sent Antuan Kilisesi 6743.jpg",
     "artist": "Dosseman",
@@ -309,6 +439,7 @@
   }
 };
   const licenseLinks = {
+    "CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/",
     "CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0/",
     "CC BY 2.0":"https://creativecommons.org/licenses/by/2.0/",
     "CC0":"https://creativecommons.org/publicdomain/zero/1.0/",
