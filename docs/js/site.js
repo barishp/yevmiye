@@ -398,7 +398,14 @@
     group("GÜNCEL",all(".yv-inanc h4").concat(saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item h4")) : [], all("#tema-baslik, .yv-detay > .yv-items .yv-item h4")));
     group("GÜNDEM",all("#gunun-gundemi .birlesik-kart h3"));
     group("NOSTALJİ",all("#nostaljik-baslik"));
-    saha.parentNode.insertBefore(nav,saha);
+    // Keep both navigation and the faith calendar near the beginning of the issue.
+    // Move existing nodes, preserving sources, IDs and the article's content.
+    var parent=saha.parentNode;
+    var sky=parent.querySelector(":scope > .yv-sky");
+    var faith=parent.querySelector(":scope > .yv-inanc");
+    var anchor=sky||saha;
+    if(faith)parent.insertBefore(faith,anchor);
+    parent.insertBefore(nav,anchor);
   }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
