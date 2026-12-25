@@ -1,3 +1,5 @@
+@import url("../fonts/atlas.css");
+
 @font-face {
   font-family: Maarif;
   src: url("maarif-serif.ttf") format("truetype");
@@ -23,7 +25,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.55 system-ui, sans-serif;
+  font: 16px/1.55 "Source Sans 3", system-ui, sans-serif;
   overflow-wrap: anywhere;
 }
 
@@ -68,7 +70,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   justify-self: center;
   margin-top: .4rem;
   color: var(--accent);
-  font: 700 .85rem/1.3 system-ui, sans-serif;
+  font: 600 .85rem/1.3 "Source Sans 3", system-ui, sans-serif;
   letter-spacing: .08em;
   text-transform: uppercase;
 }
@@ -100,7 +102,9 @@ main.wrap { padding-block: 1.15rem 2.5rem; }
 
 h1, h2 {
   margin: 0;
-  font-family: var(--display);
+  font-family: "Atlas Manşet", Georgia, serif;
+  font-weight: 400;
+  font-synthesis: none;
   text-wrap: balance;
 }
 
@@ -189,3 +193,8 @@ h2 { font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.25; }
   border: 1px solid var(--rule);
   text-underline-offset: .14em;
 }
+
+/* Mobil galerideki PNG dosyalarına ve özgün gazete logosuna dokunulmaz. */
+.card-text { font-family: Georgia, "Times New Roman", serif; }
+.gallery-head h1 time { font-family: "Source Sans 3", system-ui, sans-serif; font-weight: 600; }
+.card h3, .archive h2 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; }

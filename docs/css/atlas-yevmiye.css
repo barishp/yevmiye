@@ -1,0 +1,52 @@
+/* Tüm sayılar aynı kabukta açılır. Özgün YEVMİYE logosu Maarif ile kalır. */
+:root {
+  --body: Georgia, "Times New Roman", serif;
+  --ui: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+  --display: "EB Garamond", Georgia, serif;
+  --manset: "Atlas Manşet", Georgia, serif;
+}
+
+.wordmark { --display: Maarif, Georgia, serif; }
+
+/* Güncel sayı, eski haftalık sayılar ve arşiv başlıkları. */
+h1,
+.birlesik-gun-baslik h2,
+.birlesik-kose h2,
+.birlesik-kart h3,
+.yv-icindekiler h3,
+.yv-inanc h3,
+.yv-h, .hf-h,
+h2.band .t,
+.archive-category h2 {
+  font-family: var(--manset);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+h1, .birlesik-kose h2, .birlesik-kart h3 { letter-spacing: normal; }
+.yv-inanc h3, .yv-icindekiler h3, .archive-category h2 { font-size: 19px; }
+.yv-h, .hf-h, h2.band .t { font-size: 17px; letter-spacing: .045em; }
+
+/* Ara başlıklar ve haber listeleri. */
+h3, .yv-inanc-gun h4, .yv-item h4, .hf-item h5,
+.hf-sub, .archive-list .am, .as-t {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Tarihler, saatler, kaynaklar ve fotoğraf künyeleri. */
+.yv-day, .yv-wd, .yv-cal dd, .hf-range, .hf-wd,
+.yv-gunes-saatleri > div, details.yr .yn,
+.archive-category h2 small, .yv-photo figcaption,
+.yv-nostalji-devam > summary, time {
+  font-family: var(--ui);
+}
+.yv-day, .hf-range, .yv-gunes-saatleri > div, details.yr .yn {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.yv-wd, .hf-wd { font-style: normal; font-weight: 600; }
