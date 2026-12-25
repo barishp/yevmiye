@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 
 PNG_NAME = re.compile(r"[a-z0-9][a-z0-9._-]*\.png", re.IGNORECASE)
 ANCHOR = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]*")
+NEWS_VISUALS_FROM = date(2026, 12, 27)
 
 
 def load_json(path):
@@ -116,7 +117,8 @@ def render_card(card, issue_path, day, image_prefix, *, first):
 
 def load_issue(manifest, available_dates):
     day = manifest.parent.name
-    if date.fromisoformat(day).isoformat() != day or day not in available_dates:
+    issue_date = date.fromisoformat(day)
+    if issue_date.isoformat() != day or day not in available_dates:
         raise ValueError(f"{day} için YEVMİYE sayısı bulunamadı.")
     if manifest.is_symlink() or manifest.parent.is_symlink():
         raise ValueError("Kart listesi ve sayı dizini yerel dosyalar olmalı.")
@@ -139,6 +141,10 @@ def load_issue(manifest, available_dates):
     for card in issue["cards"][1:]:
         if string(card, "href") == cover_href:
             raise ValueError("Haber kartı sayı içinde bir haber hedefine bağlanmalı.")
+        if issue_date >= NEWS_VISUALS_FROM:
+            if not isinstance(card.get("photo"), dict):
+                raise ValueError(f"{string(card, 'title')}: haber kartında görsel künyesi eksik.")
+            string(card["photo"], "caption")
     return issue
 
 

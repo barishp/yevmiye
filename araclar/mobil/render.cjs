@@ -31,6 +31,14 @@ function text(value, field) {
   return value;
 }
 
+function httpsUrl(value, field) {
+  const address = text(value, field);
+  const url = URL.canParse(address) ? new URL(address) : null;
+  requireField(url?.protocol === "https:" && /^https:\/\/[^/?#]/i.test(address) &&
+    !/[\s\\\p{Cc}]/u.test(address) && !url.username && !url.password, field, "geçerli bir HTTPS adresi olmalı.");
+  return url;
+}
+
 function slug(value, field) {
   requireField(typeof value === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), field,
     "dosya adı için küçük harf, rakam ve sözcük aralarında tire kullanın.");
@@ -84,10 +92,9 @@ function validateManifest(data) {
     text(card.title, field + ".title");
     if (card.summary !== undefined) text(card.summary, field + ".summary");
     requireField(card.cover === undefined || typeof card.cover === "boolean", field + ".cover", "true veya false olmalı.");
-    if (card.photo != null) {
-      const key = text(card.photo, field + ".photo");
-      requireField(Object.hasOwn(photos, key), field + ".photo", "girilen anahtar photos içinde bulunamadı.");
-    }
+    requireField(card.photo != null, field + ".photo", "haber kartında bir fotoğraf veya özgün belge görseli gerekli.");
+    const key = text(card.photo, field + ".photo");
+    requireField(Object.hasOwn(photos, key), field + ".photo", "girilen anahtar photos içinde bulunamadı.");
   }
   return { issue: { ...issue, cta }, leaf: { ...leaf, slug: leafSlug }, cards: data.cards, photos };
 }
@@ -101,17 +108,15 @@ async function loadPhoto(entry, key, directory) {
   const caption = text(photo.caption, field + ".caption");
   const artist = text(photo.artist, field + ".artist");
   const license = text(photo.license, field + ".license");
+  const page = httpsUrl(photo.page, field + ".page");
+  const licenseUrl = httpsUrl(photo.licenseUrl ?? photo.license_url, field + ".licenseUrl");
+  const source = text(photo.source ?? (page.hostname === "commons.wikimedia.org" ? "Wikimedia Commons" : page.hostname),
+    field + ".source");
   if (photo.alt !== undefined) text(photo.alt, field + ".alt");
 
-  let source = photo.source;
-  if (photo.page !== undefined) {
-    const url = new URL(text(photo.page, field + ".page"));
-    requireField(["https:", "http:"].includes(url.protocol), field + ".page", "HTTP veya HTTPS olmalı.");
-    source ??= url.hostname === "commons.wikimedia.org" ? "Wikimedia Commons" : url.hostname;
-  }
-  text(source, field + ".source");
   const bytes = await readFile(file);
-  return { caption, artist, license, source, alt: photo.alt, data: "data:" + mime + ";base64," + bytes.toString("base64") };
+  return { caption, artist, license, licenseUrl: licenseUrl.href, source, page: page.href,
+    alt: photo.alt, data: "data:" + mime + ";base64," + bytes.toString("base64") };
 }
 
 async function loadInputs(manifest) {
@@ -119,7 +124,7 @@ async function loadInputs(manifest) {
   const data = validateManifest(JSON.parse(await readFile(manifest, "utf8")));
   const usedPhotos = new Map();
   for (const card of data.cards) {
-    if (card.photo != null && !usedPhotos.has(card.photo)) {
+    if (!usedPhotos.has(card.photo)) {
       usedPhotos.set(card.photo, await loadPhoto(data.photos[card.photo], card.photo, directory));
     }
   }
@@ -133,13 +138,27 @@ async function loadInputs(manifest) {
   ];
 }
 
+async function loadTemplate() {
+  const publicDirectory = path.resolve(__dirname, "../../docs");
+  const fontsDirectory = path.join(publicDirectory, "fonts");
+  const [template, atlasCss, maarif] = await Promise.all([
+    readFile(path.join(__dirname, "sablon.html"), "utf8"),
+    readFile(path.join(fontsDirectory, "atlas.css"), "utf8"),
+    readFile(path.join(publicDirectory, "css/maarif-serif.ttf")),
+  ]);
+  const assets = await Promise.all([...atlasCss.matchAll(/url\("\.\/([a-zA-Z0-9_-]+\.woff2)"\)/g)]
+    .map(async ([original, filename]) => {
+      const font = await readFile(path.join(fontsDirectory, filename));
+      return [original, 'url("data:font/woff2;base64,' + font.toString("base64") + '")'];
+    }));
+  const localFontCss = assets.reduce((css, [original, replacement]) => css.replaceAll(original, replacement), atlasCss);
+  return template.replace("__ATLAS_FONTS__", localFontCss)
+    .replace("__MAARIF_FONT__", "data:font/ttf;base64," + maarif.toString("base64"));
+}
+
 async function render(options) {
   const { chromium } = require("playwright");
-  const [inputs, template, font] = await Promise.all([
-    loadInputs(options.manifest),
-    readFile(path.join(__dirname, "sablon.html"), "utf8"),
-    readFile(path.resolve(__dirname, "../../docs/css/maarif-serif.ttf")),
-  ]);
+  const [inputs, template] = await Promise.all([loadInputs(options.manifest), loadTemplate()]);
   const browser = await chromium.launch({ executablePath: options.chromium || process.env.YEVMIYE_CHROMIUM });
   const outputs = [];
   try {
@@ -147,9 +166,7 @@ async function render(options) {
       viewport: { width: WIDTH, height: HEIGHT },
       deviceScaleFactor: 1,
     });
-    await page.setContent(template.replace("__MAARIF_FONT__", "data:font/ttf;base64," + font.toString("base64")), {
-      waitUntil: "domcontentloaded",
-    });
+    await page.setContent(template, { waitUntil: "domcontentloaded" });
 
     for (const input of inputs) {
       try {

@@ -22,7 +22,9 @@ Aynı sürüm başarıyla yayımlandıysa veya dağıtılıyorsa ikinci bir iste
 
 `gorevler/yevmiye-birlesik.md` altındaki Mobil kart paketini günlük sayı ile aynı commit ve dağıtıma ekle. Yalnızca yeni tarihli `docs/mobil/YYYY-MM-DD/` dosyalarını, `docs/mobil/index.html` ve `docs/mobil/arsiv/index.html` çıktılarını gönder. Değişiklik kapsamını `git diff --check` ile denetle.
 
-Her iki canlı adreste Mobil menüsünü, son sayı sayfasını, tarihli kalıcı adresi ve Mobil arşivini aç. PNG ve manifest dosyalarını kaynakla karşılaştır. Karttaki haber bağlantısı ilgili sayının doğru haberini, PNG bağlantısı aynı kartı açmalı. Kartlar yetişmediyse yazılı yayının olağan akışını sürdür ve Mobil paketin durumunu belirt.
+27 Aralık 2026 sayısından itibaren her haber kartının konuya uygun görselini, asıl kaynağını ve kullanım hakkını doğrula. İlk yaprağı ve haber PNG’lerini `araclar/mobil/README.md` içindeki güncel yazı karakterleriyle üret. Görseli doğrulanmayı bekleyen kartı ayrı takip et ve yazılı yayının olağan akışını sürdür.
+
+Her iki canlı adreste Mobil menüsünü, son sayı sayfasını, tarihli kalıcı adresi ve Mobil arşivini aç. PNG ve manifest dosyalarını kaynakla karşılaştır. Karttaki haber bağlantısı ilgili sayının doğru haberini, PNG bağlantısı aynı kartı açmalı. Haber kartlarının görsel künyelerini ve varsa eksik paketin durumunu kontrol et.
 
 ## Kalıcı görsel ve sayfa standardı (24 Aralık 2026)
 

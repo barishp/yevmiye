@@ -1,6 +1,8 @@
 # YEVMİYE mobil görselleri
 
-Araç, yerel JSON girdisinden bir **ilk yaprak** ve seçilen her manşet için ayrı **1080 × 1350 PNG** üretir. İlk yaprak site kimliği, takvimler, giriş, gökyüzü bilgileri ve İçindekiler ile biter. Manşet kartında uygun, yerel fotoğraf varsa oranı korunur ve altında açıklama ile künye görünür.
+Araç, yerel JSON girdisinden bir **ilk yaprak** ve seçilen her manşet için ayrı **1080 × 1350 PNG** üretir. İlk yaprak site kimliği, takvimler, giriş, gökyüzü bilgileri ve İçindekiler ile biter. Her manşet kartında konusuna uygun, kullanım hakkı doğrulanmış fotoğraf veya özgün belge bulunur. Görsel özgün oranını korur, açıklama ve künye altında görünür.
+
+Manşetler Atlas Manşet, ara başlıklar EB Garamond, açıklama, tarih, etiket ve fotoğraf künyeleri Source Sans 3 ile üretilir. Özgün YEVMİYE logosunda Maarif kullanılır. Yazı karakterleri deponun yerel font dosyalarından yüklenir.
 
 ## Çalıştırma
 
@@ -12,7 +14,7 @@ Playwright başka bir dizinde kuruluysa çağrıdaki Node modül arama yolunu o 
 
 ## JSON biçimi
 
-Aşağıdaki örnek bir ilk yaprak, fotoğraflı bir başlık ve metin kartı üretir. Metinler ve dosya seçimi sayı hazırlanırken yapılır.
+Aşağıdaki örnek bir ilk yaprak ve bir haber kartı üretir. Metinler ve görsel seçimi sayı hazırlanırken yapılır.
 
 ```json
 {
@@ -53,15 +55,14 @@ Aşağıdaki örnek bir ilk yaprak, fotoğraflı bir başlık ve metin kartı ü
     }
   },
   "cards": [
-    {"slug": "01-fener", "section": "İnanç takvimi", "title": "Fener’den Noel mesajı", "photo": "fener"},
-    {"slug": "02-sirkeci", "section": "Nostalji", "title": "Sirkeci’de eski bilet, yeni işletme"}
+    {"slug": "01-fener", "section": "İnanç takvimi", "title": "Fener’den Noel mesajı", "photo": "fener"}
   ]
 }
 ```
 
 - **İlk yaprak.** `leaf.slug` istenirse dosya adını belirler, varsayılanı `00-ilk-yaprak`. İlk `toc` grubu sol, kalan gruplar sağ sütuna yerleşir. Tek grup varsa bütün alanı kullanır. `sun` girdileri üst sıraya alınır ve `wide` uzun gündüz açıklamasına alan açar. `prayers` tam satırdır. Diğer gökyüzü satırlarında etiket ile metin yan yana durur.
-- **Manşet.** `cards` dizisinde benzersiz `slug`, bölüm ve başlık verilir. Onaylı kısa tanıtım için `summary`, fotoğraflı kapakta büyük başlık için `cover: true` kullanılabilir. `photo` alanı yoksa veya `null` ise sade metin kartı çıkar. Fotoğraf anahtarı verildiğinde dosyanın okunabilmesi ve künyesinin tamamlanmış olması gerekir.
-- **Fotoğraf.** `file` yolu manifestin bulunduğu dizine göre çözülür. JPG, PNG, WebP ve AVIF kullanılır. Fotoğraf için `caption`, `artist`, `license` ile `source` veya `page` gerekir. `page` verilirse kaynak adı alan adından türetilebilir. Görselin kullanım hakkı, arşiv niteliği ve paylaşım açıklamasındaki kaynak ve lisans bağlantıları yayını hazırlayanın sorumluluğundadır. `licenseUrl` gibi yayın metadatası manifestte saklanabilir.
+- **Manşet.** `cards` dizisinde benzersiz `slug`, bölüm, başlık ve `photos` içindeki görselin anahtarı `photo` verilir. Onaylı kısa tanıtım için `summary`, büyük fotoğraflı başlık için `cover: true` kullanılabilir. Görselin dosyası ve künyesi tamamlanana kadar ilgili kartı beklemeye al.
+- **Fotoğraf veya belge.** `file` yolu manifestin bulunduğu dizine göre çözülür. JPG, PNG, WebP ve AVIF kullanılır. Görsel için `caption`, üretici ya da kurum `artist`, özgün kaynak `page`, `license` ve `licenseUrl` gerekir. `source` kaynak adını belirler. Fotoğrafın yerini ve tarihini, arşiv niteliğini ve varsa yapılan değişikliği belirt. Kullanım hakkını asıl kaynakta doğrula ve kaynak ile lisans bağlantılarını paylaşım açıklamasına ekle.
 - **Sığdırma.** Araç, giriş ve İçindekiler dâhil tüm girdileri kullanır ve yazıları okunabilir sınırlar içinde küçültür. İçerik bu boyutta sığmazsa ilgili kartın adıyla hata verir. Dizi sırasını korur ve bütün set başarılı üretildikten sonra hedef klasöre PNG’leri yazar.
 
 Üretilen dosyalar paylaşım hazırlığı içindir. Araç fotoğraf indirme, yayınlama veya sosyal medya gönderisi işlemi yapmaz.
@@ -76,11 +77,22 @@ Hazır PNG’leri `docs/mobil/YYYY-MM-DD/` dizinine al ve aynı dizinde `kartlar
   "title": "25 Aralık 2026, Cuma",
   "cards": [
     {"image": "01-kapak.png", "title": "İlk yaprak", "href": "https://yevmiye.org/#yevmiye-2026-12-25"},
-    {"image": "02-fener-noel.png", "title": "Fener’den Noel mesajı", "href": "https://yevmiye.org/#yevmiye-2026-12-25~yv-baslik-1"}
+    {
+      "image": "02-fener-noel.png",
+      "title": "Fener’den Noel mesajı",
+      "href": "https://yevmiye.org/#yevmiye-2026-12-25~yv-baslik-1",
+      "photo": {
+        "caption": "Fener Aya Yorgi Kilisesi, 2010",
+        "artist": "Klearchos Kapoutsis",
+        "source": "https://commons.wikimedia.org/wiki/File:Church_of_St._George,_Istanbul_(August_2010).jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/"
+      }
+    }
   ]
 }
 ```
 
-Kartta kısa açıklama için `text`, görsel künyesi için `photo` kullanılabilir. Künye alanları `artist`, `source`, `license`, `license_url` ve isteğe bağlı `caption` değerleridir. Yeni günlük sayılarda haber bağlantısının `~haber-karti-...` hedefi onaylı HTML’deki kimlikle eşleşir.
+Kartta kısa açıklama için `text` kullanılabilir. 27 Aralık 2026 sayısından itibaren her haber kartında `photo` künyesi bulunur. Künye alanları `artist`, `source`, `license`, `license_url` ve `caption` değerleridir. Yeni günlük sayılarda haber bağlantısının `~haber-karti-...` hedefi onaylı HTML’deki kimlikle eşleşir.
 
 `python3 araclar/mobil-arsiv.py` komutu kart ve tarih kayıtlarını doğrulayıp galeri sayfalarını üretir. Yerel tarayıcıda kart bağlantılarının doğru habere ulaştığını kontrol et ve günlük dağıtım için `gorevler/YAYIN.md` usulünü uygula.

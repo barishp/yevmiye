@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehber Gündemi YEVMİYE · Mobil kart</title>
 <style>
+  __ATLAS_FONTS__
   @font-face {
     font-family: Maarif;
     src: url("__MAARIF_FONT__") format("truetype");
@@ -19,8 +20,9 @@
     --ochre: #e7d4a4;
     --rule: #c8b7a2;
     --warm: #ebe0ca;
-    --display: Maarif, Georgia, serif;
-    --body: Arial, "DejaVu Sans", sans-serif;
+    --headline: "Atlas Manşet", Georgia, serif;
+    --heading: "EB Garamond", Georgia, serif;
+    --body: "Source Sans 3", Arial, sans-serif;
   }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
@@ -40,7 +42,7 @@
   }
   .leaf .mast { padding-bottom: 19px; min-height: auto; }
   .wordmark {
-    font: 700 49px/1 var(--display); letter-spacing: -.01em;
+    font: 700 49px/1 Maarif, Georgia, serif; letter-spacing: -.01em;
     width: max-content; min-width: 300px; flex: 0 0 auto;
   }
   .wm-l1 { display: block; white-space: nowrap; }
@@ -52,11 +54,11 @@
   .wm-l2 i { font-style: normal; }
   .issue { margin-top: 15px; min-width: 0; text-align: right; }
   .leaf .issue { align-self: center; margin-top: 0; }
-  .date { font: 700 calc(38px * var(--scale))/1.04 var(--display); }
+  .date { font: 600 calc(38px * var(--scale))/1.04 var(--body); }
   .leaf .date { font-size: calc(47px * var(--scale)); letter-spacing: -.02em; }
   .weekday {
     margin-top: 8px; color: var(--red);
-    font: 700 22px/1 var(--body); letter-spacing: .12em; text-transform: uppercase;
+    font: 600 22px/1 var(--body); letter-spacing: .12em; text-transform: uppercase;
   }
   .identity {
     color: var(--muted); font: calc(21px * var(--scale))/1.22 var(--body);
@@ -70,17 +72,17 @@
   .calendar > div { padding: 0 17px 0 22px; }
   .calendar > div + div { border-left: 1px solid var(--rule); }
   .calendar dt, .sky-label {
-    font: 700 calc(19px * var(--scale))/1.05 var(--body); color: var(--red);
+    font: 600 calc(19px * var(--scale))/1.05 var(--body); color: var(--red);
     letter-spacing: .08em; text-transform: uppercase;
   }
-  .calendar dd { margin-top: 5px; font: 700 calc(30px * var(--scale))/1.13 var(--display); letter-spacing: -.015em; }
+  .calendar dd { margin-top: 5px; font: 600 calc(30px * var(--scale))/1.13 var(--body); letter-spacing: -.015em; }
   .intro { padding-top: calc(17px * var(--scale)); }
   .intro-heading { display: flex; align-items: baseline; gap: 13px; }
   .kicker {
-    font: 700 19px/1.14 var(--body); letter-spacing: .12em; color: var(--red);
+    font: 600 19px/1.14 var(--body); letter-spacing: .12em; color: var(--red);
     text-transform: uppercase;
   }
-  .leaf h2 { font: 700 calc(35px * var(--scale))/1.05 var(--display); letter-spacing: -.018em; }
+  .leaf h1, .leaf h2 { font: 600 calc(35px * var(--scale))/1.05 var(--heading); letter-spacing: -.018em; }
   .intro-text {
     margin-top: 7px; font: calc(27px * var(--scale))/1.32 var(--body);
     text-wrap: pretty; white-space: pre-line;
@@ -91,22 +93,22 @@
   .sun-row > div + div { border-left: 1px solid var(--rule); }
   .sun-row .wide { flex-grow: 2.2; }
   .sun-row .sky-label { font-size: calc(17px * var(--scale)); letter-spacing: .07em; display: block; margin-bottom: 5px; }
-  .sun-value { font: 700 calc(40px * var(--scale))/.99 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+  .sun-value { font: 600 calc(40px * var(--scale))/.99 var(--body); font-variant-numeric: lining-nums tabular-nums; }
   .wide .sun-value { font: calc(24px * var(--scale))/1.19 var(--body); }
   .prayers, .sky-note { border-bottom: 1px solid var(--rule); white-space: pre-line; }
   .prayers {
-    padding: calc(8px * var(--scale)) 15px; font: 700 calc(23px * var(--scale))/1.22 var(--body); color: var(--muted);
+    padding: calc(8px * var(--scale)) 15px; font: 600 calc(23px * var(--scale))/1.22 var(--body); color: var(--muted);
   }
   .sky-note {
     display: grid; grid-template-columns: 105px minmax(0, 1fr); gap: 8px;
     padding: calc(8px * var(--scale)) 0; font: calc(23px * var(--scale))/1.26 var(--body);
   }
-  .sky-note b { color: var(--red); font: 700 calc(25px * var(--scale))/1.14 var(--display); }
+  .sky-note b { color: var(--red); font: 600 calc(25px * var(--scale))/1.14 var(--heading); }
   .contents { padding-top: calc(13px * var(--scale)); }
   .contents-body { margin-top: 7px; display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1.1fr); gap: 20px; }
   .contents-body.single { display: block; }
   .contents h3 {
-    font: 700 calc(18px * var(--scale))/1.08 var(--body); letter-spacing: .09em;
+    font: 600 calc(19px * var(--scale))/1.08 var(--heading); letter-spacing: .09em;
     color: var(--red); margin-bottom: 6px;
   }
   .contents ul { list-style: none; padding: 0; }
@@ -114,7 +116,7 @@
     position: relative; font: calc(21px * var(--scale))/1.16 var(--body);
     padding-left: 12px; margin-bottom: calc(4px * var(--scale)); break-inside: avoid;
   }
-  .contents li::before { content: "·"; font-weight: 700; position: absolute; left: 0; color: var(--red); }
+  .contents li::before { content: "·"; font-weight: 600; position: absolute; left: 0; color: var(--red); }
   .main-index ul.columns { columns: 2; column-gap: 10px; }
   .side-index { border-left: 1px solid var(--rule); padding-left: 19px; }
   .side-index section + section { margin-top: calc(10px * var(--scale)); }
@@ -122,11 +124,11 @@
     display: flex; flex-direction: column; justify-content: center;
     min-height: calc(221px * var(--scale)); gap: 12px; padding: 16px 0 23px;
   }
-  .story-heading h2 {
-    font: 700 calc(65px * var(--scale))/1.01 var(--display);
+  .story-heading h1 {
+    font: 400 calc(65px * var(--scale))/1.05 var(--headline);
     letter-spacing: -.027em; text-wrap: balance;
   }
-  .cover .story-heading h2 { font-size: calc(72px * var(--scale)); }
+  .cover .story-heading h1 { font-size: calc(72px * var(--scale)); }
   .summary {
     color: var(--muted); font: calc(28px * var(--scale))/1.24 var(--body);
     white-space: pre-line; max-width: 820px;
@@ -141,26 +143,24 @@
     color: var(--muted); font: calc(23px * var(--scale))/1.18 var(--body);
   }
   .credit { font-size: calc(22px * var(--scale)); }
-  .text-only .content { flex: 1 0 auto; display: flex; align-items: center; padding-bottom: 14px; }
-  .text-only .story-heading { border-left: 4px solid var(--rule); padding: 14px 0 14px 28px; }
-  .text-only .story-heading h2 { font-size: calc(78px * var(--scale)); }
+  .credit a { color: inherit; text-decoration: none; }
   .foot {
     display: flex; align-items: baseline; justify-content: space-between; margin-top: auto;
     min-height: 52px; padding-top: 13px; border-top: 2px solid var(--rule); gap: 16px;
-    color: var(--muted); font: 700 calc(22px * var(--scale))/1.1 var(--body);
+    color: var(--muted); font: 600 calc(22px * var(--scale))/1.1 var(--body);
   }
   .leaf .foot { min-height: auto; font-size: calc(21px * var(--scale)); }
-  .cta { color: var(--red); font: 700 calc(32px * var(--scale))/1.1 var(--display); text-align: right; }
+  .cta { color: var(--red); font: 600 calc(32px * var(--scale))/1.1 var(--body); text-align: right; }
   .leaf .cta { font-size: calc(33px * var(--scale)); line-height: 1.03; }
 </style>
 </head>
 <body>
 <main class="card" aria-label="Rehber Gündemi YEVMİYE">
   <header class="mast">
-    <h1 class="wordmark" aria-label="Rehber Gündemi Yevmiye">
+    <div class="wordmark" role="img" aria-label="Rehber Gündemi Yevmiye">
       <span class="wm-l1" aria-hidden="true">Rehber <span>Gündemi</span></span>
       <span class="wm-l2" aria-hidden="true"><i>Y</i><i>E</i><i>V</i><i>M</i><i class="r">İ</i><i>Y</i><i>E</i></span>
-    </h1>
+    </div>
     <div class="issue"><p class="date"></p><p class="weekday"></p></div>
   </header>
   <div class="content"></div>
@@ -171,7 +171,7 @@
   <p class="identity">Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lala tarafından hazırlanan mesleki yayın.</p>
   <dl class="calendar" aria-label="Takvim"></dl>
   <section class="intro" aria-labelledby="intro-heading">
-    <div class="intro-heading"><p class="kicker">Güncel</p><h2 id="intro-heading">Günlük takvim ve saha rehberi</h2></div>
+    <div class="intro-heading"><p class="kicker">Güncel</p><h1 id="intro-heading">Günlük takvim ve saha rehberi</h1></div>
     <p class="intro-text"></p>
   </section>
   <section class="sky" aria-label="Gökyüzü">
@@ -186,10 +186,10 @@
 <template id="story-content">
   <section class="story-heading">
     <p class="kicker"></p>
-    <h2></h2>
+    <h1></h1>
     <p class="summary" hidden></p>
   </section>
-  <figure hidden>
+  <figure>
     <div class="photo-box"><img alt=""></div>
     <figcaption><span class="caption"></span><span class="credit"></span></figcaption>
   </figure>
@@ -261,21 +261,22 @@
 
   async function showStory(story) {
     put(".story-heading .kicker", story.section);
-    put(".story-heading h2", story.title);
+    put(".story-heading h1", story.title);
     if (story.summary) {
       put(".summary", story.summary);
       select(".summary").hidden = false;
     }
-    if (story.photo) {
-      const photo = story.photo;
-      select("figure").hidden = false;
-      const image = select(".photo-box img");
-      image.alt = photo.alt || photo.caption;
-      image.src = photo.data;
-      put(".caption", photo.caption);
-      put(".credit", [photo.artist, photo.source, photo.license].join(" · "));
-      await image.decode();
-    }
+    const photo = story.photo;
+    const image = select(".photo-box img");
+    image.alt = photo.alt || photo.caption;
+    image.src = photo.data;
+    put(".caption", photo.caption);
+    const source = element("a", photo.source);
+    source.href = photo.page;
+    const license = element("a", photo.license);
+    license.href = photo.licenseUrl;
+    select(".credit").append(photo.artist, " · ", source, " · ", license);
+    await image.decode();
   }
 
   function fits() {
@@ -283,11 +284,9 @@
     const footer = select(".foot");
     const cardStyle = getComputedStyle(card);
     const bottomLimit = bounds(card).bottom - parseFloat(cardStyle.paddingBottom);
-    // Text-only cards use a flex filler up to the footer.
-    const contentEnd = card.classList.contains("text-only") ? bounds(select(".story-heading")).bottom : bounds(content).bottom;
     return bounds(footer).bottom <= bottomLimit + 1 &&
-      contentEnd <= bounds(footer).top - 9 &&
-      [...card.querySelectorAll("h1, h2, h3, p, dd, dt, li, figcaption, .issue, .foot")].every(
+      bounds(content).bottom <= bounds(footer).top - 9 &&
+      [...card.querySelectorAll("h1, h2, h3, p, dd, dt, li, figcaption, .wordmark, .issue, .foot")].every(
         node => !node.clientWidth || node.scrollWidth <= node.clientWidth + 1
       );
   }
@@ -297,7 +296,6 @@
     const story = data.story;
     card.className = "card";
     if (leaf) card.classList.add("leaf");
-    if (story && !story.photo) card.classList.add("text-only");
     if (story?.cover) card.classList.add("cover");
     put(".date", data.issue.date);
     put(".weekday", data.issue.weekday);
@@ -308,9 +306,12 @@
     content.replaceChildren(template.content.cloneNode(true));
     if (leaf) showLeaf(leaf);
     else await showStory(story);
-    const fonts = await document.fonts.load("700 49px Maarif");
+    const queries = ['700 49px Maarif', '400 65px "Atlas Manşet"', '600 35px "EB Garamond"',
+      '400 24px "Source Sans 3"', '600 24px "Source Sans 3"'];
+    const fonts = await Promise.all(queries.map(query => document.fonts.load(query)));
     await document.fonts.ready;
-    if (fonts.length !== 1) throw new Error("Maarif yazıtipi yüklenemedi.");
+    const failed = fonts.findIndex(faces => faces.length !== 1);
+    if (failed !== -1) throw new Error("Yazıtipi yüklenemedi: " + queries[failed]);
 
     // Use the largest type that fits. The smallest labels stay legible in a 4:5 image.
     for (let percent = 100; percent >= 78; percent -= 2) {
