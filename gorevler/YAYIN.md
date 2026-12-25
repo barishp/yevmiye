@@ -1,6 +1,6 @@
 # Yayın usulü (tek günlük YEVMİYE)
 
-**9 Aralık 2026 akşamından itibaren etkin görev:** `gorevler/yevmiye-birlesik.md`. Birleşik günlük sayı, doğrulanmış tarihli `docs/audio/` ses manifesti/MP3 dosyaları, `docs/yevmiye/liste.json` ve yalnız doğrulanmış kamuya açık araştırma notu dosyaları (`docs/kaynaklar/YYYY-MM-DD.json`, `docs/kaynaklar/liste.json`) güncellenir; yeni kayıtta `"birlesik": true` bulunur. Eski haftalık dosyalar arşivdir.
+**9 Aralık 2026 akşamından itibaren etkin görev:** `gorevler/yevmiye-birlesik.md`. Birleşik günlük sayı, doğrulanmış tarihli `docs/audio/` ses manifesti/MP3 dosyaları, `docs/yevmiye/liste.json`, doğrulanmış kamuya açık araştırma notları (`docs/kaynaklar/YYYY-MM-DD.json`, `docs/kaynaklar/liste.json`) ve aşağıda tanımlanan Mobil kart paketi güncellenir. Yeni sayı kaydında `"birlesik": true` bulunur. Eski haftalık dosyalar arşivdir.
 
 20 Aralık 2026 itibarıyla ana yayın adresi **https://yevmiye.org/**. Kaynak **https://github.com/barishp/yevmiye** deposundaki `main:docs/` dizinidir. Ana depoya normal push yap. `barishp/yevmiye-org` yayın akışı bu kaynaktan yevmiye.org’a dağıtım yapar. https://yevmiye.barispartal.com/ üzerinden eski bağlantılara da erişilebilir. Claude Artifact'e yazılmaz. Depo herkese açıktır; onay bekleyen taslaklar, kişisel bilgiler ve gizli anahtarlar depoya hiçbir dalda yüklenmez.
 
@@ -17,6 +17,12 @@ Aynı sürüm başarıyla yayımlandıysa veya dağıtılıyorsa ikinci bir iste
 5. **Doğrula:** Yevmiye.org dağıtımının kaynak commit’ini ve https://yevmiye.org/ üzerinden ilgili HTML ile liste.json’un eşleştiğini kontrol et. Yeni tarih başta olmalı, index.html değişmemiş olmalı. Kayıt üretilmişse tarihli ses manifestini ve içinde listelenen bölüm MP3’lerini ve full_file tam MP3 kaydını canlı adreste de doğrula; ses hazır değilse bunu açıkça belirt. Push başarılı olsa bile canlı yayın doğrulanmadan yayımlandı deme; derleme bekliyorsa bunu belirt.
 6. **Künye ve imza:** Barış’ın adı ve kişisel e-postası hiçbir yerde künyeye yazılmaz. Yayını yapay zekâ aracı Lala hazırlar; hedef kitle profesyonel turist rehberleri ve sektör paydaşlarıdır.
 7. **Bitiş özeti:** Türkçe ve kısa olsun: yayımlanan tarih, öne çıkanlar, doğrulanamayanlar. Bir şey ters giderse yayımlama, nedenini yaz.
+
+## Mobil kartların dağıtımı
+
+`gorevler/yevmiye-birlesik.md` altındaki Mobil kart paketini günlük sayı ile aynı commit ve dağıtıma ekle. Yalnızca yeni tarihli `docs/mobil/YYYY-MM-DD/` dosyalarını, `docs/mobil/index.html` ve `docs/mobil/arsiv/index.html` çıktılarını gönder. Değişiklik kapsamını `git diff --check` ile denetle.
+
+Her iki canlı adreste Mobil menüsünü, son sayı sayfasını, tarihli kalıcı adresi ve Mobil arşivini aç. PNG ve manifest dosyalarını kaynakla karşılaştır. Karttaki haber bağlantısı ilgili sayının doğru haberini, PNG bağlantısı aynı kartı açmalı. Kartlar yetişmediyse yazılı yayının olağan akışını sürdür ve Mobil paketin durumunu belirt.
 
 ## Kalıcı görsel ve sayfa standardı (24 Aralık 2026)
 

@@ -61,9 +61,16 @@
 ## Yayın
 1. Yeni sayı `docs/yevmiye/YYYY-MM-DD.html` ve doğrulanmış tarihli `docs/audio/` MP3/manifest dosyaları; listeye en başta `{"tarih":"YYYY-MM-DD","baslik":"D Ay YYYY, Gün","dosya":"yevmiye/YYYY-MM-DD.html","birlesik":true}` ekle. Önceki kayıtları ve `taslak:false` değerini koru.
 2. HTML etiket dengesi, bölüm kimlikleri, numaralı kaynaklar, tarih, tüm liste bağlantıları ve benzersiz kayıtları denetle. Statik sunucuda masaüstü ve mobilde yeni sayı, Gündem/Nostaljik/tema ve arşiv bağlantılarını test et; JS hatası olmamalı.
-3. `gorevler/YAYIN.md` usulüyle yalnızca ilgili dosyaları tek commit ve normal push ile yayımla; https://yevmiye.org/ dağıtımını ve canlı dosya/listenin kaynakla eşleşmesini doğrula. Aynı commit’e sadece o araştırmanın kamuya açık kaynak notu ve kaynak listesini ekle; önce JSON şemasını ve gizlilik kurallarını denetle. Eski arşiv, haftalık listeler, CNAME, tasarım dosyaları değiştirilmez.
+3. `gorevler/YAYIN.md` usulüyle yalnızca ilgili dosyaları tek commit ve normal push ile yayımla. Aynı commit’e o araştırmanın kamuya açık kaynak notu ve kaynak listesini, ayrıca aşağıdaki doğrulanmış Mobil paketini ekle. Önce JSON şemasını ve gizlilik kurallarını denetle. Eski arşiv, haftalık listeler, CNAME ve tasarım dosyaları değiştirilmez.
 4. Türkçe kısa bildirim: tarih, ana başlıklar, kaynak belirsizlikleri, varsa onay bekleyen e-posta haberleri, canlı adres. Yayın doğrulanmadıysa yayımlandı deme.
 
+
+## Mobil kart paketi
+
+- Her günlük sayı için onaylı girişten ilk manşetin hemen öncesine kadar tek ilk yaprak, ardından her paylaşılabilir haber için ayrı 1080×1350 PNG hazırla. İlk yaprak sayının açılışını, takvimini, gökyüzü bilgilerini ve İçindekiler'i izler. Kiremit–krem şablonu ve özgün kimliği koru. Yalnızca kullanım hakkı doğrulanmış gerçek fotoğraf veya belge kullan, tarihî görseli gerektiğinde tarihle. Uygun görsel bulunmazsa tipografik kart hazırla.
+- İlk yaprağı `https://yevmiye.org/#yevmiye-YYYY-MM-DD` adresine bağla. Her haber kartını aynı sayıda ilgili habere bağla. Yeni sayı HTML’i hazırlanırken her kartın haber başlığına veya ilgili paragrafa `id="haber-karti-benzersiz-ascii-ad"` ekle. Bu kimlikleri ses manifestinin HTML özeti alınmadan önce koy ve daha sonra sabit tut. Kart bağlantısında `~haber-karti-benzersiz-ascii-ad` kullan. Yerel tarayıcıda her bağlantının doğru metne ulaştığını denetle.
+- Üretim biçimi için `araclar/mobil/README.md` dosyasını izle. `docs/mobil/YYYY-MM-DD/` dizinine PNG dosyalarını ve `kartlar.json` listesini koy. Kart metni, tam haber URL’si ve varsa görselin sanatçısı, kaynağı ve lisansı listede bulunur. `python3 araclar/mobil-arsiv.py` ile tarihli sayfayı, `/mobil/` son sayı sayfasını ve `/mobil/arsiv/` tarih dizinini üret. Önceki tarihli paketler yayımdaki adreslerinde kalır.
+- Günlük paket olağan 16.43 hazırlığında hazırlanır ve sayı ile aynı akışta yayımlanır. Telefon ve masaüstünde ilk yaprağı, ayrı kartları, 1080×1350 görselleri, arşiv sırasını, haber ve indirme bağlantılarını denetle. Paket aksarsa günlük yazılı yayını geciktirme. Eksik paketi yalnızca aynı sayının yayımlanmış içeriğinden tamamla. Mobil yayını, sosyal ağda gönderi paylaşımı için yetki vermez.
 
 ## 24 Aralık 2026 — Güncel yayın ve devir standardı
 

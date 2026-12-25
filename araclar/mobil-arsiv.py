@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Tarihli kart listelerinden Mobil galeriyi ve arşivini üret."""
+
+import argparse
+import json
+import re
+import struct
+from datetime import date
+from html import escape
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit
+
+
+PNG_NAME = re.compile(r"[a-z0-9][a-z0-9._-]*\.png", re.IGNORECASE)
+ANCHOR = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]*")
+
+
+def load_json(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        raise ValueError(f"{path}: {error}") from error
+
+
+def check_fields(data, required, optional=()):
+    if not isinstance(data, dict) or not set(required) <= data.keys() <= set(required) | set(optional):
+        raise ValueError("Beklenmeyen veya eksik JSON alanı.")
+
+
+def string(data, key, *, optional=False):
+    value = data.get(key, "" if optional else None)
+    if not isinstance(value, str) or (not optional and not value.strip()):
+        raise ValueError(f"{key} alanı geçerli bir metin olmalı.")
+    return value.strip()
+
+
+def https_url(value):
+    if any(character.isspace() or ord(character) < 32 for character in value) or "\\" in value:
+        raise ValueError(f"URL geçersiz: {value!r}")
+    url = urlsplit(value)
+    if url.scheme != "https" or not url.hostname or url.username is not None or url.password is not None:
+        raise ValueError(f"HTTPS URL gerekli: {value!r}")
+    return url
+
+
+def issue_href(value, day):
+    url = https_url(value)
+    issue, separator, anchor = url.fragment.partition("~")
+    if (
+        url.netloc != "yevmiye.org"
+        or url.path != "/"
+        or url.query
+        or issue != f"yevmiye-{day}"
+        or (separator and not ANCHOR.fullmatch(anchor))
+    ):
+        raise ValueError(f"Kart bağlantısı {day} sayısına gitmeli: {value!r}")
+    return value
+
+
+def read_png(path):
+    if path.is_symlink() or not path.is_file():
+        raise ValueError(f"PNG bulunamadı: {path.name}")
+    with path.open("rb") as image:
+        header = image.read(24)
+    if len(header) != 24 or header[:16] != b"\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR":
+        raise ValueError(f"Geçersiz PNG: {path.name}")
+    width, height = struct.unpack(">II", header[16:])
+    if (width, height) != (1080, 1350):
+        raise ValueError(f"Kart görseli 1080×1350 olmalı: {path.name}")
+    return width, height
+
+
+def photo_credit(photo):
+    check_fields(photo, ("artist", "source", "license", "license_url"), ("caption",))
+    caption = string(photo, "caption", optional=True)
+    artist = string(photo, "artist")
+    source = string(photo, "source")
+    license_name = string(photo, "license")
+    license_url = string(photo, "license_url")
+    https_url(source)
+    https_url(license_url)
+    prefix = f"{escape(caption)} · " if caption else ""
+    return (
+        f'<figcaption class="photo-credit">{prefix}{escape(artist)} · '
+        f'<a href="{escape(source)}">Fotoğraf kaynağı</a> · '
+        f'<a href="{escape(license_url)}">{escape(license_name)}</a></figcaption>'
+    )
+
+
+def render_card(card, issue_path, day, image_prefix, *, first):
+    check_fields(card, ("image", "title", "href"), ("text", "photo"))
+    name = string(card, "image")
+    title = escape(string(card, "title"))
+    href = escape(issue_href(string(card, "href"), day))
+    text = string(card, "text", optional=True)
+    if not PNG_NAME.fullmatch(name):
+        raise ValueError(f"Yerel PNG dosya adı geçersiz: {name!r}")
+    width, height = read_png(issue_path / name)
+    src = escape(f"{image_prefix}{name}")
+    loading = "" if first else ' loading="lazy"'
+    credit = photo_credit(card["photo"]) if "photo" in card else ""
+    description = f'<p class="card-text">{escape(text)}</p>' if text else ""
+    return (
+        f'<li><article class="card">\n'
+        f'<h2>{title}</h2>\n'
+        f'{description}\n'
+        f'<figure><a href="{src}" aria-label="{title} görselini aç">'
+        f'<img src="{src}" alt="{title} kartı" width="{width}" height="{height}"{loading}></a>'
+        f'{credit}</figure>\n'
+        f'<div class="card-actions"><a href="{href}" aria-label="{title} · YEVMİYE’de oku">YEVMİYE’de oku</a>'
+        f'<a href="{src}" download aria-label="{title} · PNG indir">PNG indir</a></div>\n'
+        f'</article></li>'
+    )
+
+
+def load_issue(manifest, available_dates):
+    day = manifest.parent.name
+    if date.fromisoformat(day).isoformat() != day or day not in available_dates:
+        raise ValueError(f"{day} için YEVMİYE sayısı bulunamadı.")
+    if manifest.is_symlink() or manifest.parent.is_symlink():
+        raise ValueError("Kart listesi ve sayı dizini yerel dosyalar olmalı.")
+    issue = load_json(manifest)
+    check_fields(issue, ("date", "title", "cards"))
+    if issue["date"] != day:
+        raise ValueError("Kart listesinin tarihi dizin adıyla örtüşmüyor.")
+    string(issue, "title")
+    if not isinstance(issue["cards"], list) or not issue["cards"]:
+        raise ValueError("Kart listesi boş.")
+    images = []
+    for card in issue["cards"]:
+        check_fields(card, ("image", "title", "href"), ("text", "photo"))
+        images.append(string(card, "image"))
+    if len(set(images)) != len(images):
+        raise ValueError("Kart görselleri benzersiz olmalı.")
+    cover_href = f"https://yevmiye.org/#yevmiye-{day}"
+    if string(issue["cards"][0], "href") != cover_href:
+        raise ValueError("İlk yaprak sayı açılışına bağlanmalı.")
+    for card in issue["cards"][1:]:
+        if string(card, "href") == cover_href:
+            raise ValueError("Haber kartı sayı içinde bir haber hedefine bağlanmalı.")
+    return issue
+
+
+def page(title, body, *, subpage=False, current=""):
+    mobil = "../" if subpage else "./"
+    site = "../../" if subpage else "../"
+    latest_current = ' aria-current="page"' if current == "latest" else ""
+    archive_current = ' aria-current="page"' if current == "archive" else ""
+    return f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{escape(title)} · YEVMİYE Mobil</title>
+  <link rel="stylesheet" href="{site}css/mobil.css">
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <a class="wordmark" href="{mobil}" aria-label="YEVMİYE Mobil">
+        <span class="wordmark-top">Rehber Gündemi</span>
+        <span class="wordmark-main">YEVM<span>İ</span>YE</span>
+        <span class="edition">Mobil</span>
+      </a>
+      <nav aria-label="Mobil gezinme">
+        <a href="{site}">YEVMİYE’ye dön</a>
+        <a href="{mobil}"{latest_current}>Son sayı</a>
+        <a href="{mobil}arsiv/"{archive_current}>Mobil arşiv</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+{body}
+  </main>
+</body>
+</html>
+"""
+
+
+def gallery(issue, directory, *, latest=False):
+    day, title = issue["date"], string(issue, "title")
+    cards = "\n".join(
+        render_card(card, directory, day, f"{day}/" if latest else "", first=index == 0)
+        for index, card in enumerate(issue["cards"])
+    )
+    permalink = (
+        f'\n      <a href="{day}/">Bu sayının kalıcı bağlantısı</a>' if latest else ""
+    )
+    body = f"""    <header class="gallery-head">
+      <h1><time datetime="{day}">{escape(title)}</time></h1>{permalink}
+    </header>
+    <ol class="cards">
+{cards}
+    </ol>"""
+    return page(title, body, subpage=not latest, current="latest" if latest else "")
+
+
+def archive(issues):
+    items = "\n".join(
+        f'      <li><a href="../{issue["date"]}/"><time datetime="{issue["date"]}">'
+        f'{escape(string(issue, "title"))}</time></a></li>'
+        for issue in issues
+    )
+    body = f"""    <h1>Mobil arşiv</h1>
+    <ol class="archive">
+{items}
+    </ol>"""
+    return page("Mobil arşiv", body, subpage=True, current="archive")
+
+
+def write_page(path, markup):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.is_file() and path.read_text(encoding="utf-8") == markup:
+        return
+    with NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as temporary:
+        temp_path = Path(temporary.name)
+        try:
+            temporary.write(markup)
+            temporary.close()
+            temp_path.replace(path)
+        finally:
+            temp_path.unlink(missing_ok=True)
+
+
+def build(docs):
+    mobil = docs / "mobil"
+    index = load_json(docs / "yevmiye" / "liste.json")
+    if index.get("taslak") is not False:
+        raise ValueError("Mobil paket için yayıma hazır sayı listesi gerekli.")
+    available_dates = {entry["tarih"] for entry in index["gunler"] if entry.get("birlesik")}
+    manifests = sorted(mobil.glob("*/kartlar.json"), reverse=True)
+    if not manifests:
+        raise ValueError(f"{mobil} altında kart listesi bulunamadı.")
+    issues, pages = [], []
+    for manifest in manifests:
+        try:
+            issue = load_issue(manifest, available_dates)
+            pages.append((manifest.parent / "index.html", gallery(issue, manifest.parent)))
+            issues.append(issue)
+        except (OSError, ValueError) as error:
+            raise ValueError(f"{manifest}: {error}") from error
+    pages.append((mobil / "arsiv" / "index.html", archive(issues)))
+    pages.append((mobil / "index.html", gallery(issues[0], manifests[0].parent, latest=True)))
+    for path, markup in pages:
+        write_page(path, markup)
+    return len(issues)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--docs", type=Path, default=Path(__file__).resolve().parents[1] / "docs")
+    args = parser.parse_args()
+    try:
+        count = build(args.docs)
+    except (KeyError, TypeError, OSError, ValueError) as error:
+        parser.exit(1, f"Mobil arşiv oluşturulamadı: {error}\n")
+    print(f"{count} Mobil sayı ve arşiv oluşturuldu.")

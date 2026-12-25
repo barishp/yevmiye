@@ -307,7 +307,11 @@
   function jump(id) {
     if (!id) return;
     var el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    if (el) {
+      var fold = el.closest(".yv-nostalji-devam");
+      if (fold) fold.open = true;
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
   }
   function unifiedMode(on) {
     document.querySelectorAll(".secnav button").forEach(function(b) {
@@ -327,7 +331,9 @@
     if (!data) return;
     routeVersion++;archiveRun++;
     var h = (location.hash || "").slice(1), parts=h.split("~");
-    if(parts.length===2 && /^(yevmiye|haftalik|sayi)-\d{4}-\d{2}-\d{2}$/.test(parts[0]) && /^(arsiv-(gundem|nostaljik|haber)-\d+|hf-i-\d+|gunun-(sahasi|gundemi|nostaljigi)|nostaljik-baslik)$/.test(parts[1])){
+    var archiveTarget = /^(arsiv-(gundem|nostaljik|haber)-\d+|hf-i-\d+|gunun-(sahasi|gundemi|nostaljigi)|nostaljik-baslik)$/;
+    var mobileTarget = /^(yv-baslik-\d+|yv-saha-ayrinti-\d+|haber-karti-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
+    if(parts.length===2 && /^(yevmiye|haftalik|sayi)-\d{4}-\d{2}-\d{2}$/.test(parts[0]) && (archiveTarget.test(parts[1]) || (parts[0].startsWith("yevmiye-") && mobileTarget.test(parts[1])))){
       h=parts[0];scrollTarget=parts[1];
     }
     var selected=yv.data && yv.data.gunler.find(function(g){return h==="yevmiye-"+g.tarih;});
@@ -395,7 +401,13 @@
       });groups.appendChild(block);
     }
     var all=function(q){return Array.from(article.querySelectorAll(q));};
-    group("GÜNCEL",all(".yv-inanc h4").concat(saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item h4")) : [], all("#tema-baslik, .yv-detay > .yv-items .yv-item h4")));
+    var fieldCards = saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item")) : [];
+    fieldCards.forEach(function(card,index){
+      var detail = card.querySelector(".yv-detay > p");
+      if(detail && !detail.id){detail.id="yv-saha-ayrinti-"+(index+1);detail.classList.add("yv-icindekiler-hedef");}
+    });
+    var fieldHeadings=fieldCards.map(function(card){return card.querySelector("h4");}).filter(Boolean);
+    group("GÜNCEL",all(".yv-inanc h4").concat(fieldHeadings, all("#tema-baslik, .yv-detay > .yv-items .yv-item h4")));
     group("GÜNDEM",all("#gunun-gundemi .birlesik-kart h3"));
     group("NOSTALJİ",all("#nostaljik-baslik"));
     // Keep both navigation and the faith calendar near the beginning of the issue.
@@ -439,7 +451,7 @@
   }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
-    var list = yv.data.gunler, g = list[0];
+    var list = yv.data.gunler, g = list[0], version = routeVersion;
     for (var i = 0; i < list.length; i++) if (list[i].tarih === tarih) { g = list[i]; break; }
     yvSection.hidden = false;
     getText(g.dosya).then(function (html) {
@@ -486,7 +498,15 @@
       renderYvArch();
       yvSection.classList.toggle("yv-eski", g.tarih !== list[0].tarih);
       setYvOpen(!!g.birlesik || g.tarih !== list[0].tarih);
-      if (scrollTarget) jump(scrollTarget); else if (scrollTo) jump("yevmiye");
+      if (scrollTarget) {
+        // Let the photo observer update the article before measuring the link target.
+        requestAnimationFrame(function () {
+          if (version !== routeVersion) return;
+          var target = document.getElementById(scrollTarget);
+          if (target) target.classList.add("yv-icindekiler-hedef");
+          jump(scrollTarget);
+        });
+      } else if (scrollTo) jump("yevmiye");
     }).catch(function () {
       yvBox.innerHTML = '<p class="error">Yevmiye yüklenemedi.</p>';
     });
