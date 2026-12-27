@@ -67,7 +67,7 @@
 
 ## Yeni görsellerin rengi · 27 Aralık 2026
 
-- 28 Aralık sayısından başlayarak web, Nostalji, Mobil ve paylaşım için yeni editoryal görselleri siyah-beyaz sun. Özgün arşiv belgeleri, gazete kupürleri, sayfaları ve serlevha kesitleri kendi renk ve görünümleriyle kalır. Arşiv fotoğrafı bu istisnaya girmez. Kaynak ve lisansı koru, gerektiğinde renk dönüşümüne izin veren bir görsel seç.
+- 27 Aralık sayısından başlayarak web, Nostalji, Mobil ve paylaşım için yeni editoryal görselleri siyah-beyaz sun. Özgün arşiv belgeleri, gazete kupürleri, sayfaları ve serlevha kesitleri kendi renk ve görünümleriyle kalır. Arşiv fotoğrafı bu istisnaya girmez. Kaynak ve lisansı koru, gerektiğinde renk dönüşümüne izin veren bir görsel seç.
 - Sayının HTML’inde görseli `figure` içinde kullan. Yalnız özgün arşiv belgesinin `figure` etiketine `data-gorsel-turu="arsiv-belgesi"` ekle. Görsel `news-photos.js` üzerinden ekleniyorsa arşiv belgesi girdisinde `kind: "archive-document"` kullan. Web görünümü siyah-beyaz sunumu künyede gösterir.
 - Mobil üretici girdisinde yalnız bu belgelere `photos.*.kind: "archive-document"` ver. Görsel türü girilmezse üretici siyah-beyaz sunar. İndirilen PNG’de fotoğraf alanını, belge renklerini ve kaynak künyesini denetle. Daha önce yayımlanan dosyaları yeniden üretme.
 
