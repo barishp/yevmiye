@@ -64,7 +64,8 @@
       node.setAttribute(attribute, new URL(node.getAttribute(attribute), selectionUrl).href);
     });
 
-    const previousHeading = card.querySelector(".press-copy h2");
+    const copy = card.querySelector(".press-copy");
+    const previousHeading = copy?.querySelector("h2");
     if (previousHeading) {
       const title = make("h4");
       const link = make("a", "", previousHeading.textContent.trim());
@@ -72,9 +73,11 @@
       if (original.id) url.hash = original.id;
       link.href = url.href;
       title.append(link);
-      previousHeading.parentElement.before(title);
+      copy.before(title);
       previousHeading.remove();
     }
+    const visual = card.querySelector(".press-visual");
+    if (copy && visual) copy.after(visual);
     return card;
   }
 
