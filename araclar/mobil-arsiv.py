@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 PNG_NAME = re.compile(r"[a-z0-9][a-z0-9._-]*\.png", re.IGNORECASE)
 ANCHOR = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]*")
 NEWS_VISUALS_FROM = date(2026, 12, 27)
+PUBLISHER_TEMPLATE = Path(__file__).with_name("yayinci-seridi.html").read_text(encoding="utf-8").rstrip()
 
 
 def load_json(path):
@@ -153,6 +154,7 @@ def page(title, body, *, subpage=False, current=""):
     site = "../../" if subpage else "../"
     latest_current = ' aria-current="page"' if current == "latest" else ""
     archive_current = ' aria-current="page"' if current == "archive" else ""
+    publisher = PUBLISHER_TEMPLATE.replace("@site@", site)
     return f"""<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -160,8 +162,10 @@ def page(title, body, *, subpage=False, current=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)} · YEVMİYE Mobil</title>
   <link rel="stylesheet" href="{site}css/mobil.css">
+  <link rel="stylesheet" href="{site}css/yayinci-seridi.css">
 </head>
 <body>
+{publisher}
   <header class="mast">
     <div class="wrap">
       <a class="wordmark" href="{mobil}" aria-label="YEVMİYE Mobil">

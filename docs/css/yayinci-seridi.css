@@ -1,0 +1,54 @@
+.yv-publisher-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-block: 6px;
+  border-bottom: 1px solid #d6cbbb;
+  color: #563c32;
+}
+
+.yv-publisher-home,
+.yv-publisher-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #563c32;
+  text-decoration: none;
+}
+
+.yv-publisher-home {
+  padding: 6px 10px;
+  border: 1px solid #d6cbbb;
+  border-radius: 3px;
+  background: #f5efe1;
+  font: 700 13px/1.2 var(--ui, "Source Sans 3", system-ui, sans-serif);
+}
+
+.yv-publisher-home small {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.yv-akil-logo { display: inline-flex; align-items: center; }
+.yv-akil-logo img { display: block; width: 40px; height: auto; object-fit: contain; }
+
+.yv-publisher-social {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font: 600 11px/1.4 var(--ui, "Source Sans 3", system-ui, sans-serif);
+}
+
+.yv-publisher-social a { padding: 5px 4px; }
+.yv-publisher-social svg { flex: none; }
+.yv-publisher-links a:hover { color: #874333; text-decoration: underline; }
+.yv-publisher-links a:focus-visible { outline: 2px solid #874333; outline-offset: 3px; }
+
+@media (max-width: 600px) {
+  .yv-publisher-links { justify-content: center; gap: 5px; }
+  .yv-publisher-home { justify-content: center; width: 100%; box-sizing: border-box; }
+  .yv-publisher-social { justify-content: center; text-align: center; }
+}
