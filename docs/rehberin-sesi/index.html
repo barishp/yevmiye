@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf8f3">
+<link rel="canonical" href="https://yevmiye.org/rehberin-sesi/">
+<meta name="referrer" content="no-referrer">
+<title>Cemiyet Rehberin Sesi · Android uygulamasını indir</title>
+<meta name="description" content="Turunuzu kaydedin, Türkçe metne dönüştürün ve grubunuza yerel Wi-Fi üzerinden canlı anlatın. Dinleyiciler için uygulama gerekmez.">
+<meta property="og:title" content="Cemiyet Rehberin Sesi">
+<meta property="og:description" content="Tarih Kültür Turizm Rehberler Derneği üyeleri için ücretsiz Android uygulaması ve dinleme rehberi.">
+<meta property="og:image" content="https://yevmiye.org/rehberin-sesi/amblem.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="./amblem.png" type="image/png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./indir.js"></script>
+</head>
+<body>
+<main>
+<div class="intro">
+  <header>
+    <img class="mark" src="./amblem.png" width="1254" height="1254" alt="">
+    <div class="brand">CEMİYET</div>
+    <h1>Rehberin Sesi</h1>
+    <p>Anlatımınızı kaydedin, Türkçe metne dönüştürün ve Wi-Fi üzerinden grubunuza canlı aktarın. Tur sırasında internet gerekmez.</p>
+  </header>
+  <div class="downloads">
+    <a class="primary" id="getApk" href="./Cemiyet-Rehberin-Sesi-1.0.apk" download="Cemiyet-Rehberin-Sesi-1.0.apk">Android için indir</a>
+    <p class="meta">Ücretsiz · Android 11 ve üzeri · 44,4 MB · APK 1.0</p>
+    <p id="ios" hidden>iPhone’da yayın yapamazsınız. Dinleyici olarak katılmak için aşağıdaki iki karekod adımını izleyin.</p>
+    <div class="instructions">
+      <strong>Rehberler için kurulum</strong>
+      <p>İndirme bitince telefonunuzda <b>Dosyalarım → İndirilenler</b> bölümünü açın. <b>Cemiyet-Rehberin-Sesi-1.0.apk</b> dosyasına, ardından <b>Yükle</b>’ye dokunun.</p>
+    </div>
+    <details>
+      <summary>İndirme başlamadıysa</summary>
+      <p>Bağlantıyı Chrome’da açıp tekrar deneyin. ZIP olarak indirirseniz dosyaya dokunup <b>Ayıkla</b>’yı seçin ve içindeki APK’yı açın.</p>
+      <button class="secondary" id="getZip" hidden>ZIP olarak indir</button>
+      <div id="state" role="status" aria-live="polite" hidden>
+        <p id="note"></p>
+        <a id="save" hidden>ZIP dosyasını kaydet</a>
+      </div>
+      <p class="small">Yalnızca bu sayfadaki dosyayı kurun. Telefonun güvenlik korumalarını kapatmayın.</p>
+    </details>
+  </div>
+</div>
+<div class="guide">
+  <section aria-labelledby="join">
+    <h2 id="join">Anlatımı nasıl dinlerim?</h2>
+    <p>Dinleyiciler Android veya iPhone’da uygulama kurmadan tarayıcıdan katılabilir. Kulaklığınızı telefonunuza bağlayın.</p>
+    <ol>
+      <li>Rehberin telefonundaki <strong>1 · Wi-Fi</strong> kodunu kameranızla tarayın. “İnternet yok” uyarısı çıkarsa <strong>Bağlı kal</strong>’ı seçin.</li>
+      <li><strong>2 · Dinle</strong> kodunu tarayın. Açılan sayfada <strong>Dinle</strong>’ye dokunun ve ekranı açık tutun. iPhone’da Safari’yi kullanın.</li>
+    </ol>
+    <details>
+      <summary>Rehber olarak yayını nasıl başlatırım?</summary>
+      <p>Mobil veriyi ve Mobil Erişim Noktası’nı kapatın. Uygulamada <b>Kaydet ve canlı paylaş</b>’a dokunun. Önce Wi-Fi kodunu grubunuza gösterin. Ardından <b>Dinleme kodunu göster</b>’i seçin.</p>
+      <p>Tur sonunda <b>Bitir</b>’e dokunun. Kayıtlarınız telefonunuzda kalır. Katılımcı kapasitesi Wi-Fi ağına bağlıdır. Turdan önce grubunuzla prova yapın.</p>
+    </details>
+    <details>
+      <summary>Ekranları inceleyin</summary>
+      <div class="shots">
+        <a href="./rehber.png">Rehber<img src="./rehber.png" alt="Kayıt ve canlı paylaşım ekranı" width="390" height="814"></a>
+        <a href="./dinleyici.png">Dinleyici<img src="./dinleyici.png" alt="Dinleyicinin tarayıcı ekranı" width="390" height="844"></a>
+      </div>
+    </details>
+  </section>
+  <footer>
+    <img src="./dernek.png" width="286" height="282" alt="Dernek amblemi">
+    <p><strong>Tarih Kültür Turizm Rehberler Derneği</strong> üyelerine özel olarak hazırlanmıştır.</p>
+  </footer>
+  <button id="share" class="link" hidden>Bağlantıyı kopyala</button>
+  <span role="status" id="copyStatus"></span>
+  <a class="back" href="../">Rehber Gündemi Yevmiye</a>
+</div>
+</main>
+</body>
+</html>

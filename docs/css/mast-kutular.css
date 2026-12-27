@@ -190,3 +190,38 @@
 @media print {
   .mast-nameplate .mast-utility { visibility: hidden; }
 }
+
+/* Cemiyet — yayın ve dinleme rehberi */
+.mast-nameplate .mast-tools:has(.cemiyet-indir) {
+  grid-template-rows: auto auto;
+}
+.mast-nameplate .mast-tools:has(.cemiyet-indir) > .mast-panel > summary {
+  min-height: 52px;
+  padding-block: 6px;
+  gap: 3px;
+}
+.mast-nameplate .mast-tools > .cemiyet-indir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  grid-area: 2 / 1 / auto / -1;
+  gap: 7px;
+  padding: 6px 7px;
+  min-height: 50px;
+  text-decoration: none;
+  border-top: 1px solid #d7c7b3;
+  color: #282725;
+  font: 600 14px/1.1 var(--ui);
+  text-align: left;
+}
+.mast-nameplate .cemiyet-indir img { width: 34px; height: 34px; object-fit: contain; }
+.mast-nameplate .cemiyet-indir b { display: block; font: 400 clamp(15px, 1.4vw, 19px)/1.15 var(--manset); }
+.mast-nameplate .cemiyet-indir small { display: block; margin-top: 2px; font-size: 11px; line-height: 1.2; color: #874333; }
+.mast-nameplate .cemiyet-indir span[aria-hidden] { color: #874333; font-size: 18px; }
+.mast-nameplate .cemiyet-indir:hover { background: #fffdf6; }
+.mast-nameplate .cemiyet-indir:focus-visible { outline: 2px solid #874333; outline-offset: -3px; }
+@media (max-width: 460px) {
+  .mast-nameplate .mast-tools > .cemiyet-indir { padding-inline: 4px; gap: 5px; }
+  .mast-nameplate .cemiyet-indir img { width: 30px; height: 30px; }
+  .mast-nameplate .cemiyet-indir span[aria-hidden] { display: none; }
+}
