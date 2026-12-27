@@ -56,3 +56,10 @@ footer img{width:clamp(4.6rem,21vw,5.8rem);flex:none}
 .primary:hover,.secondary:hover{color:#fff;background:var(--deep)}
 .back{display:block;width:fit-content;margin:.75rem auto 0;color:var(--muted);text-align:center;font-size:.9rem}
 #state{margin-top:.75rem}#state p{margin:0}
+
+.org{display:flex;justify-content:center;align-items:center;margin:0 auto 1.1rem;gap:.75rem;text-align:left;text-decoration:none;font-size:1rem;line-height:1.27;font-weight:650;color:#303845}
+.org img{width:3rem;height:auto}
+.org:hover span,.org:focus-visible span{text-decoration:underline}
+footer p{max-width:23rem;text-align:center}
+.back{font-weight:700;color:var(--red);font-size:1rem}
+@media(max-width:859px){.mark{width:clamp(6.25rem,27vw,8.5rem)}}
