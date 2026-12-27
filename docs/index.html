@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="css/atlas-yevmiye.css">
   <link rel="stylesheet" href="css/yayinci-seridi.css">
   <link rel="stylesheet" href="css/onsayfa.css?v=20261227-kisa-haber">
+  <link rel="stylesheet" href="css/mast-kutular.css">
   <style>
     .secnav .secnav-link{flex:none;align-self:stretch;display:inline-flex;align-items:center;padding:6px 10px;border:1px solid transparent;color:#252a29;text-decoration:none;font:600 13px/1.3 var(--ui,system-ui,sans-serif)}
     .secnav .secnav-link:hover{background:#e7dec9}
@@ -31,7 +32,12 @@
     </div>
   </nav>
 
-  <div class="wrap mast-in">
+  <div class="wrap mast-in mast-nameplate">
+    <div class="mast-ear mast-edition">
+      <div class="mast-edition-active"><span class="mast-edition-label">Sayı tarihi</span><span id="issue-date"></span></div>
+      <a class="mast-ear-current" href="./">Güncel sayıyı aç <span aria-hidden="true">→</span></a>
+      <span class="weekly">Her akşam 19.00 · Ertesi günün sayısı</span>
+    </div>
     <div class="mast-brand">
       <div class="mast-heading">
         <p class="wordmark"><span class="wm-l1">Rehber <span>Gündemi</span></span><span class="sr-only"> </span><span class="wm-l2" aria-hidden="true"><i>Y</i><i>E</i><i>V</i><i>M</i><i class="r">İ</i><i>Y</i><i>E</i></span><span class="sr-only">Yevmiye</span></p>
@@ -39,50 +45,50 @@
       </div>
     </div>
 
-  </div>
-  <div class="datebar"><div class="wrap"><p class="mast-sub datebar-sub">Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lala tarafından hazırlanan mesleki yayın</p><div class="mast-publication-date"><span id="issue-date">13 Kasım 2026, Cuma</span><span class="weekly">Her akşam 19.00 · Ertesi günün sayısı</span></div><div class="mast-calendars" id="mast-calendars" hidden></div></div></div>
-  <nav class="wrap paper-promo" id="paper-promo" aria-label="Bu sayıdan seçmeler" hidden></nav>
-  <div class="wrap mast-utility">
-    <div class="mast-tools">
-      <details class="lala-ask mast-panel" aria-labelledby="lala-heading">
-        <summary id="lala-heading"><img src="img/lala-katibi-kavuk.png" width="30" height="26" alt=""> <span>Lala’ya Sor</span></summary>
-        <div class="mast-panel-content">
-          <p>Mesleğinizle ilgili ne öğrenmek istersiniz?</p>
-          <form id="lala-form" role="search">
-            <label class="sr-only" for="lala-query">Sorunuz</label>
-            <div class="lala-input"><input id="lala-query" type="search" placeholder="Örn. 2027 rehber taban ücreti" required maxlength="180"><button type="submit">Sor</button></div>
-          </form>
-          <p class="lala-note">Tüm dönemler · Yevmiye, arşiv ve özgün kaynaklar.</p>
-          <div class="lala-examples" aria-label="Örnek sorular"><button type="button" data-lala="Çalışma kartı">Çalışma kartı</button><button type="button" data-lala="Müze ziyaret koşulları">Müzeler</button><button type="button" data-lala="Ayasofya">Ayasofya</button></div>
-          <label class="lala-scope"><span>Arama kapsamı</span><select id="lala-scope"><option value="all">Tüm zamanlar ve kaynaklar</option><option value="source">Özgün kurum ve yayın kaynakları</option><option value="issue">Yevmiye ve eski arşiv</option></select></label>
-          <div id="lala-results" class="lala-results" aria-live="polite" hidden></div>
-        </div>
-      </details>
-      <details class="sesli-dinle mast-panel" id="sesli-dinle" aria-labelledby="ses-baslik">
-        <summary id="ses-baslik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg> <span>Lala’dan Dinle</span></summary>
-        <div class="mast-panel-content">
-          <div class="ses-kontroller">
-            <button id="ses-baslat" type="button" class="ses-play"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false" width="16" height="16"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg> Sesli dinle</button>
-            <button id="ses-duraklat" type="button" disabled>Duraklat</button>
-            <button id="ses-durdur" type="button" disabled>Durdur</button>
+    <div class="mast-ear mast-utility">
+      <div class="mast-tools">
+        <details name="mast-lala-tools" class="lala-ask mast-panel" aria-labelledby="lala-heading">
+          <summary id="lala-heading"><img src="img/lala-katibi-kavuk.png" width="30" height="26" alt=""> <span>Lala’ya Sor</span></summary>
+          <div class="mast-panel-content">
+            <p>Mesleğinizle ilgili ne öğrenmek istersiniz?</p>
+            <form id="lala-form" role="search">
+              <label class="sr-only" for="lala-query">Sorunuz</label>
+              <div class="lala-input"><input id="lala-query" type="search" placeholder="Örn. 2027 rehber taban ücreti" required maxlength="180"><button type="submit">Sor</button></div>
+            </form>
+            <p class="lala-note">Tüm dönemler · Yevmiye, arşiv ve özgün kaynaklar.</p>
+            <div class="lala-examples" aria-label="Örnek sorular"><button type="button" data-lala="Çalışma kartı">Çalışma kartı</button><button type="button" data-lala="Müze ziyaret koşulları">Müzeler</button><button type="button" data-lala="Ayasofya">Ayasofya</button></div>
+            <label class="lala-scope"><span>Arama kapsamı</span><select id="lala-scope"><option value="all">Tüm zamanlar ve kaynaklar</option><option value="source">Özgün kurum ve yayın kaynakları</option><option value="issue">Yevmiye ve eski arşiv</option></select></label>
+            <div id="lala-results" class="lala-results" aria-live="polite" hidden></div>
           </div>
-          <div class="ses-atlama"><button id="ses-onceki" type="button" disabled>Önceki bölüm</button><button id="ses-sonraki" type="button" disabled>Sonraki bölüm</button></div>
-          <progress id="ses-ilerleme" max="100" value="0" aria-label="Okuma ilerlemesi"></progress>
-          <p id="ses-durum" class="ses-durum" role="status" aria-live="polite">Erkek anlatıcı kaydı kontrol ediliyor…</p>
-          <a id="ses-mp3-link" class="ses-mp3-link" hidden target="_blank" rel="noopener">Erkek anlatıcı · Tam ses kaydını aç (MP3)</a>
-          <details class="ses-ayar-panel"><summary>Ses, hız ve bölüm ayarları</summary>
-            <div class="ses-ayarlar">
-              <label for="ses-secim">Bölüm<select id="ses-secim"><option value="all">Tüm sayı</option><option value="saha">GÜNCEL</option><option value="gundem">GÜNDEM</option><option value="nostaljik">NOSTALJİ</option><option value="tema">Günün teması</option></select></label>
-              <label for="ses-hiz">Okuma hızı<select id="ses-hiz"><option value="0.85">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option><option value="1.3">Çok hızlı</option></select></label>
+        </details>
+        <details name="mast-lala-tools" class="sesli-dinle mast-panel" id="sesli-dinle" aria-labelledby="ses-baslik">
+          <summary id="ses-baslik"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg> <span>Lala’dan Dinle</span></summary>
+          <div class="mast-panel-content">
+            <div class="ses-kontroller">
+              <button id="ses-baslat" type="button" class="ses-play"><svg viewBox="0 0 18 18" aria-hidden="true" focusable="false" width="16" height="16"><path d="M5 3l10 6-10 6z" fill="currentColor"/></svg> Sesli dinle</button>
+              <button id="ses-duraklat" type="button" disabled>Duraklat</button>
+              <button id="ses-durdur" type="button" disabled>Durdur</button>
             </div>
-            <label class="ses-voice" for="ses-voice">Türkçe ses<select id="ses-voice"><option value="">Cihaz sesi seç (isteğe bağlı)</option></select></label>
-            <p class="ses-aciklama ses-not">Hazır erkek anlatıcı kaydı kullanılır. Kayıt yoksa farklı bir ses kendiliğinden devreye girmez.</p>
-            <p id="ses-kayit-attribution" class="ses-aciklama ses-not" hidden></p>
-          </details>
-        </div>
-      </details>
+            <div class="ses-atlama"><button id="ses-onceki" type="button" disabled>Önceki bölüm</button><button id="ses-sonraki" type="button" disabled>Sonraki bölüm</button></div>
+            <progress id="ses-ilerleme" max="100" value="0" aria-label="Okuma ilerlemesi"></progress>
+            <p id="ses-durum" class="ses-durum" role="status" aria-live="polite">Erkek anlatıcı kaydı kontrol ediliyor…</p>
+            <a id="ses-mp3-link" class="ses-mp3-link" hidden target="_blank" rel="noopener">Erkek anlatıcı · Tam ses kaydını aç (MP3)</a>
+            <details class="ses-ayar-panel"><summary>Ses, hız ve bölüm ayarları</summary>
+              <div class="ses-ayarlar">
+                <label for="ses-secim">Bölüm<select id="ses-secim"><option value="all">Tüm sayı</option><option value="saha">GÜNCEL</option><option value="gundem">GÜNDEM</option><option value="nostaljik">NOSTALJİ</option><option value="tema">Günün teması</option></select></label>
+                <label for="ses-hiz">Okuma hızı<select id="ses-hiz"><option value="0.85">Yavaş</option><option value="1" selected>Normal</option><option value="1.15">Hızlı</option><option value="1.3">Çok hızlı</option></select></label>
+              </div>
+              <label class="ses-voice" for="ses-voice">Türkçe ses<select id="ses-voice"><option value="">Cihaz sesi seç (isteğe bağlı)</option></select></label>
+              <p class="ses-aciklama ses-not">Hazır erkek anlatıcı kaydı kullanılır. Kayıt yoksa farklı bir ses kendiliğinden devreye girmez.</p>
+              <p id="ses-kayit-attribution" class="ses-aciklama ses-not" hidden></p>
+            </details>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
+  <div class="datebar"><div class="wrap"><p class="mast-sub datebar-sub">Profesyonel rehberler için Türkiye’de ve dünyada rehberlikteki gelişmeleri kapsayan İstanbul merkezli, kaynaklı, yapay zekâ aracı Lala tarafından hazırlanan mesleki yayın</p><div class="mast-calendars" id="mast-calendars" hidden></div></div></div>
+  <nav class="wrap paper-promo" id="paper-promo" aria-label="Bu sayıdan seçmeler" hidden></nav>
 </header>
 <div class="draft-banner" id="draft-banner" hidden><div class="wrap">Taslak · onay bekliyor, yayımlanmadı</div></div>
 

@@ -1,0 +1,179 @@
+.mast .mast-in.mast-nameplate {
+  display: grid;
+  grid-template-columns: minmax(175px, 1fr) minmax(0, 2.15fr) minmax(205px, 1fr);
+  gap: clamp(12px, 2vw, 28px);
+  align-items: center;
+  padding-block: 13px 10px;
+}
+
+.mast-nameplate .mast-brand {
+  width: 100%;
+  grid-column: 2;
+}
+
+.mast-nameplate .mast-ear {
+  min-width: 0;
+  min-height: 88px;
+  border: 1px solid #baa58f;
+  border-block-start: 2px solid #874333;
+  background: #f6efe0;
+}
+
+.mast-edition {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  padding: 9px 13px;
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--ui);
+  color: #282725;
+}
+
+.mast-edition-label {
+  color: #874333;
+  display: block;
+  margin-bottom: 4px;
+  font: 750 11px/1.2 var(--ui);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.mast-edition-active { display: none; }
+.mast:has(#mast-calendars:not([hidden])) .mast-edition-active {
+  display: block;
+  font: 400 clamp(16px, 1.72vw, 23px)/1.14 var(--manset);
+}
+
+.mast-ear-current {
+  color: #282725;
+  font: 400 clamp(16px, 1.72vw, 23px)/1.2 var(--manset);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.mast:has(#mast-calendars:not([hidden])) .mast-ear-current { display: none; }
+
+.mast-edition .weekly {
+  color: #64574c;
+  font-size: 12px;
+  line-height: 1.28;
+}
+
+.mast-nameplate .mast-utility {
+  display: grid;
+  align-content: stretch;
+  position: relative;
+  grid-column: 3;
+}
+
+.mast-nameplate .mast-tools {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  align-self: stretch;
+  width: 100%;
+  gap: 0;
+  margin: 0;
+}
+
+.mast-nameplate .mast-tools > .mast-panel {
+  position: static;
+  background: transparent;
+  border: 0;
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.mast-nameplate .mast-tools > .mast-panel + .mast-panel {
+  border-inline-start: 1px solid #d7c7b3;
+}
+
+.mast-nameplate .mast-tools > .mast-panel > summary {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 86px;
+  padding: 9px 4px;
+  font: 700 clamp(11px, 1.1vw, 14px)/1.15 var(--ui);
+  text-align: center;
+}
+
+.mast-nameplate .mast-tools > .mast-panel > summary > :is(img,svg) {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.mast-nameplate .mast-tools > .mast-panel > summary::after {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  margin: 0;
+}
+
+.mast-ear-current:focus-visible,
+.mast-nameplate .mast-tools > .mast-panel > summary:focus-visible {
+  outline: 2px solid #874333;
+  outline-offset: -2px;
+}
+
+.mast-nameplate .mast-panel > .mast-panel-content {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  z-index: 15;
+  width: min(440px, calc(100vw - 30px));
+  max-height: min(510px, 61vh);
+  overflow: auto;
+  background: #fffdf6;
+  border: 1px solid #a45d48;
+  box-shadow: 0 6px 19px #35261130;
+}
+
+.mast .datebar .mast-calendars .yv-leaf {
+  display: block;
+  padding: 6px 2px;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid #d3c3ae;
+}
+
+.mast .datebar .mast-calendars .yv-leaf > :is(.yv-label,.yv-day,.yv-when) { display: none; }
+
+.mast .datebar .mast-calendars .yv-cal {
+  gap: 0;
+  padding: 0;
+  border: 0;
+}
+
+.mast .datebar .mast-calendars .yv-cal > div { padding-inline: clamp(5px, 1vw, 12px); }
+
+.mast .datebar .mast-calendars .yv-cal > div + div {
+  border-inline-start: 1px solid #d7c7b3;
+}
+
+@media (max-width: 820px) {
+  .mast .mast-in.mast-nameplate {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    column-gap: 8px;
+    row-gap: 9px;
+  }
+
+  .mast-nameplate .mast-brand { grid-area: 1 / 1 / auto / -1; }
+  .mast-nameplate .mast-edition { grid-area: 2 / 1; }
+  .mast-nameplate .mast-utility { grid-area: 2 / 2; }
+  .mast-nameplate .mast-ear { min-height: 72px; align-self: stretch; }
+  .mast-nameplate .mast-tools > .mast-panel > summary { min-height: 70px; }
+  .mast-edition .weekly { font-size: 10px; }
+}
+
+@media (max-width: 375px) {
+  .mast-edition { padding-inline: 7px; }
+  .mast-nameplate .mast-tools > .mast-panel > summary { padding-inline: 4px; }
+}
+
+@media print {
+  .mast-nameplate .mast-utility { visibility: hidden; }
+}
