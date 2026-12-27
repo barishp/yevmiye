@@ -71,6 +71,11 @@
 - Sayının HTML’inde görseli `figure` içinde kullan. Yalnız özgün arşiv belgesinin `figure` etiketine `data-gorsel-turu="arsiv-belgesi"` ekle. Görsel `news-photos.js` üzerinden ekleniyorsa arşiv belgesi girdisinde `kind: "archive-document"` kullan. Web görünümü siyah-beyaz sunumu künyede gösterir.
 - Mobil üretici girdisinde yalnız bu belgelere `photos.*.kind: "archive-document"` ver. Görsel türü girilmezse üretici siyah-beyaz sunar. İndirilen PNG’de fotoğraf alanını, belge renklerini ve kaynak künyesini denetle. Daha önce yayımlanan dosyaları yeniden üretme.
 
+## Gazete ön sayfası · 27 Aralık 2026
+
+- Site, son sayının üst tanıtım bandını ve Kısa haber dizinini otomatik oluşturur. Aynı tarihli Mobil listesinde ilgili haberin özeti bulunuyorsa onu kullanır. Mobil liste gecikirse onaylı günlük HTML’deki başlık ve özetle devam eder. Gazete Arşivi tanıtımı yayımdaki arşivden gelir. Günlük HTML’e ikinci bir liste yazma.
+- Canlı kontrolde üst bandın ve kısa dizinin o sayının gerçek hedeflerine ulaştığını, geniş ekranda ana manşetin fotoğrafına alan açıldığını ve telefonda yatay taşma olmadığını denetle.
+
 ## Mobil kart paketi
 
 - Her günlük sayı için onaylı girişten ilk manşetin hemen öncesine kadar tek ilk yaprak, ardından her paylaşılabilir haber için ayrı 1080×1350 PNG hazırla. İlk yaprak sayının açılışını, takvimini, gökyüzü bilgilerini ve İçindekiler'i izler.

@@ -582,7 +582,7 @@
       setYvOpen(!!g.birlesik || g.tarih !== list[0].tarih);
       if (frontPage && g.birlesik && g === list[0] && !location.hash) {
         requestAnimationFrame(function () {
-          if (version === routeVersion && !location.hash) frontPage.show(yvBox);
+          if (version === routeVersion && !location.hash) frontPage.show(yvBox, jump);
         });
       }
       if (scrollTarget) {

@@ -17,7 +17,11 @@ Bu bölüm 24 Aralık'ta Barış ile şekillenen geçerli kararların birleşik 
 
 ### Gazete Arşivi · 27 Aralık 2026
 
-Ana menüdeki **Gazete Arşivi**, İstanbul’da basılmış tarihî gazetelerin özgün sayfalarına açılır. 1 Kasım 1831–22 Mayıs 1950 sınırı, hedef gün çevresindeki tarama aralığı ve rehberlik haberi önceliği için [Gazete Arşivi yayın talimatını](gorevler/gazete-arsivi.md) uygula.
+Ana sayfanın sonundaki **Gazete Arşivi**, İstanbul’da basılmış tarihî gazetelerin özgün sayfalarına açılır. 1 Kasım 1831–22 Mayıs 1950 sınırı, hedef gün çevresindeki tarama aralığı ve rehberlik haberi önceliği için [Gazete Arşivi yayın talimatını](gorevler/gazete-arsivi.md) uygula.
+
+### Gazete ön sayfası · 27 Aralık 2026
+
+- Üst tanıtım bandında İstanbul’dan bir haber, sayının Nostalji yazısı ve Gazete Arşivi’nden bir kupür görünür. İlk yapraktan sonraki Kısa haber dizini, en çok beş saha veya inanç haberini birer cümleyle ilgili yazısına bağlar. Sayının tek ana manşeti ve büyük fotoğrafı daha ferah sütunlarda öne çıkar. Dizini sayı metnine veya sesli nüshaya ayrıca ekleme.
 
 ### Hikâye ve araştırma
 - Esas hikâyedir, yıldönümü yalnızca başlangıç noktasıdır. Rehberin bir mekânda ziyaretçisine anlatabileceği, başlık, tur konusu, bağımsız yazı ya da makale olabilecek malzemeyi ara. Kitap, makale, tez, eski gazete, mektup, arşiv fişi, hatırat ve kurum koleksiyonlarından somut ayrıntılar bul; bağlam içinde olgu, olay, mekân, insan ve 5N1K. Kaynağın kendisini, mümkünse sayfayı göster; gerçek alıntı, yorum ve çıkarım ayrımı; AI derlemeleri kaynak değildir. Tarihi günle örtüşmeyen iyi hikâyeyi eleme. Rehbere konuşma, tartışma veya yerinde gözlem konusu sun.
