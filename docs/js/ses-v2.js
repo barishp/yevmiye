@@ -215,7 +215,17 @@
         flush();
         if (paragraphs.length) sections.push({ label: label, kind: kind, blocks: paragraphs });
       }
-      Array.from(body.children).forEach(function (node) {
+      var readingOrder = Array.from(body.children);
+      // On the newspaper homepage the headline is printed earlier than it is read.
+      var agenda = body.querySelector(":scope > [data-paper-lead]");
+      if (agenda) {
+        readingOrder.splice(readingOrder.indexOf(agenda), 1);
+        var nextSection = readingOrder.findIndex(function (node) {
+          return node.matches("#gunun-nostaljigi, #gunun-temasi, .yv-not");
+        });
+        readingOrder.splice(nextSection < 0 ? readingOrder.length : nextSection, 0, agenda);
+      }
+      readingOrder.forEach(function (node) {
         if (node.matches("header, nav, .yv-credit, .yv-icindekiler")) return;
         if (node.matches(".yv-intro, .yv-sky")) {
           if (node.matches(".yv-sky")) front.push({ text: "Takvim ve gökyüzü.", heading: true });

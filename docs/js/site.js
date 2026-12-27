@@ -17,6 +17,7 @@
   var data = null, current = null, cache = {}, routeVersion = 0;
   var yvSection = document.getElementById("yevmiye");
   var yvBox = document.getElementById("yv-box");
+  var frontPage = window.YevmiyeOnSayfa;
   var yvToggle = document.getElementById("yv-toggle");
   var yvList = document.getElementById("yv-list");
   var yvArch = document.getElementById("yv-arch");
@@ -68,15 +69,26 @@
   var archiveMode="all", archiveEntries={}, archiveRun=0, archiveLoading=false;
   function archiveHeadings(root, kind) {
     var selector = kind==="gundem" ? "#gunun-gundemi .birlesik-kart h3" :
-      kind==="nostaljik" ? "#gunun-nostaljigi h2, #gunun-nostaljigi h3" :
+      kind==="nostaljik" ? "#gunun-nostaljigi h2, #gunun-nostaljigi h3, .yv-item:has(.yv-nostalji-devam) h4" :
       kind==="weekly-gundem" ? "#s-manset h1, #s-turkiye h3, #s-dunya h3, #s-kuresel h3, #s-dijital h3" : ".hf-sec .hf-item h5";
     return Array.from(root.querySelectorAll(selector));
+  }
+  function nostalgiaStory(node) {
+    return node.closest(".hf-item, .yv-item, .birlesik-kart, #gunun-nostaljigi");
+  }
+  function archiveTarget(node, kind) {
+    if (kind === "weekly-nostaljik" || (kind === "nostaljik" && node.matches("h4"))) return nostalgiaStory(node);
+    return node;
   }
   function assignArchiveTargets(root,kind) {
     var prefix=kind==="weekly-gundem"?"haber":kind;
     return archiveHeadings(root,kind).map(function(node,i){
       if(kind==="weekly-nostaljik") return node.closest(".hf-item");
-      var id="arsiv-"+prefix+"-"+(i+1);node.id=node.id||id;node.classList.add("yv-icindekiler-hedef");return node;
+      var target = archiveTarget(node, kind);
+      var id="arsiv-"+prefix+"-"+(i+1);
+      target.id=target.id||id;
+      target.classList.add("yv-icindekiler-hedef");
+      return target;
     });
   }
   function indexIssue(g,kind){
@@ -86,13 +98,63 @@
       var route=kind==="weekly-gundem"?"sayi-":kind==="weekly-nostaljik"?"haftalik-":"yevmiye-";
       var base="#"+route+g.tarih;
       var links=heads.map(function(node,i){
-        var id=kind==="weekly-nostaljik"?(node.closest(".hf-item").id||"hf-i-"+(i+1)):
-          (node.id||"arsiv-"+(kind==="weekly-gundem"?"haber":kind)+"-"+(i+1));
-        return {title:node.textContent.trim(),href:base+"~"+id};
+        var target=archiveTarget(node,kind);
+        var id=target.id||(kind==="weekly-nostaljik"?"hf-i-":"arsiv-"+(kind==="weekly-gundem"?"haber":kind)+"-")+(i+1);
+        var link={title:node.textContent.trim(),href:base+"~"+id};
+        if (kind==="nostaljik" || kind==="weekly-nostaljik") {
+          var story=nostalgiaStory(node);
+          link.excerpt=nostalgiaExcerpt(story);
+          link.photo=story?.querySelector("figure:has(img):has(figcaption)")||null;
+        }
+        return link;
       });
       if(!links.length)links=[{title:g.konu||g.manset||g.baslik,href:base}];
       return {date:g.tarih,label:g.baslik,weekly:kind.indexOf("weekly-")===0,links:links};
     }).catch(function(){return {date:g.tarih,label:g.baslik,weekly:kind.indexOf("weekly-")===0,links:[{title:"Başlıklar yüklenemedi · Sayıyı aç",href:"#"+(kind==="weekly-gundem"?"sayi-":kind==="weekly-nostaljik"?"haftalik-":"yevmiye-")+g.tarih}]};});
+  }
+  function nostalgiaExcerpt(story) {
+    var paragraph=story?.querySelector("p:not(.birlesik-etiket, .yv-not, figcaption p)");
+    if (!paragraph) return "";
+    var copy=paragraph.cloneNode(true);
+    copy.querySelectorAll("a.src, .n").forEach(function(source){source.remove();});
+    var text=copy.textContent.replace(/\s+/g," ").trim();
+    if (text.length<=176) return text;
+    var start=text.slice(0,176);
+    var sentence=start.match(/^.{62,}[.!?](?=\s|$)/u);
+    return sentence?sentence[0]:start.slice(0,start.lastIndexOf(" "))+"…";
+  }
+  function nostalgiaCard(row, link) {
+    var item=document.createElement("li"), card=document.createElement("article");
+    var heading=document.createElement("h3"), title=document.createElement("a");
+    title.href=link.href;
+    title.textContent=link.title;
+    heading.append(title);
+
+    var date=document.createElement("time");
+    date.dateTime=row.date;
+    date.textContent=row.weekly?row.label:row.label.split(",")[0];
+    var meta=document.createElement("p");
+    meta.className="nostalgia-meta";
+    meta.append(date);
+    if(row.weekly)meta.append(" · Haftalık");
+    card.append(meta,heading);
+
+    var photo=link.photo?document.importNode(link.photo,true):window.YevmiyeNewsPhotos?.figureFor(row.date,link.title);
+    if (photo) {
+      photo.classList.add("nostalgia-card-photo");
+      var image=photo.querySelector("img");
+      image.loading="lazy";
+      image.addEventListener("error",function(){photo.remove();},{once:true});
+      card.append(photo);
+    }
+    if (link.excerpt) {
+      var excerpt=document.createElement("p");
+      excerpt.className="nostalgia-excerpt";
+      excerpt.textContent=link.excerpt;
+      card.append(excerpt);
+    }
+    item.append(card);
+    return item;
   }
   function paintArchive(){
     if(archiveMode==="old")return;
@@ -107,24 +169,35 @@
       }).filter(function(row){return row.links.length;});
       filtered.forEach(function(row){hits+=row.links.length;});
       var visible=archiveMode==="all"&&!query?filtered.slice(0,6):filtered;
+      var cards=archiveMode==="nostaljik"&&k==="nostaljik";
+      panel.classList.toggle("nostalgia-gallery",cards);
       list.replaceChildren();
-      visible.forEach(function(row){
+      if(cards)list.append(...visible.flatMap(function(row){
+        return row.links.map(function(link){return nostalgiaCard(row,link);});
+      }));
+      else visible.forEach(function(row){
         var item=document.createElement("li"), date=document.createElement("p");date.className="archive-date";date.textContent=row.label+(row.weekly?" · Haftalık":"");item.appendChild(date);
         var ul=document.createElement("ul");
         row.links.forEach(function(link){var li=document.createElement("li"),a=document.createElement("a");a.href=link.href;a.textContent=link.title;li.appendChild(a);ul.appendChild(li);});
         item.appendChild(ul);list.appendChild(item);
       });
-      if(!visible.length){var li=document.createElement("li");li.textContent=archiveLoading?"Başlıklar yükleniyor…":"Eşleşen kayıt yok.";list.appendChild(li);}
+      if(!visible.length){var li=document.createElement("li");li.className="archive-empty";li.textContent=archiveLoading?"Başlıklar yükleniyor…":"Eşleşen kayıt yok.";list.appendChild(li);}
       var more=panel.querySelector(".archive-more");more.hidden=archiveMode!=="all";
       if(!more.hidden)more.setAttribute("aria-label","Bütün "+k+" kayıtları ("+filtered.length+" sayı)");
     });
-    archiveStatus.textContent=archiveLoading?"Başlıklar yükleniyor…":hits+" başlık · "+(archiveMode==="all"&&!query?"Her bölümün son altı sayısı gösteriliyor.":"Tüm eşleşen başlıklar gösteriliyor.");
+    archiveStatus.textContent=archiveLoading?"Başlıklar yükleniyor…":
+      archiveMode==="nostaljik"?hits+" yazı":
+      hits+" başlık · "+(archiveMode==="all"&&!query?"Her bölümün son altı sayısı gösteriliyor.":"Tüm eşleşen başlıklar gösteriliyor.");
   }
   archiveFilter.addEventListener("input",paintArchive);
   function renderArchive(year, anchor) {
     var mastCal=document.getElementById("mast-calendars"); if(mastCal){mastCal.hidden=true; mastCal.replaceChildren();}
     var modes={"yv-arsiv":"saha","gundem-arsiv":"gundem","hf-arsiv":"nostaljik","archive-old":"old"};
     archiveMode=year?"old":modes[anchor]||"all";
+    var nostalgia=archiveMode==="nostaljik";
+    archive.classList.toggle("archive-nostalgia",nostalgia);
+    archive.querySelector("#archive-title").textContent=nostalgia?"Nostalji":"Yayın arşivi";
+    archive.querySelector(".band .s").textContent=nostalgia?"En yeniden en eskiye":"Tarih ve başlıkla üç ayrı bölüm";
     var version=++archiveRun;
     main.hidden=true;yvSection.hidden=true;hfSection.hidden=true;issueNav.innerHTML="";archive.hidden=false;
     archiveColumns.hidden=archiveMode==="old";
@@ -156,7 +229,8 @@
           if(version!==archiveRun)return;
           archiveEntries[job[1]].push(row);
           archiveEntries[job[1]].sort(function(a,b){return b.date.localeCompare(a.date);});
-          paintArchive();return worker();
+          if (archiveMode!=="nostaljik") paintArchive();
+          return worker();
         });
       }
       Promise.all(Array.from({length:Math.min(6,jobs.length)},worker)).then(function(){if(version===archiveRun){archiveLoading=false;paintArchive();}});
@@ -317,7 +391,7 @@
     document.querySelectorAll(".secnav button").forEach(function(b) {
       var go=b.getAttribute("data-go");
       if (b.classList.contains("unified-nav")) b.hidden=!on;
-      else if (go !== "yevmiye" && go !== "arsiv") b.hidden=on || (go==="haftalik"&&!hf.data);
+      else if (go !== "yevmiye" && go !== "arsiv") b.hidden=on;
     });
   }
   function showUnified(g, scrollTarget) {
@@ -330,7 +404,11 @@
   function route(scrollTarget) {
     if (!data) return;
     routeVersion++;archiveRun++;
+    if (frontPage && frontPage.hide()) yv.current = null;
     var h = (location.hash || "").slice(1), parts=h.split("~");
+    var nostalgiaTab=document.querySelector('.secnav a[href="#arsiv-haftalik"]');
+    if (h==="arsiv-haftalik") nostalgiaTab.setAttribute("aria-current","page");
+    else nostalgiaTab.removeAttribute("aria-current");
     var archiveTarget = /^(arsiv-(gundem|nostaljik|haber)-\d+|hf-i-\d+|gunun-(sahasi|gundemi|nostaljigi)|nostaljik-baslik)$/;
     var mobileTarget = /^(yv-baslik-\d+|yv-saha-ayrinti-\d+|haber-karti-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
     if(parts.length===2 && /^(yevmiye|haftalik|sayi)-\d{4}-\d{2}-\d{2}$/.test(parts[0]) && (archiveTarget.test(parts[1]) || (parts[0].startsWith("yevmiye-") && mobileTarget.test(parts[1])))){
@@ -455,6 +533,7 @@
     for (var i = 0; i < list.length; i++) if (list[i].tarih === tarih) { g = list[i]; break; }
     yvSection.hidden = false;
     getText(g.dosya).then(function (html) {
+      if (version !== routeVersion) return;
       yvBox.innerHTML = html;
       // Gündüzde doğuş / batış ve süreyi tek görsel kutuda birleştir.
       var sky=yvBox.querySelector(".yv-birlesik .yv-sky");
@@ -498,6 +577,11 @@
       renderYvArch();
       yvSection.classList.toggle("yv-eski", g.tarih !== list[0].tarih);
       setYvOpen(!!g.birlesik || g.tarih !== list[0].tarih);
+      if (frontPage && g.birlesik && g === list[0] && !location.hash) {
+        requestAnimationFrame(function () {
+          if (version === routeVersion && !location.hash) frontPage.show(yvBox);
+        });
+      }
       if (scrollTarget) {
         // Let the photo observer update the article before measuring the link target.
         requestAnimationFrame(function () {
@@ -508,6 +592,7 @@
         });
       } else if (scrollTo) jump("yevmiye");
     }).catch(function () {
+      if (version !== routeVersion) return;
       yvBox.innerHTML = '<p class="error">Yevmiye yüklenemedi.</p>';
     });
   }
@@ -655,7 +740,6 @@
       data = r[0];
       if (!data.sayilar || !data.sayilar.length) { showError("Henüz yayımlanmış sayı yok."); return; }
       banner.hidden = !(data.taslak || (yv.data && yv.data.taslak) || (hf.data && hf.data.taslak));
-      document.querySelectorAll(".secnav .to-haftalik").forEach(function (b) { b.hidden = !hf.data; });
       route();
     }).catch(function () { showError("Sayı listesi yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin."); });
   }
@@ -666,7 +750,6 @@
       if (go === "arsiv") { if (location.hash === "#arsiv") renderArchive(); else location.hash = "arsiv"; return; }
       if (go === "yevmiye" && !yv.data) return;
       if (go === "yevmiye" && location.hash && yv.data && yv.data.gunler[0].birlesik) {location.hash="";return;}
-      if (go === "haftalik" && !hf.data) return;
       if (!archive.hidden) {
         var target = current ? "sayi-" + current : "";
         if (target && location.hash !== "#" + target) { location.hash = target; setTimeout(function () { jump(go); }, 350); }

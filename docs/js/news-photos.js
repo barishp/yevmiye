@@ -463,6 +463,12 @@
     figure.append(cap);
     return figure;
   }
+  window.YevmiyeNewsPhotos = {
+    figureFor(date, title) {
+      const entry = issueImages[date]?.find(([heading]) => heading === title);
+      return entry ? photo(entry[1][0]) : null;
+    }
+  };
   function apply() {
     const article=document.querySelector("#yv-box article[data-tarih]");
     if(!article || article.dataset.yvPhotosApplied) return;
