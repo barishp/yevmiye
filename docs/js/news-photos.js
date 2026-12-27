@@ -448,6 +448,7 @@
   function photo(id) {
     const source = sources[id], figure = document.createElement("figure");
     figure.className = "yv-photo";
+    if (source.kind === "archive-document") figure.dataset.gorselTuru = "arsiv-belgesi";
     const a = document.createElement("a"); a.href = source.page; a.target="_blank"; a.rel="noopener noreferrer";
     const img = document.createElement("img"); img.src = source.thumb; img.alt=source.caption; img.loading="lazy"; img.decoding="async"; img.referrerPolicy="no-referrer";
     img.addEventListener("error", function () {

@@ -13,6 +13,8 @@ Bu bölüm 24 Aralık'ta Barış ile şekillenen geçerli kararların birleşik 
 - Ana menüde **Mobil** son günlük kart paketini açar. Tek ilk yaprak ve ayrı haber kartları, ilgili tam metin bağlantıları ve indirilebilir görsellerle yayımlanır. Her paketin kendi tarihli adresi ve Mobil arşivinde kaydı bulunur. Üretim ve doğrulama usulü `gorevler/yevmiye-birlesik.md` dosyasındaki Mobil kart paketi bölümündedir.
 - Mobil ve paylaşım PNG’lerinde manşetler **Atlas Manşet**, ara başlıklar **EB Garamond**, açıklama, tarih, etiket ve görsel künyeleri **Source Sans 3** ile üretilir. Özgün YEVMİYE logosunda **Maarif** kullanılır.
 
+- **Görsel renk kuralı (27 Aralık 2026):** 28 Aralık sayısından başlayarak YEVMİYE web, Nostalji, Mobil ve paylaşım görsellerinde yeni fotoğraflar ve diğer editoryal görseller siyah-beyaz sunulur. Yalnız özgün arşiv belgeleri, gazete sayfaları, kupürleri ve serlevha kesitleri kendi renk ve görünümleriyle yayımlanır. Bir fotoğrafın arşivde bulunması onu bu istisnaya sokmaz. Kaynağı, lisansı ve varsa renk değişikliği notunu künyede koru.
+
 ### Gazete Arşivi · 27 Aralık 2026
 
 Ana menüdeki **Gazete Arşivi**, İstanbul’da basılmış tarihî gazetelerin özgün sayfalarına açılır. 1 Kasım 1831–22 Mayıs 1950 sınırı, hedef gün çevresindeki tarama aralığı ve rehberlik haberi önceliği için [Gazete Arşivi yayın talimatını](gorevler/gazete-arsivi.md) uygula.

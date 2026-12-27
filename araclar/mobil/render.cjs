@@ -102,6 +102,9 @@ function validateManifest(data) {
 async function loadPhoto(entry, key, directory) {
   const field = "photos." + key;
   const photo = object(entry, field);
+  requireField(photo.kind === undefined || ["editorial", "archive-document"].includes(photo.kind),
+    field + ".kind", "editorial veya archive-document olmalı.");
+  const monochrome = photo.kind !== "archive-document";
   const file = path.resolve(directory, text(photo.file, field + ".file"));
   const mime = mimeTypes.get(path.extname(file).toLowerCase());
   requireField(mime, field + ".file", "yerel JPG, PNG, WebP veya AVIF olmalı.");
@@ -115,7 +118,7 @@ async function loadPhoto(entry, key, directory) {
   if (photo.alt !== undefined) text(photo.alt, field + ".alt");
 
   const bytes = await readFile(file);
-  return { caption, artist, license, licenseUrl: licenseUrl.href, source, page: page.href,
+  return { caption, artist, license, licenseUrl: licenseUrl.href, source, page: page.href, monochrome,
     alt: photo.alt, data: "data:" + mime + ";base64," + bytes.toString("base64") };
 }
 

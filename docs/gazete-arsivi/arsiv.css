@@ -95,3 +95,7 @@ article.press-card .press-source::after { content: ""; position: absolute; inset
   line-height: 1.35;
 }
 .press-visual figcaption a { color: inherit; text-underline-offset: .15em; }
+
+/* Özgün kupür dışında kullanılan destek görseli. */
+.press-visual[data-gorsel-turu="editorial"] img { filter: grayscale(1); }
+.press-visual[data-gorsel-turu="editorial"] figcaption::after { content: " · Siyah-beyaz sunum"; }

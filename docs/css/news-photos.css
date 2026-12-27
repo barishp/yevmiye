@@ -63,3 +63,12 @@
 .yv-nostalji-devam>summary{cursor:pointer;color:#874333;font-weight:700;font-size:14px;padding:8px 0;border-top:1px solid #d6cbbb;list-style-position:inside}
 .yv-nostalji-devam>summary:focus-visible{outline:2px solid #874333;outline-offset:3px}
 .yv-nostalji-devam[open]>summary{margin-bottom:8px}
+
+/* Yeni nüshalarda yalnız özgün arşiv belgeleri kendi renginde gösterilir. */
+:is(.yv-siyah-beyaz figure, figure.yv-siyah-beyaz, figure[data-gorsel-turu="editorial"]):not([data-gorsel-turu="arsiv-belgesi"]) img {
+  filter: grayscale(1);
+}
+
+:is(.yv-siyah-beyaz figure, figure.yv-siyah-beyaz, figure[data-gorsel-turu="editorial"]):not([data-gorsel-turu="arsiv-belgesi"]) figcaption::after {
+  content: " · Siyah-beyaz sunum";
+}

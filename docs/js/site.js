@@ -33,6 +33,7 @@
     if (!eskiP) eskiP = getJSON("arsiv/eski.json").catch(function (e) { eskiP = null; throw e; });
     return eskiP;
   }
+  var monochromeStart = "2026-12-28";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function esc(s) {
@@ -142,6 +143,7 @@
     var photo=link.photo?document.importNode(link.photo,true):window.YevmiyeNewsPhotos?.figureFor(row.date,link.title);
     if (photo) {
       photo.classList.add("nostalgia-card-photo");
+      if (row.date >= monochromeStart) photo.classList.add("yv-siyah-beyaz");
       var image=photo.querySelector("img");
       image.loading="lazy";
       image.addEventListener("error",function(){photo.remove();},{once:true});
@@ -535,6 +537,7 @@
     getText(g.dosya).then(function (html) {
       if (version !== routeVersion) return;
       yvBox.innerHTML = html;
+      if (g.tarih >= monochromeStart) yvBox.querySelector(".yv-birlesik")?.classList.add("yv-siyah-beyaz");
       // Gündüzde doğuş / batış ve süreyi tek görsel kutuda birleştir.
       var sky=yvBox.querySelector(".yv-birlesik .yv-sky");
       if(sky){
