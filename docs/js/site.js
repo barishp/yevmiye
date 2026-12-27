@@ -384,7 +384,7 @@
     if (!id) return;
     var el = document.getElementById(id);
     if (el) {
-      var fold = el.closest(".yv-nostalji-devam");
+      var fold = el.closest(".yv-nostalji-devam, .paper-faith-details");
       if (fold) fold.open = true;
       el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
     }
@@ -475,7 +475,7 @@
           e.preventDefault();
           if(node.closest(".yv-detay"))setYvOpen(true);
           if(!node.hasAttribute("tabindex"))node.setAttribute("tabindex","-1");
-          node.focus({preventScroll:true});jump(node.id);
+          jump(node.id);node.focus({preventScroll:true});
         });
         li.appendChild(a);list.appendChild(li);
       });groups.appendChild(block);

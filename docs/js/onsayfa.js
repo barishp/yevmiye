@@ -25,6 +25,38 @@
       { title: "Aroya İstanbul’da", summary: "Gemi takibi, 26 Aralık saat 05.28’de İstanbul’a ulaştığını gösteriyor.", target: "haber-karti-aroya-istanbul-varis" },
       { title: "Sent Antuan’da Türkçe ayin", summary: "Kilisenin olağan pazar programında Türkçe ayin 18.00’de.", target: "haber-karti-kutsal-aile-pazari" },
     ],
+    marginPhotos: {
+      digest: {
+        target: "yv-baslik-1",
+        image: "img/2026-12-25/galata.webp",
+        alt: "Kaptan İlyas Mert vapuru Galata Köprüsü önünde",
+        caption: "Galata Köprüsü önünde Kaptan İlyas Mert vapuru, 25 Mart 2024.",
+        source: "https://commons.wikimedia.org/wiki/File:Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower,_March_2024_01.jpg",
+        credit: "Calistemon",
+        licence: "CC BY-SA 4.0",
+        terms: "https://creativecommons.org/licenses/by-sa/4.0/",
+      },
+      lead: {
+        target: "haber-karti-topkapi-yilbasi",
+        image: "img/2026-12-27/fotograf-sutunu/topkapi-bab-i-humayun.jpg",
+        alt: "Topkapı Sarayı’nın Bâb-ı Hümâyun kapısı ve önündeki meydan",
+        caption: "Bâb-ı Hümâyun, Topkapı Sarayı. 1890 tarihli fotokrom baskı.",
+        source: "https://commons.wikimedia.org/wiki/File:Imperial_gate,_Topkapi_Palace,_Constantinople,_Turkey_LCCN2003653108.tif",
+        credit: "Library of Congress · ppmsca.03036",
+        licence: "Kamu malı",
+        terms: "https://commons.wikimedia.org/wiki/File:Imperial_gate,_Topkapi_Palace,_Constantinople,_Turkey_LCCN2003653108.tif#Licensing",
+      },
+      theme: {
+        target: "nostaljik-baslik",
+        image: "img/2026-12-27/fotograf-sutunu/apollo-8-donus.jpg",
+        alt: "Apollo 8 kapsülü USS Yorktown’un yanındaki vinçle kaldırılırken",
+        caption: "Pasifik’e inen Apollo 8 kapsülü USS Yorktown’a alınıyor, 27 Aralık 1968.",
+        source: "https://images-api.nasa.gov/search?nasa_id=S68-56304",
+        credit: "NASA · S68-56304",
+        licence: "NASA kullanım koşulları",
+        terms: "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      },
+    },
   };
 
   function make(tag, className, text) {
@@ -126,8 +158,26 @@
     details.append(contents);
   }
 
+  function foldFaith(faith) {
+    const heading = faith.querySelector(":scope > h3");
+    if (!heading) return;
+    const details = make("details", "paper-faith-details");
+    const summary = make("summary");
+    summary.append(heading);
+    const grid = make("div", "paper-faith-grid");
+    grid.append(...faith.children);
+    details.append(summary, grid);
+    faith.classList.add("paper-faith");
+    faith.append(details);
+  }
+
   const issueTarget = /^(nostaljik-baslik|yv-baslik-\d+|yv-saha-ayrinti-\d+|haber-karti-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
   const sentenceBoundary = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("tr", { granularity: "sentence" }) : null;
+  const seasonalFish = [
+    { name: "Hamsi", months: ["11", "12", "01", "02"], source: "https://www.esk.gov.tr/tr/10976/HAMSI" },
+    { name: "İstavrit", months: ["11", "12", "01", "02"], source: "https://www.esk.gov.tr/tr/10984/ISTAVRIT" },
+    { name: "Lüfer", months: ["10", "11", "12", "01"], source: "https://www.esk.gov.tr/tr/10980/LUFER" },
+  ];
 
   async function mobilStories(date) {
     try {
@@ -156,6 +206,72 @@
 
   function firstSentence(text) {
     return sentenceBoundary?.segment(text).containing(0)?.segment.trim() || text.trim();
+  }
+
+  function addFieldPanel(root, body, field, before, jump) {
+    const date = body.closest("article[data-tarih]")?.dataset.tarih;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
+
+    const cards = field?.nextElementSibling?.querySelectorAll(".yv-item h4") || [];
+    const weatherHeading = Array.from(cards).find(node => node.textContent.trim() === "Hava ve deniz");
+    const reports = weatherHeading?.parentElement.querySelectorAll(
+      ":scope > p:not(.yv-etki, .yv-not), :scope > .yv-detay > p",
+    ) || [];
+    const weather = firstSentence(textWithoutSources(reports[0]));
+    const wind = Array.from(reports).slice(1).map(textWithoutSources)
+      .find(text => /rüzg[âa]r|Marmara|dalga/i.test(text));
+    const fish = seasonalFish.filter(item => item.months.includes(date.slice(5, 7)));
+    if (!weather && !wind && !fish.length) return;
+
+    const panel = make("nav", "paper-field-panel");
+    panel.setAttribute("aria-labelledby", "paper-field-title");
+    const header = make("header", "paper-field-heading");
+    const title = make("h3", "", "Saha ve takvim");
+    title.id = "paper-field-title";
+    const label = new Intl.DateTimeFormat("tr-TR", {
+      day: "numeric", month: "long", weekday: "long", timeZone: "UTC",
+    }).format(new Date(date + "T12:00:00Z"));
+    const time = make("time", "", label);
+    time.dateTime = date;
+    header.append(title, time);
+    const grid = make("dl", "paper-field-grid");
+    function entry(label, value) {
+      const item = make("div");
+      const description = make("dd");
+      description.append(value);
+      item.append(make("dt", "", label), description);
+      grid.append(item);
+      return description;
+    }
+    if (weather) entry("Hava tahmini", weather);
+    if (wind) entry("Rüzgâr ve deniz", wind);
+    if (fish.length) {
+      const choices = make("span");
+      fish.forEach((item, index) => {
+        const source = make("a", "", item.name);
+        source.href = item.source;
+        source.setAttribute("aria-label", item.name + " · Et ve Süt Kurumu");
+        if (index) choices.append(", ");
+        choices.append(source);
+      });
+      const description = entry("Mevsim balıkları", choices);
+      description.append(make("span", "paper-field-note", "Günün avı ve tezgâhtaki ürün değişebilir."));
+      if (fish.some(item => item.name === "Lüfer")) {
+        const archive = make("a", "paper-field-note", "Arşivden: Boğaziçi lüferi");
+        archive.href = "#haftalik-2026-11-10~hf-i-13";
+        description.append(archive);
+      }
+    }
+    panel.append(header, grid);
+    if (weatherHeading?.id) {
+      const more = issueLink({ target: weatherHeading.id }, root, date, jump);
+      if (more) {
+        more.classList.add("paper-field-link");
+        more.textContent = "Hava ve deniz ayrıntıları ↓";
+        panel.append(more);
+      }
+    }
+    before.before(panel);
   }
 
   function dailyStories(body, mobile) {
@@ -271,6 +387,38 @@
     digest.append(title, list);
     lead.before(digest);
     lead.parentElement.classList.add("paper-with-digest");
+    return digest;
+  }
+
+  function addMarginPhoto(container, item, root, date, jump) {
+    if (!container) return;
+    const link = issueLink(item, root, date, jump);
+    if (!link) return;
+
+    const slot = make("div", "paper-margin-photo");
+    const figure = make("figure");
+    figure.dataset.gorselTuru = "editorial";
+    const picture = make("picture");
+    const source = make("source");
+    source.media = "(min-width: 1041px)";
+    source.srcset = item.image;
+    const image = make("img");
+    image.alt = item.alt;
+    image.loading = "lazy";
+    image.decoding = "async";
+    image.addEventListener("error", () => slot.remove(), { once: true });
+    picture.append(source, image);
+    link.append(picture);
+
+    const caption = make("figcaption");
+    const record = make("a", "", item.credit);
+    record.href = item.source;
+    const licence = make("a", "", item.licence);
+    licence.href = item.terms;
+    caption.append(make("span", "", item.caption), record, " · ", licence);
+    figure.append(link, caption);
+    slot.append(figure);
+    container.append(slot);
   }
 
   async function showPrintDetails(root, body, lead, jump, selectionsReady) {
@@ -280,7 +428,16 @@
     promo.replaceChildren();
     if (date === december27.date) {
       december27.highlights.forEach(item => addPromo(item, root, date, jump));
-      addDigest(december27.briefs, root, date, lead, jump);
+      const digest = addDigest(december27.briefs, root, date, lead, jump);
+      const photos = december27.marginPhotos;
+      if (digest) {
+        const column = make("div", "paper-digest-column");
+        digest.before(column);
+        column.append(digest);
+        addMarginPhoto(column, photos.digest, root, date, jump);
+      }
+      addMarginPhoto(lead, photos.lead, root, date, jump);
+      addMarginPhoto(body.querySelector("#gunun-temasi"), photos.theme, root, date, jump);
       return;
     }
 
@@ -325,10 +482,13 @@
 
     const faith = body.querySelector(":scope > .yv-inanc");
     const field = body.querySelector(":scope > #gunun-sahasi");
+    if (faith) foldFaith(faith);
     if (faith || field) {
-      (faith || field).before(agenda);
+      if (field) field.before(agenda);
+      else faith.after(agenda);
       agenda.setAttribute("data-paper-lead", "");
     }
+    addFieldPanel(root, body, field, agenda, jump);
     const [lead, ...support] = cards;
     lead.classList.add("paper-lead");
     if (support.length) {

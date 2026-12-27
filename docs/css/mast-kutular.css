@@ -11,6 +11,19 @@
   grid-column: 2;
 }
 
+.mast-wordmark { text-decoration: none; }
+
+.mast-figure picture {
+  display: block;
+  height: 100%;
+}
+
+.mast-wordmark:focus-visible,
+.mast-figure:focus-visible {
+  outline: 2px solid #874333;
+  outline-offset: 4px;
+}
+
 .mast-nameplate .mast-ear {
   min-width: 0;
   min-height: 88px;
