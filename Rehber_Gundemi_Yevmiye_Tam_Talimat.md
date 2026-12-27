@@ -13,6 +13,10 @@ Bu bölüm 24 Aralık'ta Barış ile şekillenen geçerli kararların birleşik 
 - Ana menüde **Mobil** son günlük kart paketini açar. Tek ilk yaprak ve ayrı haber kartları, ilgili tam metin bağlantıları ve indirilebilir görsellerle yayımlanır. Her paketin kendi tarihli adresi ve Mobil arşivinde kaydı bulunur. Üretim ve doğrulama usulü `gorevler/yevmiye-birlesik.md` dosyasındaki Mobil kart paketi bölümündedir.
 - Mobil ve paylaşım PNG’lerinde manşetler **Atlas Manşet**, ara başlıklar **EB Garamond**, açıklama, tarih, etiket ve görsel künyeleri **Source Sans 3** ile üretilir. Özgün YEVMİYE logosunda **Maarif** kullanılır.
 
+### Gazete Arşivi · 27 Aralık 2026
+
+Ana menüdeki **Gazete Arşivi**, İstanbul’da basılmış tarihî gazetelerin özgün sayfalarına açılır. 1 Kasım 1831–22 Mayıs 1950 sınırı, hedef gün çevresindeki tarama aralığı ve rehberlik haberi önceliği için [Gazete Arşivi yayın talimatını](gorevler/gazete-arsivi.md) uygula.
+
 ### Hikâye ve araştırma
 - Esas hikâyedir, yıldönümü yalnızca başlangıç noktasıdır. Rehberin bir mekânda ziyaretçisine anlatabileceği, başlık, tur konusu, bağımsız yazı ya da makale olabilecek malzemeyi ara. Kitap, makale, tez, eski gazete, mektup, arşiv fişi, hatırat ve kurum koleksiyonlarından somut ayrıntılar bul; bağlam içinde olgu, olay, mekân, insan ve 5N1K. Kaynağın kendisini, mümkünse sayfayı göster; gerçek alıntı, yorum ve çıkarım ayrımı; AI derlemeleri kaynak değildir. Tarihi günle örtüşmeyen iyi hikâyeyi eleme. Rehbere konuşma, tartışma veya yerinde gözlem konusu sun.
 - Nostalji ana tarih anlatısı yaklaşık 350–500 kelime, konuya göre değişebilir; ikincil tarih hikâyeleri daha kısa fakat doyurucu. Aynı gün veya yakın tarihlerde farklı yıllara ait anlamlı kesişimleri ara; bilinçli anma ile rastlantıyı ayır. Örnek: 24 Aralık 1867 Tevfik Fikret’in doğumu ve 24 Aralık 1961 mezar nakli; ertesi günkü Cumhuriyet ve İBB müze kaydı teyit eder; TDV’de 1962 farkı belirtilir. 24 Aralık 562’deki Ayasofya yeniden açılışı ve 558 çöküşü diğer örnek. Uygunsa “Aynı gün, başka yıl” vurgusu. Yaklaşan günleri önceden tara. Tarihler üzerinden ilişki uydurma.

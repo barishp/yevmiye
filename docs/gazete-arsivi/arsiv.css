@@ -1,0 +1,70 @@
+@import url("../fonts/atlas.css");
+
+@font-face {
+  font-family: Maarif;
+  src: url("../css/maarif-serif.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #f1ead9;
+  --card: #fbf7eb;
+  --ink: #252a29;
+  --muted: #54483e;
+  --rule: #c8baa2;
+  --accent: #853e30;
+  --highlight: #e7d4a4;
+  --body: "Source Sans 3", system-ui, sans-serif;
+  --subhead: "EB Garamond", Georgia, serif;
+  --headline: "Atlas Manşet", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 var(--body); }
+a { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wrap { width: min(72rem, calc(100% - 3rem)); margin-inline: auto; }
+.masthead { border-top: 4px solid var(--accent); border-bottom: 1px solid var(--rule); }
+.masthead .wrap { display: flex; justify-content: space-between; align-items: center; gap: .85rem 1.4rem; flex-wrap: wrap; padding-block: .95rem; }
+.wordmark { color: var(--ink); font: 700 1.9rem/1 Maarif, Georgia, serif; background: var(--highlight); padding: .15em .35em .2em; text-decoration: none; }
+.wordmark span { color: var(--accent); }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.nav a { text-decoration: none; font-weight: 600; color: var(--ink); padding-block: .3rem; }
+.nav [aria-current] { color: var(--accent); border-bottom: 2px solid currentColor; }
+.nav a:hover { text-decoration: underline; text-underline-offset: .22em; }
+
+.archive-head { display: flex; align-items: end; justify-content: space-between; gap: 1rem 2.5rem; border-bottom: 3px double var(--accent); padding-block: clamp(1.4rem, 5vw, 3.3rem) 1.35rem; }
+.archive-head h1 { font: 400 clamp(2.7rem, 7vw, 5.2rem)/.96 var(--headline); margin: 0 0 .65rem; letter-spacing: -.015em; }
+.archive-head p { margin: 0; max-width: 39rem; color: var(--muted); }
+.archive-day { min-width: max-content; display: flex; align-items: baseline; gap: .6rem; color: var(--accent); font-weight: 600; }
+.archive-day strong { font: 600 3.25rem/.84 var(--subhead); }
+
+.archive-grid { list-style: none; padding: 0; margin: 1.5rem 0 3rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1.05rem; }
+.archive-grid li { min-width: 0; }
+.press-card { display: flex; min-height: 100%; flex-direction: column; padding: clamp(1rem, 2.8vw, 1.45rem); border: 1px solid var(--rule); border-top: 3px solid var(--accent); background: var(--card); color: var(--ink); text-decoration: none; }
+.press-card:hover { background: #fffaf0; border-color: var(--accent); }
+.press-name { font: 600 1.65rem/1 var(--subhead); margin: 0 .5rem 0 0; }
+.press-meta { color: var(--muted); font-size: .89rem; margin: .34rem 0 .85rem; }
+.press-copy { padding-top: .8rem; border-top: 1px solid var(--rule); }
+.press-copy h2 { overflow-wrap: break-word; font: 400 clamp(1.8rem, 3.1vw, 2.42rem)/1.02 var(--headline); margin: 0 0 .4rem; }
+.press-copy p { margin: .45rem 0; color: var(--muted); }
+.press-copy [dir="rtl"] { font: 1.07rem/1.8 Tahoma, "Noto Naskh Arabic", serif; text-align: start; }
+.press-source { display: grid; gap: .13rem; margin-top: auto; padding-top: 1.06rem; }
+.press-action { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.press-provider { font-size: .85rem; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .wrap { width: calc(100% - 2rem); }
+  .masthead .wrap { gap: .6rem 1rem; }
+  .nav { gap: .1rem .75rem; }
+  .archive-head { align-items: start; flex-direction: column; }
+  .archive-day strong { font-size: 2.2rem; }
+  .archive-grid { margin-top: 1rem; }
+}
+
+.dates { display: flex; flex-wrap: wrap; gap: .45rem .65rem; margin-top: 1rem; }
+.dates a { border: 1px solid var(--rule); color: var(--accent); padding: .3rem .68rem; text-decoration: none; }
+.dates a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.dates a[aria-current] { background: var(--highlight); border-color: transparent; color: var(--ink); font-weight: 600; }
