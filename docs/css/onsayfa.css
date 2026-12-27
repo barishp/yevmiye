@@ -66,19 +66,75 @@
 
 .frontpage-on .yv-intro::before { content: none; }
 
-.frontpage-on .yv-sky {
+.frontpage-on .yv-sky-grouped {
   margin-block: 0 8px;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(30%, 1fr));
+  gap: 0;
+  align-items: stretch;
+  border: 1px solid #baa58f;
+  border-block-start: 2px solid var(--front-rust);
+  background: #f6efe0;
 }
 
-.frontpage-on .yv-sky > li {
-  background: #f3ecdc;
-  padding: 7px 10px;
-  font-size: 13px;
+.frontpage-on .yv-sky-grouped > li {
+  grid-column: auto;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 10px clamp(10px, 1.25vw, 17px);
+  background: transparent;
+  color: var(--front-ink);
+  font: 400 14px/1.48 var(--ui);
+  overflow-wrap: anywhere;
 }
 
-.frontpage-on .yv-gunes-saatleri { margin-bottom: 5px; padding-bottom: 5px; }
-.frontpage-on .yv-gunes-saatleri > div { font-size: 24px; }
+.frontpage-on .yv-sky-grouped > li > b,
+.frontpage-on .yv-sky-grouped .yv-gunes-saatleri > div > b {
+  color: var(--front-rust);
+  font: 750 11px/1.3 var(--ui);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+
+.frontpage-on .yv-sky-grouped > li + li {
+  border-inline-start: 1px solid var(--front-rule);
+}
+
+.frontpage-on .yv-sky-grouped > li:not(.yv-gunduz) > b {
+  display: block;
+  margin-block-end: 4px;
+}
+
+.frontpage-on .yv-sky-grouped .yv-gunes-saatleri {
+  gap: 0;
+  margin-block-end: 7px;
+  padding-block-end: 7px;
+  border-color: var(--front-rule);
+}
+
+.frontpage-on .yv-sky-grouped .yv-gunes-saatleri > div {
+  min-width: 0;
+  color: var(--front-ink);
+  font: 400 27px/1.05 var(--manset);
+  font-variant-numeric: tabular-nums;
+}
+
+.frontpage-on .yv-sky-grouped .yv-gunes-saatleri > div + div {
+  padding-inline-start: clamp(8px, 1.5vw, 17px);
+  border-inline-start: 1px solid var(--front-rule);
+}
+
+.frontpage-on .yv-sky-grouped a.src {
+  color: #744334;
+  text-decoration: underline;
+  text-decoration-color: #ad8a73;
+  text-underline-offset: 2px;
+}
+
+.frontpage-on .yv-sky-grouped a.src:focus-visible {
+  outline: 2px solid var(--front-rust);
+  outline-offset: 2px;
+}
 
 .frontpage-on .paper-contents {
   background: transparent;
@@ -216,6 +272,17 @@
   border-width: 1px 0 0;
   background: transparent;
   padding-inline: 0;
+}
+
+.frontpage-on #gunun-sahasi + .yv-items > .yv-item:first-child {
+  border: 1px solid #baa58f;
+  border-block-start: 2px solid var(--front-rust);
+  padding: 10px 12px;
+  background: #f6efe0;
+}
+
+.frontpage-on #gunun-sahasi + .yv-items > .yv-item:first-child > .yv-ic {
+  filter: grayscale(1);
 }
 
 .frontpage-on #gunun-nostaljigi,
@@ -389,7 +456,12 @@
 
 @media (max-width: 750px) {
   .frontpage-on .yv-body { grid-template-columns: minmax(0, 1fr); }
-  .frontpage-on .yv-sky { grid-template-columns: minmax(0, 1fr); }
+  .frontpage-on .yv-sky-grouped { grid-template-columns: minmax(0, 1fr); }
+
+  .frontpage-on .yv-sky-grouped > li + li {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--front-rule);
+  }
 
   .frontpage-on #gunun-gundemi {
     grid-template-columns: minmax(0, 1fr);
