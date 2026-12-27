@@ -19,7 +19,7 @@ UNESCO’nun miras çerçevesi taramayı genişletmek için kullanılır. Kült�
 ## Kart ve doğrulama
 
 - Özgün sayfayı aç ve başlığı görüntüden kontrol et. Kartta gazete adı, yayın yeri, tarih, sayfa numarası, dil, özgün başlık ve doğrudan arşiv bağlantısı bulunsun. Okunabildiğinde Latin harfli aktarımı veya Türkçe çeviriyi ekle ve niteliğini belirt. Tereddütlü bir okuma varsa bunu kısaca yaz.
-- Kartın bağlantısı özgün sayfayı açsın. Arşiv taramasını kartta gösterme kararı, taramanın yeniden kullanım koşullarına bağlıdır. Arşivde üyelik veya görüntüleme kotası varsa okura bildir.
+- Kartın gazete bağlantısı özgün haber sayfasını açsın. Görsel için önce yeniden kullanım koşulu doğrulanmış özgün kupürü veya sayfayı kullan. Ardından aynı gazetenin kullanım koşulu doğrulanmış başlık bölümünü değerlendir ve nüshanın tarihini yaz. Bu da bulunamazsa konuyla en yakın izinli arşiv görselini, neyi gösterdiğini açıkça belirterek seç. Küçük ve okunur kaynak satırı, görselin arşiv kaydını ve kullanım koşulunu göstersin. Arşivde üyelik veya görüntüleme kotası varsa okura bildir.
 
 ## Rehber anlatısı ve tarihsel bağlam
 

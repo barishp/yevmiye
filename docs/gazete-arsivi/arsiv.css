@@ -68,3 +68,30 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .dates a { border: 1px solid var(--rule); color: var(--accent); padding: .3rem .68rem; text-decoration: none; }
 .dates a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .dates a[aria-current] { background: var(--highlight); border-color: transparent; color: var(--ink); font-weight: 600; }
+
+article.press-card { position: relative; }
+article.press-card .press-source { color: var(--ink); text-decoration: none; }
+article.press-card .press-source::after { content: ""; position: absolute; inset: 0; }
+.press-visual { margin: 0 0 .72rem; }
+.press-visual > a {
+  position: relative;
+  z-index: 1;
+  display: block;
+  background: #eae1d0;
+  border: 1px solid var(--rule);
+}
+.press-visual img {
+  display: block;
+  width: 100%;
+  height: clamp(11rem, 16vw, 14rem);
+  object-fit: contain;
+}
+.press-visual figcaption {
+  position: relative;
+  z-index: 1;
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.press-visual figcaption a { color: inherit; text-underline-offset: .15em; }
