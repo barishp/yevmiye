@@ -118,3 +118,9 @@ Bu bölüm 24 Aralık'ta Barış ile şekillenen geçerli kararların birleşik 
 - Rehberlik kurslarını, uygulamalı eğitim gezilerini, uzmanlaşma eğitimlerini, mesleki seminerleri ve eğitici eğitimi haberlerini birinci derece mesleki içerik olarak değerlendir. İlgili kamusal haber yayımlandığında `araclar/ogrenim.json` kataloğuna sayının tarihi, haberin sayfa içi bağlantısı, kısa özeti, türü ve gerçekleşme durumuyla ekle. İlan edilen takvimi, açık kayıt durumunu ve doğrulanmış gerçekleşmeyi ayır.
 - Tarihî meslek eğitimlerini aynı sayfanın Mesleğin hafızası bölümüne özgün nüsha tarihi ve yayımdaki Gazete Arşivi bağlantısıyla ekle. Varsa sayıda kullanılan izinli görseli kaynak ve lisans künyesiyle kullan. Bir bağlantıyı iki kez ekleme.
 - `python3 araclar/ogrenim.py` ile `docs/ogrenim/index.html` sayfasını üret. Yalnız yeni veya güncellenen Öğrenim kaydı varsa katalog ve sayfayı normal günlük commit’e ekle, iki canlı adreste başlık bağlantılarını kontrol et.
+
+## Ana sayfadaki hafta düzeni
+
+- Ana sayfadaki Bu hafta görünümü, 14 Kasım 2026’dan itibaren yayın kayıtlarını pazartesi–pazar gruplarına ayırır. 14–15 Kasım ilk haftadır. En yeni günlük sayı ve aynı haftanın önceki günleri en yeniden eskiye gösterilir. Bu haftanın tamamı, Geçen hafta ve hafta seçici, günlük sayıların yanı sıra o dönemde yayımlanmış ayrı Gündem ve Nostaljik sayılarını açar.
+- Haftalar mevcut yayın listelerinden hesaplanır. Günlük sayı dışında ayrı bir haftalık nüsha, yeni ses dosyası ya da ikinci bir yayın işi üretme.
+- Gerektiğinde sahada önemini koruyan yayımlanmış haberleri `docs/yevmiye/takipte.json` içinde haberin özgün bağlantısı ve görünür kalacağı son tarihle işle. Duyuru kapanmış veya bilgi güncellenmişse kartı tarihinden önce gözden geçir. Uygun gündem yoksa Takipte kartı eklemek gerekmez.
