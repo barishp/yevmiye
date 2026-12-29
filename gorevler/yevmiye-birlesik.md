@@ -85,6 +85,13 @@
 - Üretim biçimi için `araclar/mobil/README.md` dosyasını izle. `docs/mobil/YYYY-MM-DD/` dizinine PNG dosyalarını ve `kartlar.json` listesini koy. Her haber kartının tam metin bağlantısını ve görselin açıklama, üretici, asıl kaynak ve kullanım hakkı bilgilerini listede tut. `python3 araclar/mobil-arsiv.py` ile tarihli sayfayı, `/mobil/` son sayı sayfasını ve `/mobil/arsiv/` tarih dizinini üret. Önceki tarihli paketler yayımdaki adreslerinde kalır.
 - Günlük paket olağan 16.43 hazırlığında hazırlanır ve sayı ile aynı akışta yayımlanır. Telefon ve masaüstünde ilk yaprağı, ayrı kartları, 1080×1350 görselleri, arşiv sırasını, haber ve indirme bağlantılarını denetle. Paket aksarsa günlük yazılı yayını geciktirme. Eksik paketi yalnızca aynı sayının yayımlanmış içeriğinden tamamla. Mobil yayını, sosyal ağda gönderi paylaşımı için yetki vermez.
 
+### Üç paylaşım görseli · 29 Aralık 2026
+
+- Günlük Mobil paketine üç ayrı 1080 × 1350 PNG ekle. İlk Yaprak’ta tarih, takvimler, gökyüzü ve ilk manşete kadarki giriş yer alır. Rehberliğin Gündemi’nde o sayının rehberlikle ilgili üç kısa haberi yer alır. Manşet ve Saha’da ana haber ve iki ya da üç pratik saha notu bulunur. Yalnız ilgili sayının doğrulanmış içeriğini kullan.
+- Mevcut YEVMİYE logosunu, kiremit ve krem renkleri ile yayın fontlarını kullan. Fotoğraflar siyah-beyazdır. Kullanım hakkı doğrulanmış özgün arşiv belgelerinin rengi korunur. Görsellerde tarihi ve yevmiye.org adresini göster. Paylaşım metinleri dosyasına her postun metnini, doğrudan haber bağlantılarını, görsel künyesini ve lisans bağlantılarını yaz.
+- Dosyaları docs/mobil/YYYY-MM-DD/paylasim/ altında 01-ilk-yaprak.png, 02-rehberligin-gundemi.png, 03-manset-ve-saha.png ve paylasim-metinleri.txt adlarıyla hazırla. Tam paketi oluşturduktan sonra araclar/mobil-arsiv.py ile paylasim.html sayfasını ve Mobil bağlantılarını üret. PNG’lerin ve haber bağlantılarının canlıda çalıştığını doğrula. Hazırlığı aksayan paket için yazılı sayıyı bekletme.
+- Doğrulanmış kamusal bilgilerden oluşan standart üç görselli paketi her gün YEVMİYE’nin Mobil bölümünde ayrıca onaya sunmadan yayımla. Barış’a ait özel bilgiler için açık izin gerekir. Özel e-posta kaynaklarına ilişkin mevcut onay kuralını uygula.
+
 ## 24 Aralık 2026 — Güncel yayın ve devir standardı
 
 Bu bölüm 24 Aralık'ta Barış ile şekillenen geçerli kararların birleşik kaydıdır; eski biçim, yerleşim ve Nostalji uzunluğu kurallarına göre önceliklidir. Yayının bağımsız, Türkçe, kaynaklı meslek yayını olması; kişisel/gizli içerik ve e-posta haberlerine ilişkin onay sınırları; tek günlük sayı, arşiv ve iki adresin korunması değişmez.

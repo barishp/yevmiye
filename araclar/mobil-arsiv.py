@@ -197,6 +197,9 @@ def gallery(issue, directory, *, latest=False):
     permalink = (
         f'\n      <a href="{day}/">Bu sayının kalıcı bağlantısı</a>' if latest else ""
     )
+    if (directory / "paylasim").is_dir():
+        prefix = f"{day}/" if latest else ""
+        permalink += f'\n      <a href="{prefix}paylasim.html">Üç paylaşım görseli</a>'
     body = f"""    <header class="gallery-head">
       <h1><time datetime="{day}">{escape(title)}</time></h1>{permalink}
     </header>
@@ -204,6 +207,38 @@ def gallery(issue, directory, *, latest=False):
 {cards}
     </ol>"""
     return page(title, body, subpage=not latest, current="latest" if latest else "")
+
+
+def social_gallery(issue, directory):
+    package = directory / "paylasim"
+    if not package.is_dir():
+        return None
+    captions = package / "paylasim-metinleri.txt"
+    if captions.is_symlink() or not captions.is_file() or not captions.read_text(encoding="utf-8").strip():
+        raise ValueError("Paylaşım metinleri bulunamadı.")
+
+    day, edition = issue["date"], escape(string(issue, "title"))
+    posts = [
+        ("01-ilk-yaprak.png", "İlk Yaprak"),
+        ("02-rehberligin-gundemi.png", "Rehberliğin Gündemi"),
+        ("03-manset-ve-saha.png", "Manşet ve Saha"),
+    ]
+    cards = "\n".join(
+        render_card(
+            {"image": image, "title": title, "href": f"https://yevmiye.org/#yevmiye-{day}"},
+            package, day, "paylasim/", first=index == 0,
+        )
+        for index, (image, title) in enumerate(posts)
+    )
+    body = f"""    <header class="gallery-head">
+      <h1>Paylaşım görselleri · <time datetime="{day}">{edition}</time></h1>
+      <a href="./">Tarihli Mobil galeri</a>
+      <a href="paylasim/paylasim-metinleri.txt" download>Paylaşım metinleri ve görsel künyeleri</a>
+    </header>
+    <ol class="cards">
+{cards}
+    </ol>"""
+    return page("Paylaşım görselleri", body, subpage=True)
 
 
 def archive(issues):
@@ -247,6 +282,9 @@ def build(docs):
         try:
             issue = load_issue(manifest, available_dates)
             pages.append((manifest.parent / "index.html", gallery(issue, manifest.parent)))
+            social = social_gallery(issue, manifest.parent)
+            if social:
+                pages.append((manifest.parent / "paylasim.html", social))
             issues.append(issue)
         except (OSError, ValueError) as error:
             raise ValueError(f"{manifest}: {error}") from error
