@@ -144,10 +144,14 @@
       }
       var article = doc.querySelector("article.yv");
       if (!article) return result;
-      var oldHeadings = function() { return additionalYvHeadings(article).filter(function(node){return node.id.indexOf("hafta-guncel-") === 0;}); };
+      var field = yvFieldHead(article);
+      var dailyCards = field?.nextElementSibling;
+      var durable = function(node) {
+        return !node.closest(".yv-inanc") && (!dailyCards?.contains(node) || !!node.closest("[data-haftalik]"));
+      };
       var exact = function(node) { return node.id; };
       if (!edition.birlesik) {
-        group("Güncel ve ziyaretçilerle sohbet", additionalYvHeadings(article), exact);
+        group("Haberler ve ziyaretçilerle sohbet", additionalYvHeadings(article).filter(durable), exact);
         return result;
       }
       assignArchiveTargets(article,"gundem");
@@ -156,10 +160,12 @@
       if (!contents) return result;
       assignYvContentTargets(contents.groups);
       group("Gündem", contents.groups[1][1], exact);
-      group("Güncel", contents.groups[0][1].filter(function(node){return node.id!=="tema-baslik";}), exact);
+      group("Haberler", contents.groups[0][1].filter(function(node){return node.id!=="tema-baslik" && durable(node);}), exact);
       group("Nostalji ve konu", archiveHeadings(article,"nostaljik")
         .filter(function(node){return node.id;}).concat(contents.groups[0][1].filter(function(node){return node.id==="tema-baslik";})), exact);
-      group("Ziyaretçilerle sohbet", oldHeadings(), exact);
+      group("Ziyaretçilerle sohbet", additionalYvHeadings(article).filter(function(node){
+        return node.id.indexOf("hafta-guncel-") === 0 && durable(node);
+      }), exact);
       return result;
     }).catch(function () {
       result.unavailable = true;
@@ -171,7 +177,28 @@
     var daily = yv.data.gunler.map(function(g){return Object.assign({type:"daily"},g);});
     var nostalgia = (hf.data?.haftalar || []).map(function(g){return Object.assign({type:"weekly-nostaljik"},g);});
     var agenda = data.sayilar.map(function(g){return Object.assign({type:"weekly-gundem"},g);});
-    weekPage.show(daily.concat(nostalgia, agenda), latest.tarih, week, dedicated, indexWeekEdition);
+    var selection = weekPage.show(daily.concat(nostalgia, agenda), latest.tarih, week, dedicated, indexWeekEdition);
+    if (dedicated && frontPage) {
+      frontPage.showArchive(selection.range);
+      if (selection.active) frontPage.showDaily(document.getElementById("week-today"), readTodayField());
+    }
+  }
+  var istanbulDate = new Intl.DateTimeFormat("sv-SE", {timeZone:"Europe/Istanbul", year:"numeric", month:"2-digit", day:"2-digit"});
+  function yvFieldHead(root) {
+    return Array.from(root?.querySelectorAll(".yv-h") || []).find(function(head){
+      return head.textContent.indexOf("bugünün sahası") !== -1;
+    });
+  }
+  function readTodayField() {
+    var date = istanbulDate.format(new Date());
+    var edition = yv.data?.gunler.find(function(g){return g.tarih===date;});
+    if (!edition) return {date:date, article:Promise.resolve(null)};
+    var article = getText(edition.dosya).then(function(html){
+      var node = new DOMParser().parseFromString(html,"text/html").querySelector("article.yv");
+      if (node) groupYvSky(node);
+      return node;
+    }).catch(function(){return null;});
+    return {date:date, article:article, href:"#yevmiye-"+date+(edition.birlesik?"~gunun-sahasi":"")};
   }
   function nostalgiaExcerpt(story) {
     var paragraph=story?.querySelector("p:not(.birlesik-etiket, .yv-not, figcaption p)");
@@ -536,7 +563,7 @@
     yvToggle.textContent = open ? "Kısalt" : (yvBox.querySelector("#gunun-gundemi") ? "Günün saha ayrıntılarını oku" : "Yevmiye’nin tamamını oku · 4–5 dk");
   }
   function yvContentHeadings(article) {
-    var saha=Array.from(article.querySelectorAll(".yv-h")).find(function(h){return h.textContent.indexOf("bugünün sahası")!==-1;});
+    var saha=yvFieldHead(article);
     if (!saha) return null;
     var fieldCards = saha.nextElementSibling ? Array.from(saha.nextElementSibling.querySelectorAll(".yv-item")) : [];
     var all=function(q){return Array.from(article.querySelectorAll(q));};
@@ -582,6 +609,10 @@
         var li=document.createElement("li"),a=document.createElement("a");a.href="#"+node.id;a.textContent=(node.id==="tema-baslik"?"KONU · ":"")+node.textContent.trim();
         a.addEventListener("click",function(e){
           e.preventDefault();
+          if(node.closest("[hidden]")) {
+            window.location.hash="yevmiye-"+article.dataset.tarih+"~"+node.id;
+            return;
+          }
           if(node.closest(".yv-detay"))setYvOpen(true);
           if(!node.hasAttribute("tabindex"))node.setAttribute("tabindex","-1");
           jump(node.id);node.focus({preventScroll:true});
@@ -633,6 +664,22 @@
     var next=details.nextElementSibling;
     while(next){var following=next.nextElementSibling;details.appendChild(next);next=following;}
   }
+  function groupYvSky(root) {
+    // Gündüzde doğuş / batış ve süreyi tek görsel kutuda birleştir.
+    var sky=root.querySelector(".yv-sky");
+    if(sky){
+      var items=Array.from(sky.children);
+      function byName(name){return items.find(function(li){var b=li.querySelector("b");return b&&b.textContent.trim().toLocaleLowerCase("tr-TR")===name;});}
+      var rise=byName("gün doğumu"),set=byName("gün batımı"),day=byName("gündüz");
+      if(rise&&set&&day){
+        var times=document.createElement("div");times.className="yv-gunes-saatleri";
+        [rise,set].forEach(function(li){var part=document.createElement("div");while(li.firstChild)part.appendChild(li.firstChild);times.appendChild(part);li.remove();});
+        day.insertBefore(times,day.firstChild);day.classList.add("yv-gunduz");
+        sky.classList.add("yv-sky-grouped");
+      }
+      items.forEach(function(li){if(/meteor/i.test((li.querySelector("b")||{}).textContent||""))li.classList.add("yv-meteor");});
+    }
+  }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
     var list = yv.data.gunler, g = list[0], version = routeVersion;
@@ -642,20 +689,7 @@
       if (version !== routeVersion) return;
       yvBox.innerHTML = html;
       if (g.tarih >= monochromeStart) yvBox.querySelector(".yv-birlesik")?.classList.add("yv-siyah-beyaz");
-      // Gündüzde doğuş / batış ve süreyi tek görsel kutuda birleştir.
-      var sky=yvBox.querySelector(".yv-birlesik .yv-sky");
-      if(sky){
-        var items=Array.from(sky.children);
-        function byName(name){return items.find(function(li){var b=li.querySelector("b");return b&&b.textContent.trim().toLocaleLowerCase("tr-TR")===name;});}
-        var rise=byName("gün doğumu"),set=byName("gün batımı"),day=byName("gündüz");
-        if(rise&&set&&day){
-          var times=document.createElement("div");times.className="yv-gunes-saatleri";
-          [rise,set].forEach(function(li){var part=document.createElement("div");while(li.firstChild)part.appendChild(li.firstChild);times.appendChild(part);li.remove();});
-          day.insertBefore(times,day.firstChild);day.classList.add("yv-gunduz");
-          sky.classList.add("yv-sky-grouped");
-        }
-        items.forEach(function(li){if(/meteor/i.test((li.querySelector("b")||{}).textContent||""))li.classList.add("yv-meteor");});
-      }
+      if (g.birlesik) groupYvSky(yvBox);
 
       // Takvim yaprağını sayı metninde sakla (arşiv ve ses işlevleri için),
       // görünür eşini yalnız birleşik sayı görünümünde logo altına al.
@@ -692,7 +726,7 @@
       setYvOpen(!!g.birlesik || g.tarih !== list[0].tarih);
       if (frontPage && g.birlesik && g === list[0] && !location.hash) {
         requestAnimationFrame(function () {
-          if (version === routeVersion && !location.hash) frontPage.show(yvBox, jump);
+          if (version === routeVersion && !location.hash) frontPage.show(yvBox, jump, weekPage?.rangeFor(g.tarih), readTodayField());
         });
       }
       if (scrollTarget) {

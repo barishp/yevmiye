@@ -38,6 +38,10 @@
     return [new Date(Math.max(monday, timestamp(start))), new Date(monday + 6 * dayMs)];
   }
 
+  function windowFor(number) {
+    return datesOf(number).map(date => date.toISOString().slice(0, 10));
+  }
+
   function range(number, includeYear) {
     const [from, to] = datesOf(number);
     const beginning = from.getUTCFullYear() !== to.getUTCFullYear() ? years.format(from) :
@@ -112,6 +116,7 @@
     version++;
     section.hidden = true;
     pinned.hidden = true;
+    document.getElementById("week-today").replaceChildren();
   }
 
   function show(editions, latest, requested, dedicated, loadEdition) {
@@ -157,10 +162,11 @@
       if (currentVersion !== version || !result.length) return;
       days.replaceChildren(...result);
     });
+    return {active: number === current, range: windowFor(number)};
   }
 
   selector.addEventListener("change", () => {
     location.hash = "hafta-" + selector.value;
   });
-  window.YevmiyeHaftalar = { show, hide };
+  window.YevmiyeHaftalar = { show, hide, rangeFor: date => windowFor(weekOf(date)) };
 })();

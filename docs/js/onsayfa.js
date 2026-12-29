@@ -7,6 +7,7 @@
   const archiveStatus = archive.querySelector(".front-archive-status");
   const promo = document.getElementById("paper-promo");
   let archiveRequest;
+  let archiveVersion = 0;
 
   const december27 = {
     date: "2026-12-27",
@@ -72,6 +73,7 @@
     const page = new DOMParser().parseFromString(await response.text(), "text/html");
     const selections = Array.from(page.querySelectorAll(".archive-selection[data-selection-page]"), group => ({
       label: group.querySelector(".selection-title").textContent.trim(),
+      date: /^(\d{4}-\d{2}-\d{2})\/$/.exec(group.dataset.selectionPage)?.[1],
       url: new URL(group.dataset.selectionPage, archiveUrl),
       cards: group.querySelectorAll(".archive-grid .press-card"),
     }));
@@ -106,6 +108,7 @@
 
   function renderSelection(selection) {
     const group = make("section", "front-archive-selection");
+    group.dataset.selectionDate = selection.date;
     group.append(make("h3", "front-selection-title", selection.label));
     const list = make("ul", "front-clippings");
     selection.cards.forEach(card => {
@@ -117,21 +120,31 @@
     return group;
   }
 
-  function showArchive() {
+  function showArchive(range) {
+    if (!range) return Promise.resolve(null);
+    const ticket = ++archiveVersion;
     archive.hidden = false;
-    if (archiveRequest) return archiveRequest;
     archiveStatus.hidden = false;
     archiveStatus.textContent = "Kupürler yükleniyor…";
-    archiveRequest = readArchive().then(items => {
-      selections.replaceChildren(...items.map(renderSelection));
-      archiveStatus.hidden = true;
-      return items[0];
+    selections.replaceChildren();
+    if (!archiveRequest) {
+      archiveRequest = readArchive().catch(error => {
+        archiveRequest = null;
+        throw error;
+      });
+    }
+    return archiveRequest.then(items => {
+      if (ticket !== archiveVersion) return null;
+      const visible = items.filter(item => item.date && item.date >= range[0] && item.date <= range[1])
+        .sort((a, b) => b.date.localeCompare(a.date));
+      selections.replaceChildren(...visible.map(renderSelection));
+      archiveStatus.hidden = visible.length > 0;
+      if (!visible.length) archiveStatus.textContent = "Bu hafta için yayımlanmış gazete seçkisi bulunmuyor.";
+      return visible[0] || null;
     }).catch(() => {
-      archiveStatus.textContent = "Kupürler yüklenemedi. Arşivden açabilirsiniz.";
-      archiveRequest = null;
+      if (ticket === archiveVersion) archiveStatus.textContent = "Kupürler yüklenemedi. Arşivden açabilirsiniz.";
       return null;
     });
-    return archiveRequest;
   }
 
   function foldContents(contents) {
@@ -200,12 +213,11 @@
     return sentenceBoundary?.segment(text).containing(0)?.segment.trim() || text.trim();
   }
 
-  function addFieldPanel(root, body, field, before, jump) {
-    const date = body.closest("article[data-tarih]")?.dataset.tarih;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
-
-    const cards = field?.nextElementSibling?.querySelectorAll(".yv-item h4") || [];
-    const weatherHeading = Array.from(cards).find(node => node.textContent.trim() === "Hava ve deniz");
+  function renderFieldPanel(article, date, href) {
+    const field = Array.from(article?.querySelectorAll(".yv-h") || [])
+      .find(node => node.textContent.includes("bugünün sahası"));
+    const cards = Array.from(field?.nextElementSibling?.querySelectorAll(".yv-item h4") || []);
+    const weatherHeading = cards.find(node => node.textContent.trim() === "Hava ve deniz");
     const reports = weatherHeading?.parentElement.querySelectorAll(
       ":scope > p:not(.yv-etki, .yv-not), :scope > .yv-detay > p",
     ) || [];
@@ -213,19 +225,22 @@
     const wind = Array.from(reports).slice(1).map(textWithoutSources)
       .find(text => /rüzg[âa]r|Marmara|dalga/i.test(text));
     const fish = seasonalFish.filter(item => item.months.includes(date.slice(5, 7)));
-    if (!weather && !wind && !fish.length) return;
-
-    const panel = make("nav", "paper-field-panel");
-    panel.setAttribute("aria-labelledby", "paper-field-title");
+    const panel = make("section", "paper-field-panel");
+    panel.dataset.fieldDate = date;
+    panel.setAttribute("aria-label", "Bugünün sahası");
     const header = make("header", "paper-field-heading");
-    const title = make("h3", "", "Saha ve takvim");
-    title.id = "paper-field-title";
+    const title = make("h3", "", "Bugünün sahası");
     const label = new Intl.DateTimeFormat("tr-TR", {
       day: "numeric", month: "long", weekday: "long", timeZone: "UTC",
     }).format(new Date(date + "T12:00:00Z"));
     const time = make("time", "", label);
     time.dateTime = date;
     header.append(title, time);
+    panel.append(header);
+    if (!field) {
+      panel.append(make("p", "paper-field-link", "Bugünün saha bilgileri henüz yayında değil."));
+      return panel;
+    }
     const grid = make("dl", "paper-field-grid");
     function entry(label, value) {
       const item = make("div");
@@ -237,6 +252,11 @@
     }
     if (weather) entry("Hava tahmini", weather);
     if (wind) entry("Rüzgâr ve deniz", wind);
+    for (const label of ["Deniz ulaşımı", "Kara ulaşımı", "Müzeler ve ören yerleri"]) {
+      const heading = cards.find(node => node.textContent.trim() === label);
+      const text = firstSentence(textWithoutSources(heading?.parentElement.querySelector(".yv-kisa, p")));
+      if (text) entry(label, text);
+    }
     if (fish.length) {
       const choices = make("span");
       fish.forEach((item, index) => {
@@ -254,16 +274,25 @@
         description.append(archive);
       }
     }
-    panel.append(header, grid);
-    if (weatherHeading?.id) {
-      const more = issueLink({ target: weatherHeading.id }, root, date, jump);
-      if (more) {
-        more.classList.add("paper-field-link");
-        more.textContent = "Hava ve deniz ayrıntıları ↓";
-        panel.append(more);
-      }
+    panel.append(grid);
+    if (href) {
+      const more = make("a", "paper-field-link", "Bugünün saha ayrıntılarını aç →");
+      more.href = href;
+      panel.append(more);
     }
-    before.before(panel);
+    return panel;
+  }
+
+  function showDaily(target, today, skyCopy = false) {
+    if (!today) return;
+    const job = make("div", "paper-daily-inner");
+    target.replaceChildren(job);
+    today.article.then(article => {
+      if (!job.isConnected) return;
+      const sky = skyCopy && article?.querySelector(".yv-sky");
+      if (sky) job.append(sky.cloneNode(true));
+      job.append(renderFieldPanel(article, today.date, today.href));
+    });
   }
 
   function dailyStories(body, mobile) {
@@ -326,6 +355,7 @@
     link.addEventListener("click", event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
           event.shiftKey || event.altKey) return;
+      if (target.closest("[hidden]")) return;
       event.preventDefault();
       const details = target.closest("details");
       if (details) details.open = true;
@@ -413,12 +443,12 @@
     container.append(slot);
   }
 
-  async function showPrintDetails(root, body, lead, jump, selectionsReady) {
+  async function showPrintDetails(root, body, lead, jump, selectionsReady, today) {
     const edition = body.closest("article[data-tarih]");
     const date = edition?.dataset.tarih;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
     promo.replaceChildren();
-    if (date === december27.date) {
+    if (date === december27.date && date === today) {
       december27.highlights.forEach(item => addPromo(item, root, date, jump));
       const digest = addDigest(december27.briefs, root, date, lead, jump);
       const photos = december27.marginPhotos;
@@ -437,9 +467,13 @@
     const mobile = await mobilStories(date);
     if (!current()) return;
 
-    const stories = dailyStories(body, mobile);
+    const stories = date === today ? dailyStories(body, mobile) :
+      Array.from(body.querySelectorAll("#gunun-gundemi .birlesik-kart h3[id]")).map(heading => ({
+        title: heading.textContent.trim(), target: heading.id, visual: storyVisual(heading),
+        summary: firstSentence(textWithoutSources(heading.closest(".birlesik-kart").querySelector("p"))),
+      }));
     const local = stories.find(item => item.event && item.visual) || stories.find(item => item.visual) || stories[0];
-    if (local) addPromo({ section: "İstanbul", ...local, ...local.visual }, root, date, jump);
+    if (local) addPromo({ section: date === today ? "İstanbul" : "Gündem", ...local, ...local.visual }, root, date, jump);
 
     const nostalgia = body.querySelector("#nostaljik-baslik");
     if (nostalgia) addPromo({
@@ -455,6 +489,7 @@
   }
 
   function hide() {
+    archiveVersion++;
     archive.hidden = true;
     promo.hidden = true;
     if (!document.body.classList.contains("frontpage-on")) return false;
@@ -462,8 +497,8 @@
     return true;
   }
 
-  function show(root, jump) {
-    const selectionsReady = showArchive();
+  function show(root, jump, range, today) {
+    const selectionsReady = showArchive(range);
     const body = root.querySelector(".yv-birlesik > .yv-body");
     const agenda = body?.querySelector(":scope > #gunun-gundemi");
     const cards = agenda?.querySelectorAll(":scope > .birlesik-kart");
@@ -474,13 +509,37 @@
 
     const faith = body.querySelector(":scope > .yv-inanc");
     const field = body.querySelector(":scope > #gunun-sahasi");
-    if (faith) foldFaith(faith);
+    const dailyMismatch = today && body.closest("article[data-tarih]")?.dataset.tarih !== today.date;
+    if (dailyMismatch) {
+      [faith, field, field?.nextElementSibling, ...body.querySelectorAll(":scope > .yv-sky, :scope > .yv-intro")]
+        .filter(Boolean).forEach(node => { node.hidden = true; });
+    } else if (faith) {
+      foldFaith(faith);
+    }
     if (faith || field) {
       if (field) field.before(agenda);
       else faith.after(agenda);
       agenda.setAttribute("data-paper-lead", "");
     }
-    addFieldPanel(root, body, field, agenda, jump);
+    const daily = make("div", "paper-daily");
+    agenda.before(daily);
+    showDaily(daily, today, dailyMismatch);
+    if (dailyMismatch) {
+      const calendar = document.getElementById("mast-calendars");
+      calendar.hidden = true;
+      today.article.then(article => {
+        if (!daily.isConnected || !document.body.classList.contains("frontpage-on") || location.hash) return;
+        const leaf = article?.querySelector(":scope > .yv-leaf");
+        if (leaf) {
+          const time = make("time", "mast-today-date", new Intl.DateTimeFormat("tr-TR", {
+            day: "numeric", month: "long", timeZone: "UTC",
+          }).format(Date.parse(today.date + "T00:00:00Z")) + " takvimi");
+          time.dateTime = today.date;
+          calendar.replaceChildren(time, leaf.cloneNode(true));
+          calendar.hidden = false;
+        }
+      });
+    }
     const [lead, ...support] = cards;
     lead.classList.add("paper-lead");
     if (support.length) {
@@ -489,8 +548,8 @@
       agenda.append(column);
     }
     document.body.classList.add("frontpage-on");
-    showPrintDetails(root, body, lead, jump, selectionsReady);
+    showPrintDetails(root, body, lead, jump, selectionsReady, today?.date);
   }
 
-  window.YevmiyeOnSayfa = { show, hide };
+  window.YevmiyeOnSayfa = { show, hide, showArchive, showDaily };
 })();

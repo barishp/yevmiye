@@ -78,3 +78,18 @@
   .week-topics { columns: 1; }
   .week-edition, .week-day-heading { padding-inline: .38rem; }
 }
+
+#week-today:not(:empty) { margin-top: .8rem; }
+#week-today .paper-field-panel {
+  --front-ink: var(--week-ink);
+  --front-muted: #5a5147;
+  --front-rust: var(--week-rust);
+  --front-rule: var(--week-rule);
+}
+
+.mast-today-date {
+  display: block;
+  margin-bottom: .3rem;
+  color: #674636;
+  font: 600 .86rem/1.2 "Source Sans 3", system-ui, sans-serif;
+}
