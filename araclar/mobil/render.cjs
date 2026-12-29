@@ -4,6 +4,12 @@ const { parseArgs } = require("node:util");
 
 const WIDTH = 1080;
 const HEIGHT = 1350;
+const summaryCards = [
+  { slug: "02-rehberligin-gundemi", min: 1, max: 3 },
+  { slug: "03-manset-ve-saha", min: 1, max: 3, hasLead: true },
+  { slug: "04-nostalji", min: 1, max: 2, hasLead: true },
+  { slug: "05-eski-gazete-arsivi", min: 1, max: 3 },
+];
 const mimeTypes = new Map([
   [".jpg", "image/jpeg"],
   [".jpeg", "image/jpeg"],
@@ -45,15 +51,54 @@ function slug(value, field) {
   return value;
 }
 
+function photoKey(value, field, photos) {
+  const key = text(value, field);
+  requireField(Object.hasOwn(photos, key), field, "girilen anahtar photos içinde bulunamadı.");
+  return key;
+}
+
+function validateSummaryCards(cards, photos) {
+  requireField(cards.length === summaryCards.length, "cards", "günlük özette dört bölüm kartı olmalı.");
+  for (const [index, spec] of summaryCards.entries()) {
+    const field = "cards[" + index + "]";
+    const card = object(cards[index], field);
+    requireField(card.slug === spec.slug, field + ".slug", spec.slug + " olmalı.");
+    text(card.section, field + ".section");
+    requireField((card.lead !== undefined) === Boolean(spec.hasLead), field + ".lead",
+      spec.hasLead ? "ana haber gerekli." : "bu bölüm satırlardan oluşur.");
+    const items = array(card.items, field + ".items");
+    requireField(items.length >= spec.min && items.length <= spec.max, field + ".items",
+      (spec.min === spec.max ? spec.min : spec.min + "–" + spec.max) + " satır olmalı.");
+
+    const entries = items.map((item, offset) => ({ item, field: field + ".items[" + offset + "]" }));
+    if (spec.hasLead) entries.unshift({ item: card.lead, field: field + ".lead", hasLead: true });
+    let images = 0;
+    for (const entry of entries) {
+      const item = object(entry.item, entry.field);
+      text(item.title, entry.field + ".title");
+      text(item.summary, entry.field + ".summary");
+      if (item.label !== undefined) text(item.label, entry.field + ".label");
+      if (item.photo === undefined && !entry.hasLead) continue;
+      photoKey(item.photo, entry.field + ".photo", photos);
+      images++;
+    }
+    requireField(images > 0, field, "en az bir fotoğraf veya özgün belge görseli gerekli.");
+  }
+}
+
 function validateManifest(data) {
   object(data, "girdi");
+  requireField(data.format === undefined || data.format === "daily-summary", "format",
+    "günlük özet için daily-summary kullanın.");
+  const dailySummary = data.format === "daily-summary";
   const issue = object(data.issue, "issue");
   text(issue.date, "issue.date");
   text(issue.weekday, "issue.weekday");
   const cta = text(issue.cta ?? "yevmiye.org", "issue.cta");
 
   const leaf = object(data.leaf, "leaf");
-  const leafSlug = slug(leaf.slug ?? "00-ilk-yaprak", "leaf.slug");
+  const leafSlug = slug(leaf.slug ?? (dailySummary ? "01-ilk-yaprak" : "00-ilk-yaprak"), "leaf.slug");
+  if (dailySummary) requireField(leafSlug === "01-ilk-yaprak", "leaf.slug", "01-ilk-yaprak olmalı.");
   text(leaf.intro, "leaf.intro");
   for (const [index, entry] of array(leaf.calendars, "leaf.calendars", 1).entries()) {
     const field = "leaf.calendars[" + index + "]";
@@ -81,8 +126,13 @@ function validateManifest(data) {
   }
 
   const photos = object(data.photos ?? {}, "photos");
+  const cards = array(data.cards, "cards");
+  if (dailySummary) {
+    validateSummaryCards(cards, photos);
+    return { issue: { ...issue, cta }, leaf: { ...leaf, slug: leafSlug }, cards, photos, dailySummary };
+  }
   const seen = new Set([leafSlug]);
-  for (const [index, card] of array(data.cards, "cards").entries()) {
+  for (const [index, card] of cards.entries()) {
     const field = "cards[" + index + "]";
     object(card, field);
     const name = slug(card.slug, field + ".slug");
@@ -93,10 +143,9 @@ function validateManifest(data) {
     if (card.summary !== undefined) text(card.summary, field + ".summary");
     requireField(card.cover === undefined || typeof card.cover === "boolean", field + ".cover", "true veya false olmalı.");
     requireField(card.photo != null, field + ".photo", "haber kartında bir fotoğraf veya özgün belge görseli gerekli.");
-    const key = text(card.photo, field + ".photo");
-    requireField(Object.hasOwn(photos, key), field + ".photo", "girilen anahtar photos içinde bulunamadı.");
+    photoKey(card.photo, field + ".photo", photos);
   }
-  return { issue: { ...issue, cta }, leaf: { ...leaf, slug: leafSlug }, cards: data.cards, photos };
+  return { issue: { ...issue, cta }, leaf: { ...leaf, slug: leafSlug }, cards, photos, dailySummary };
 }
 
 async function loadPhoto(entry, key, directory) {
@@ -126,13 +175,22 @@ async function loadInputs(manifest) {
   const directory = path.dirname(path.resolve(manifest));
   const data = validateManifest(JSON.parse(await readFile(manifest, "utf8")));
   const usedPhotos = new Map();
-  for (const card of data.cards) {
-    if (!usedPhotos.has(card.photo)) {
-      usedPhotos.set(card.photo, await loadPhoto(data.photos[card.photo], card.photo, directory));
-    }
+  const photoKeys = data.dailySummary ? data.cards.flatMap(card => [card.lead?.photo, ...card.items.map(item => item.photo)])
+    : data.cards.map(card => card.photo);
+  for (const key of new Set(photoKeys.filter(Boolean))) {
+    usedPhotos.set(key, await loadPhoto(data.photos[key], key, directory));
+  }
+  const first = { issue: data.issue, leaf: data.leaf, slug: data.leaf.slug, dailySummary: data.dailySummary };
+  if (data.dailySummary) {
+    const withPhoto = item => ({ ...item, photo: usedPhotos.get(item.photo) });
+    return [first, ...data.cards.map(card => ({
+      issue: data.issue,
+      slug: card.slug,
+      summaryCard: { ...card, lead: card.lead && withPhoto(card.lead), items: card.items.map(withPhoto) },
+    }))];
   }
   return [
-    { issue: data.issue, leaf: data.leaf, slug: data.leaf.slug },
+    first,
     ...data.cards.map(story => ({
       issue: data.issue,
       story: { ...story, photo: usedPhotos.get(story.photo) },
@@ -179,6 +237,12 @@ async function render(options) {
           const headings = leaf.toc.reduce((count, group) => count + group.items.length, 0);
           requireField(geometry.tocEntries === headings && geometry.calendarEntries === leaf.calendars.length &&
             geometry.skyEntries === leaf.sky.length, input.slug, "ilk yaprağın bütün girdileri ekrana yerleşmedi.");
+        }
+        if (input.summaryCard) {
+          const { items, lead } = input.summaryCard;
+          const images = items.filter(item => item.photo).length + Number(Boolean(lead?.photo));
+          requireField(geometry.summaryEntries === items.length + Number(Boolean(lead)) &&
+            geometry.summaryImages === images, input.slug, "özetin bütün satırları ve görselleri ekrana yerleşmedi.");
         }
         const png = await page.screenshot({ type: "png" });
         requireField(png.readUInt32BE(16) === WIDTH && png.readUInt32BE(20) === HEIGHT, input.slug, "PNG boyutu beklenenden farklı.");

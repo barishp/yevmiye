@@ -15,6 +15,14 @@ from urllib.parse import urlsplit
 PNG_NAME = re.compile(r"[a-z0-9][a-z0-9._-]*\.png", re.IGNORECASE)
 ANCHOR = re.compile(r"[a-zA-Z][a-zA-Z0-9_-]*")
 NEWS_VISUALS_FROM = date(2026, 12, 27)
+SUMMARY_FORMAT = "daily-summary"
+SUMMARY_CARDS = (
+    ("01-ilk-yaprak.png", "İlk Yaprak"),
+    ("02-rehberligin-gundemi.png", "Rehberliğin Gündemi"),
+    ("03-manset-ve-saha.png", "Manşet ve Saha"),
+    ("04-nostalji.png", "Nostalji"),
+    ("05-eski-gazete-arsivi.png", "Eski Gazete Arşivi"),
+)
 PUBLISHER_TEMPLATE = Path(__file__).with_name("yayinci-seridi.html").read_text(encoding="utf-8").rstrip()
 
 
@@ -60,6 +68,31 @@ def issue_href(value, day):
     return value
 
 
+def archive_href(value, day):
+    url = https_url(value)
+    if (
+        url.netloc != "yevmiye.org"
+        or url.path != f"/gazete-arsivi/{day}/"
+        or url.query
+        or (url.fragment and not ANCHOR.fullmatch(url.fragment))
+    ):
+        raise ValueError(f"Arşiv bağlantısı {day} seçkisine gitmeli: {value!r}")
+    return value
+
+
+def summary_links(links, day):
+    if not isinstance(links, list):
+        raise ValueError("Kart bağlantıları bir dizi olmalı.")
+    items = []
+    for link in links:
+        check_fields(link, ("title", "href"))
+        title = escape(string(link, "title"))
+        href = string(link, "href")
+        validator = archive_href if https_url(href).path.startswith("/gazete-arsivi/") else issue_href
+        items.append(f'<li><a href="{escape(validator(href, day))}">{title}</a></li>')
+    return '<ul class="card-links" aria-label="Karttaki yazılar">' + "".join(items) + '</ul>\n' if items else ""
+
+
 def read_png(path):
     if path.is_symlink() or not path.is_file():
         raise ValueError(f"PNG bulunamadı: {path.name}")
@@ -90,19 +123,21 @@ def photo_credit(photo):
     )
 
 
-def render_card(card, issue_path, day, image_prefix, *, first):
-    check_fields(card, ("image", "title", "href"), ("text", "photo"))
+def render_card(card, issue_path, day, image_prefix, *, first, summary=False, archive_card=False):
     name = string(card, "image")
     title = escape(string(card, "title"))
-    href = escape(issue_href(string(card, "href"), day))
+    validator = archive_href if archive_card else issue_href
+    href = escape(validator(string(card, "href"), day))
     text = string(card, "text", optional=True)
-    if not PNG_NAME.fullmatch(name):
+    if not summary and not PNG_NAME.fullmatch(name):
         raise ValueError(f"Yerel PNG dosya adı geçersiz: {name!r}")
     width, height = read_png(issue_path / name)
     src = escape(f"{image_prefix}{name}")
     loading = "" if first else ' loading="lazy"'
     credit = photo_credit(card["photo"]) if "photo" in card else ""
     description = f'<p class="card-text">{escape(text)}</p>' if text else ""
+    read_label = "Gazete Arşivi’ni aç" if archive_card else "YEVMİYE’de oku"
+    links = summary_links(card.get("links", []), day) if summary else ""
     return (
         f'<li><article class="card">\n'
         f'<h2>{title}</h2>\n'
@@ -110,10 +145,26 @@ def render_card(card, issue_path, day, image_prefix, *, first):
         f'<figure><a href="{src}" aria-label="{title} görselini aç">'
         f'<img src="{src}" alt="{title} kartı" width="{width}" height="{height}"{loading}></a>'
         f'{credit}</figure>\n'
-        f'<div class="card-actions"><a href="{href}" aria-label="{title} · YEVMİYE’de oku">YEVMİYE’de oku</a>'
+        f'<div class="card-actions"><a href="{href}" aria-label="{title} · {read_label}">{read_label}</a>'
         f'<a href="{src}" download aria-label="{title} · PNG indir">PNG indir</a></div>\n'
+        f'{links}'
         f'</article></li>'
     )
+
+
+def validate_summary(issue, directory, day):
+    if len(issue["cards"]) != len(SUMMARY_CARDS):
+        raise ValueError("Günlük özet tam beş kart içermeli.")
+    if (directory / "paylasim").is_symlink():
+        raise ValueError("Paylaşım dizini yerel olmalı.")
+    for card, (image, title) in zip(issue["cards"], SUMMARY_CARDS):
+        check_fields(card, ("image", "title", "href"), ("text", "photo", "links"))
+        if card["image"] != f"paylasim/{image}" or card["title"] != title:
+            raise ValueError(f"Günlük özette {title!r} ve paylasim/{image} sırası korunmalı.")
+    if string(issue["cards"][0], "href") != f"https://yevmiye.org/#yevmiye-{day}":
+        raise ValueError("İlk yaprak sayı açılışına bağlanmalı.")
+    if string(issue["cards"][-1], "href") != f"https://yevmiye.org/gazete-arsivi/{day}/":
+        raise ValueError("Eski Gazete Arşivi kartı tarihli seçki sayfasına bağlanmalı.")
 
 
 def load_issue(manifest, available_dates):
@@ -124,12 +175,17 @@ def load_issue(manifest, available_dates):
     if manifest.is_symlink() or manifest.parent.is_symlink():
         raise ValueError("Kart listesi ve sayı dizini yerel dosyalar olmalı.")
     issue = load_json(manifest)
-    check_fields(issue, ("date", "title", "cards"))
+    check_fields(issue, ("date", "title", "cards"), ("format",))
     if issue["date"] != day:
         raise ValueError("Kart listesinin tarihi dizin adıyla örtüşmüyor.")
     string(issue, "title")
     if not isinstance(issue["cards"], list) or not issue["cards"]:
         raise ValueError("Kart listesi boş.")
+    if "format" in issue:
+        if issue["format"] != SUMMARY_FORMAT:
+            raise ValueError("Kart biçimi tanınmadı.")
+        validate_summary(issue, manifest.parent, day)
+        return issue
     images = []
     for card in issue["cards"]:
         check_fields(card, ("image", "title", "href"), ("text", "photo"))
@@ -188,18 +244,25 @@ def page(title, body, *, subpage=False, current=""):
 """
 
 
-def gallery(issue, directory, *, latest=False):
-    day, title = issue["date"], string(issue, "title")
-    cards = "\n".join(
-        render_card(card, directory, day, f"{day}/" if latest else "", first=index == 0)
+def issue_cards(issue, directory, image_prefix=""):
+    summary = issue.get("format") == SUMMARY_FORMAT
+    return "\n".join(
+        render_card(card, directory, issue["date"], image_prefix, first=index == 0,
+                    summary=summary, archive_card=summary and index == len(SUMMARY_CARDS) - 1)
         for index, card in enumerate(issue["cards"])
     )
+
+
+def gallery(issue, directory, *, latest=False):
+    day, title = issue["date"], string(issue, "title")
+    cards = issue_cards(issue, directory, f"{day}/" if latest else "")
     permalink = (
         f'\n      <a href="{day}/">Bu sayının kalıcı bağlantısı</a>' if latest else ""
     )
     if (directory / "paylasim").is_dir():
         prefix = f"{day}/" if latest else ""
-        permalink += f'\n      <a href="{prefix}paylasim.html">Üç paylaşım görseli</a>'
+        label = "Beş paylaşım görseli" if issue.get("format") == SUMMARY_FORMAT else "Üç paylaşım görseli"
+        permalink += f'\n      <a href="{prefix}paylasim.html">{label}</a>'
     body = f"""    <header class="gallery-head">
       <h1><time datetime="{day}">{escape(title)}</time></h1>{permalink}
     </header>
@@ -218,18 +281,16 @@ def social_gallery(issue, directory):
         raise ValueError("Paylaşım metinleri bulunamadı.")
 
     day, edition = issue["date"], escape(string(issue, "title"))
-    posts = [
-        ("01-ilk-yaprak.png", "İlk Yaprak"),
-        ("02-rehberligin-gundemi.png", "Rehberliğin Gündemi"),
-        ("03-manset-ve-saha.png", "Manşet ve Saha"),
-    ]
-    cards = "\n".join(
-        render_card(
-            {"image": image, "title": title, "href": f"https://yevmiye.org/#yevmiye-{day}"},
-            package, day, "paylasim/", first=index == 0,
+    if issue.get("format") == SUMMARY_FORMAT:
+        cards = issue_cards(issue, directory)
+    else:
+        cards = "\n".join(
+            render_card(
+                {"image": image, "title": title, "href": f"https://yevmiye.org/#yevmiye-{day}"},
+                package, day, "paylasim/", first=index == 0,
+            )
+            for index, (image, title) in enumerate(SUMMARY_CARDS[:3])
         )
-        for index, (image, title) in enumerate(posts)
-    )
     body = f"""    <header class="gallery-head">
       <h1>Paylaşım görselleri · <time datetime="{day}">{edition}</time></h1>
       <a href="./">Tarihli Mobil galeri</a>

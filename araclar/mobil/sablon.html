@@ -153,6 +153,50 @@
   .leaf .foot { min-height: auto; font-size: calc(21px * var(--scale)); }
   .cta { color: var(--red); font: 600 calc(32px * var(--scale))/1.1 var(--body); text-align: right; }
   .leaf .cta { font-size: calc(33px * var(--scale)); line-height: 1.03; }
+  .summary-card .content > h1 {
+    padding: calc(25px * var(--scale)) 0 calc(20px * var(--scale));
+    font: 400 calc(69px * var(--scale))/1.04 var(--headline);
+    letter-spacing: -.027em;
+    text-wrap: balance;
+  }
+  .summary-lead {
+    display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: calc(24px * var(--scale)); align-items: center;
+    padding: calc(18px * var(--scale)) 0 calc(23px * var(--scale));
+    border-top: 2px solid var(--rule);
+  }
+  .summary-lead h2 {
+    font: 400 calc(49px * var(--scale))/1.03 var(--headline);
+    letter-spacing: -.025em; text-wrap: pretty;
+  }
+  .summary-lead .summary {
+    margin-top: calc(10px * var(--scale));
+    font-size: calc(31px * var(--scale));
+  }
+  .summary-card .summary { text-wrap: pretty; }
+  .summary-lead .photo-box { height: calc(395px * var(--scale)); }
+  .has-lead .summary-lead + .summary-rows .summary-row { min-height: calc(132px * var(--scale)); }
+  .has-lead .summary-row .photo-box { height: calc(115px * var(--scale)); }
+  .summary-rows { margin: 0; padding: 0; list-style: none; }
+  .summary-row {
+    display: grid; grid-template-columns: minmax(0, 1fr);
+    gap: calc(20px * var(--scale)); align-items: center;
+    min-height: calc(235px * var(--scale)); padding: calc(14px * var(--scale)) 0;
+    border-top: 1px solid var(--rule);
+  }
+  .summary-row.with-photo { grid-template-columns: minmax(0, 28fr) minmax(0, 72fr); }
+  .summary-row h2 {
+    font: 600 calc(43px * var(--scale))/1.04 var(--heading);
+    letter-spacing: -.018em; text-wrap: pretty;
+  }
+  .summary-row .summary { margin-top: calc(6px * var(--scale)); }
+  .summary-row .kicker { margin-bottom: calc(6px * var(--scale)); }
+  .summary-row .photo-box { height: calc(152px * var(--scale)); }
+  .summary-figure figcaption {
+    padding-top: calc(6px * var(--scale)); gap: calc(3px * var(--scale));
+    font-size: calc(22px * var(--scale));
+  }
+  .summary-row .summary-figure figcaption, .summary-figure .credit { font-size: calc(20px * var(--scale)); }
 </style>
 </head>
 <body>
@@ -260,25 +304,59 @@
     if (side.childElementCount) contents.append(side);
   }
 
-  async function showStory(story) {
+  function showStory(story) {
     put(".story-heading .kicker", story.section);
     put(".story-heading h1", story.title);
     if (story.summary) {
       put(".summary", story.summary);
       select(".summary").hidden = false;
     }
-    const photo = story.photo;
-    const image = select(".photo-box img");
+    return showPhoto(select("figure"), story.photo);
+  }
+
+  function showPhoto(figure, photo) {
+    const image = figure.querySelector("img");
     image.alt = photo.alt || photo.caption;
     image.src = photo.data;
     image.classList.toggle("monochrome", photo.monochrome);
-    put(".caption", photo.caption + (photo.monochrome ? " · Siyah-beyaz sunum" : ""));
+    figure.querySelector(".caption").textContent = photo.caption + (photo.monochrome ? " · Siyah-beyaz sunum" : "");
     const source = element("a", photo.source);
     source.href = photo.page;
     const license = element("a", photo.license);
     license.href = photo.licenseUrl;
-    select(".credit").append(photo.artist, " · ", source, " · ", license);
-    await image.decode();
+    figure.querySelector(".credit").append(photo.artist, " · ", source, " · ", license);
+    return image.decode();
+  }
+
+  function summaryEntry(block, item, pendingPhotos) {
+    if (item.photo) {
+      const figure = document.querySelector("#story-content").content.querySelector("figure").cloneNode(true);
+      figure.className = "summary-figure";
+      block.classList.add("with-photo");
+      block.append(figure);
+      pendingPhotos.push(showPhoto(figure, item.photo));
+    }
+    const copy = element("div");
+    if (item.label) copy.append(element("p", item.label, "kicker"));
+    copy.append(element("h2", item.title), element("p", item.summary, "summary"));
+    block.append(copy);
+    return block;
+  }
+
+  async function showSummary(summary) {
+    const pendingPhotos = [];
+    content.replaceChildren(element("h1", summary.section));
+    if (summary.lead) {
+      card.classList.add("has-lead");
+      const lead = element("article", "", "summary-lead");
+      content.append(summaryEntry(lead, summary.lead, pendingPhotos));
+    }
+    const rows = element("ul", "", "summary-rows");
+    for (const item of summary.items) {
+      rows.append(summaryEntry(element("li", "", "summary-row"), item, pendingPhotos));
+    }
+    content.append(rows);
+    await Promise.all(pendingPhotos);
   }
 
   function fits() {
@@ -296,18 +374,28 @@
   window.renderMobil = async function renderMobil(data) {
     const leaf = data.leaf;
     const story = data.story;
+    const summary = data.summaryCard;
     card.className = "card";
     if (leaf) card.classList.add("leaf");
     if (story?.cover) card.classList.add("cover");
+    if (summary) card.classList.add("summary-card");
     put(".date", data.issue.date);
     put(".weekday", data.issue.weekday);
     put(".cta", data.issue.cta);
     put(".footer-label", leaf ? "Yazılı ve sesli sayı" : "Sayıyı oku");
 
-    const template = document.querySelector(leaf ? "#leaf-content" : "#story-content");
-    content.replaceChildren(template.content.cloneNode(true));
-    if (leaf) showLeaf(leaf);
-    else await showStory(story);
+    if (summary) {
+      await showSummary(summary);
+    } else {
+      const template = document.querySelector(leaf ? "#leaf-content" : "#story-content");
+      content.replaceChildren(template.content.cloneNode(true));
+      if (leaf) {
+        if (data.dailySummary) put("#intro-heading", "İlk Yaprak");
+        showLeaf(leaf);
+      } else {
+        await showStory(story);
+      }
+    }
     const queries = ['700 49px Maarif', '400 65px "Atlas Manşet"', '600 35px "EB Garamond"',
       '400 24px "Source Sans 3"', '600 24px "Source Sans 3"'];
     const fonts = await Promise.all(queries.map(query => document.fonts.load(query)));
@@ -324,6 +412,8 @@
           tocEntries: select(".contents")?.querySelectorAll("li").length || 0,
           calendarEntries: select(".calendar")?.childElementCount || 0,
           skyEntries: select(".sky")?.querySelectorAll(".sun-row > div, .prayers, .sky-note").length || 0,
+          summaryEntries: content.querySelectorAll(".summary-lead, .summary-row").length,
+          summaryImages: content.querySelectorAll(".summary-figure img").length,
         };
       }
     }

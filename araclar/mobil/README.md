@@ -1,5 +1,22 @@
 # YEVMİYE mobil görselleri
 
+## Günlük beş kart
+
+`node araclar/mobil/render.cjs --manifest /hazirlik/mobil.json --out docs/mobil/YYYY-MM-DD/paylasim --chromium /usr/bin/chromium` komutunu günlük özet girdisiyle çalıştır. Girdide `format: "daily-summary"` yaz ve aşağıdaki `issue`, `leaf` ve `photos` yapısını kullan. `leaf.slug` yazılırsa `01-ilk-yaprak` olmalı. `cards` dizisinde şu dört girdiyi sırala:
+
+| `slug` | `section` | İçerik |
+|---|---|---|
+| `02-rehberligin-gundemi` | Rehberliğin Gündemi | `items` içinde 1–3 kısa haber |
+| `03-manset-ve-saha` | Manşet ve Saha | `lead` içinde ana haber, `items` içinde 1–3 saha notu |
+| `04-nostalji` | Nostalji | `lead` içinde ana anlatı, `items` içinde 1–2 ayrıntı |
+| `05-eski-gazete-arsivi` | Eski Gazete Arşivi | `items` içinde aynı tarihli seçkiden 1–3 kupür özeti |
+
+`lead` ve `items` girdilerinde `title` ve `summary` bulunur. `label` kısa konu veya nüsha künyesidir. `photo`, `photos` içindeki bir görsel anahtarıdır ve `lead` için gereklidir. İlk Yaprak hariç her kartta en az bir doğrulanmış fotoğraf veya belge bulunur. Özgün kupür, serlevha veya arşiv belgesinde `kind: "archive-document"` rengini ve oranını korur. İzinli destek fotoğrafı siyah-beyaz görünür.
+
+Tarihli `kartlar.json` dosyasına `format: "daily-summary"` ekle. `cards` listesinde yukarıdaki sırayı ve unvanları kullan. İlk ögenin `title` değeri `İlk Yaprak` olur. Her `image` değeri `paylasim/` öneki ve üretilen PNG dosya adından oluşur. `href` kartın ana bağlantısıdır. Son kartın `href` değeri `https://yevmiye.org/gazete-arsivi/YYYY-MM-DD/` olmalı. `links` dizisindeki `title` ve `href` çiftleri karttaki her habere veya aynı tarihli özgün kupür kaydına yönlendirir. Görsellerin kaynak, hazırlayan ve lisans bilgilerini `paylasim/paylasim-metinleri.txt` dosyasında da yaz. `python3 araclar/mobil-arsiv.py` son sayı sayfasında, tarihli galeride ve `paylasim.html` sayfasında aynı beş görseli kullanır.
+
+## Önceki ayrı haber kartları
+
 Araç, yerel JSON girdisinden bir **ilk yaprak** ve seçilen her manşet için ayrı **1080 × 1350 PNG** üretir. İlk yaprak site kimliği, takvimler, giriş, gökyüzü bilgileri ve İçindekiler ile biter. Her manşet kartında konusuna uygun, kullanım hakkı doğrulanmış fotoğraf veya özgün belge bulunur. Görsel özgün oranını korur, açıklama ve künye altında görünür.
 
 Manşetler Atlas Manşet, ara başlıklar EB Garamond, açıklama, tarih, etiket ve fotoğraf künyeleri Source Sans 3 ile üretilir. Özgün YEVMİYE logosunda Maarif kullanılır. Yazı karakterleri deponun yerel font dosyalarından yüklenir.

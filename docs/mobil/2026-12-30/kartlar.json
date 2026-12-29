@@ -1,148 +1,63 @@
 {
+  "format": "daily-summary",
   "date": "2026-12-30",
   "title": "30 Aralık 2026, Çarşamba",
   "cards": [
     {
-      "image": "00-ilk-yaprak.png",
-      "title": "İlk yaprak",
+      "image": "paylasim/01-ilk-yaprak.png",
+      "title": "İlk Yaprak",
       "href": "https://yevmiye.org/#yevmiye-2026-12-30",
-      "text": "Kasım günlerinin elli üçüncüsü. İstanbul’da parçalı bulutlu bir çarşamba bekleniyor. Bu sayıda Efes, Teos ve Urla’daki saha eğitimlerini, yeni sağlık turizmi düzenlemesini ve Küçüksu’nun eski plajını ele alıyoruz."
+      "text": "Takvim, gökyüzü, inanç takvimi ve İstanbul’da günün saha bilgileri."
     },
     {
-      "image": "rum-ortodoks-anysia.png",
-      "title": "Rum ve Bulgar Ortodoks takvimlerinde Anysia ve Theodora",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-rum-ortodoks-anysia",
-      "text": "Rum Ortodoks günlük litürjisi ve Bulgar Ortodoks Patrikhanesi’nin takvimi 30 Aralık’ta Selanikli Anysia ve Kayserili Theodora’yı anıyor. Fener Rum Ortodoks Patrikhanesi’nin açık takviminde 30 Aralık’a özel İstanbul etkinliği görünmüyor.",
-      "photo": {
-        "caption": "Fener Aya Yorgi Patrikhane Kilisesi, Ağustos 2010. Arşiv fotoğrafı.",
-        "artist": "Klearchos Kapoutsis",
-        "source": "https://commons.wikimedia.org/wiki/File:Church_of_St._George,_Istanbul_(August_2010).jpg",
-        "license": "CC BY 2.0",
-        "license_url": "https://creativecommons.org/licenses/by/2.0/"
-      }
-    },
-    {
-      "image": "ermeni-dogus-orucu.png",
-      "title": "Ermeni Apostolik Doğuş orucunun ilk günü",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-ermeni-dogus-orucu",
-      "text": "Doğu Başrahipliği’nin 2026 Aralık okumalarında 30 Aralık Doğuş orucunun ilk günü. İstanbul’da bu güne özgü yerel program teyit edilemedi.",
-      "photo": {
-        "caption": "Kumkapı’da Türkiye Ermenileri Patrikliği’nin arması, Eylül 2010. Arşiv fotoğrafı.",
-        "artist": "Vmenkov",
-        "source": "https://commons.wikimedia.org/wiki/File:Armenian_Patriarch_of_Constantinople_-_P1040052.JPG",
-        "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
-    },
-    {
-      "image": "suryani-carsamba-perhizi.png",
-      "title": "Süryani Kadim takviminde bayram dönemi",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-suryani-carsamba-perhizi",
-      "text": "İstanbul Süryani Kadim Metropolitliği, Doğuş ile 6 Ocak Vaftiz Bayramı arasında çarşamba ve cuma perhizinin tutulmayacağını duyurdu. İstanbul takviminde 30 Aralık’a ayrı bir yortu kaydı bulunmuyor.",
-      "photo": {
-        "caption": "Yeşilköy Mor Efrem Kilisesi, Mart 2023. Arşiv fotoğrafı.",
-        "artist": "Alessandro57",
-        "source": "https://commons.wikimedia.org/wiki/File:St_Ephrem_Syriac_Orthodox_Church_In_Ye%C5%9Filk%C3%B6y,_Istanbul.jpg",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
-    },
-    {
-      "image": "latin-noel-oktavi-alti.png",
-      "title": "Latin Katolik takviminde Noel oktavının altıncı günü",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-latin-noel-oktavi-alti",
-      "text": "Latin Katolik okumalarında 30 Aralık Noel oktavının altıncı günü. Sent Antuan’ın olağan çarşamba çizelgesinde 08.00 İngilizce, 19.00 Türkçe ayin var. 30 Aralık’a özel İstanbul ayini ayrıca teyit edilmedi.",
-      "photo": {
-        "caption": "Beyoğlu’nda Sent Antuan Bazilikası’nın içi, Haziran 2018. Arşiv fotoğrafı.",
-        "artist": "Dosseman",
-        "source": "https://commons.wikimedia.org/wiki/File:Sent_Antuan_Kilisesi_6743.jpg",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
-    },
-    {
-      "image": "msc-orchestra-istanbul.png",
-      "title": "MSC Orchestra’nın İstanbul planı 09.00–20.00",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-msc-orchestra-istanbul",
-      "text": "İstanbul için 09.00–20.00 planı var. Fiilî yanaşma ve yolcu çıkış saati henüz teyit edilmedi.",
-      "photo": {
-        "caption": "MSC Orchestra, 20 Temmuz 2010. Arşiv fotoğrafı.",
-        "artist": "Fxp42",
-        "source": "https://commons.wikimedia.org/wiki/File:MSC_Orchestra_Full_2010.JPG",
-        "license": "CC BY-SA 3.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/"
-      }
-    },
-    {
-      "image": "pera-genc-carsamba.png",
-      "title": "Pera Müzesi’nde Genç Çarşamba",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-pera-genc-carsamba",
-      "text": "Müze ziyareti ve Pera Film çarşamba günleri öğrencilere ücretsiz. Öğrenci kimliğini ve grup giriş koşulunu kontrol edin.",
-      "photo": {
-        "caption": "Beyoğlu’nda Pera Müzesi’nin cephesi, 29 Haziran 2005. Arşiv fotoğrafı.",
-        "artist": "Pangaea W",
-        "source": "https://commons.wikimedia.org/wiki/File:Pera_M%C3%BCzesi.jpg",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
-    },
-    {
-      "image": "akm-yeni-yil-konseri.png",
-      "title": "AKM’de Yeni Yıl Konseri saat 20.00’de",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-akm-yeni-yil-konseri",
-      "text": "İstanbul Devlet Opera ve Balesi Türk Telekom Opera Salonu’nda 90 dakikalık programla sahnede.",
-      "photo": {
-        "caption": "Atatürk Kültür Merkezi’nin Taksim cephesi, 12 Eylül 2026. Arşiv fotoğrafı.",
-        "artist": "Karakalem",
-        "source": "https://commons.wikimedia.org/wiki/File:Atat%C3%BCrk_K%C3%BClt%C3%BCr_Merkezi_2026-09-12_15.23.44_1791577135.JPG",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
-    },
-    {
-      "image": "atro-efes-teos-egitim.png",
-      "title": "Aydın Rehberler Odasından Efes, Teos ve Urla’da saha eğitimi",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-atro-efes-teos-egitim",
-      "text": "Aydın Turist Rehberleri Odası, üyeleriyle 14 Aralık’ta İngilizce anlatımlı Efes turu, 17 Aralık’ta kazı ekibi eşliğinde Teos ve Urla Karantina Adası gezisi düzenledi.",
-      "photo": {
-        "caption": "Teos Antik Tiyatrosu, Ağustos 2025 arşiv fotoğrafı.",
-        "artist": "Tugaykocaturk",
-        "source": "https://commons.wikimedia.org/wiki/File:Teos_Antik_Tiyatro.png",
-        "license": "CC BY 4.0",
-        "license_url": "https://creativecommons.org/licenses/by/4.0/"
-      }
-    },
-    {
-      "image": "turistin-sagligi-yeni-ucret-tavani.png",
-      "title": "Turistin ani hastalığında ve acil sağlık hizmetinde ücret tavanı",
+      "image": "paylasim/02-rehberligin-gundemi.png",
+      "title": "Rehberliğin Gündemi",
       "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-turistin-sagligi-yeni-ucret-tavani",
-      "text": "29 Aralık’ta yürürlüğe giren değişiklik, yönetmelik kapsamındaki ani hastalık ve acil sağlık hizmetinde toplam ücreti, ilgili kamu tarifesinin iki katıyla sınırlıyor.",
-      "photo": {
-        "caption": "29 Aralık 2026 tarihli Resmî Gazete’de yayımlanan değişiklik yönetmeliğinin 6–8. maddeleri.",
-        "artist": "Resmî Gazete",
-        "source": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261229-3.htm",
-        "license": "Resmî metin · FSEK m. 31",
-        "license_url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.3.5846.pdf"
-      }
+      "text": "Turistin sağlık hizmetlerinde ücret tavanı, Pera’da Genç Çarşamba ve Ayder Kış Festivali.",
+      "links": [
+        {
+          "title": "Turistin acil sağlık hizmetinde ücret tavanı",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-turistin-sagligi-yeni-ucret-tavani"
+        },
+        {
+          "title": "Pera’da Genç Çarşamba",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-pera-genc-carsamba"
+        },
+        {
+          "title": "Ayder Kış Festivali 29–31 Ocak’ta",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-ayder-kis-festivali-29-31-ocak"
+        }
+      ]
     },
     {
-      "image": "ayder-kis-festivali-29-31-ocak.png",
-      "title": "Ayder Kış Festivali 29–31 Ocak’ta",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-ayder-kis-festivali-29-31-ocak",
-      "text": "TÜRSAB’ın desteklediği kış festivali, 29–31 Ocak 2027’de Rize’nin Ayder Yaylası’nda düzenlenecek.",
-      "photo": {
-        "caption": "Ayder Yaylası’nda kış, Mart 2012 arşiv fotoğrafı.",
-        "artist": "Engin Tavlı",
-        "source": "https://commons.wikimedia.org/wiki/File:Ayder_de_K%C4%B1%C5%9F.jpg",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
+      "image": "paylasim/03-manset-ve-saha.png",
+      "title": "Manşet ve Saha",
+      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-atro-efes-teos-egitim",
+      "text": "Aydın Turist Rehberleri Odası, İngilizce Efes turunu ve kazı ekibi eşliğinde Teos–Karantina Adası eğitim gezisini gerçekleştirdi.",
+      "links": [
+        {
+          "title": "Efes, Teos ve Urla’da sahada rehberlik",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-atro-efes-teos-egitim"
+        },
+        {
+          "title": "MSC Orchestra",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-msc-orchestra-istanbul"
+        },
+        {
+          "title": "AKM’de Yeni Yıl Konseri",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-akm-yeni-yil-konseri"
+        },
+        {
+          "title": "1 Ocak’ta iki müze kapalı",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-30~yv-saha-ayrinti-5"
+        }
+      ]
     },
     {
-      "image": "kucuksuya-tek-biletle.png",
-      "title": "Küçüksu’ya tek biletle",
+      "image": "paylasim/04-nostalji.png",
+      "title": "Nostalji",
       "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-kucuksuya-tek-biletle",
-      "text": "Şirket-i Hayriye 1938’in sonunda Küçüksu’da bir plaj kurmaya karar verdi. Yazın ilan edilen kombine bilet, vapuru, plajı ve üç kap yemeği bir araya getiriyordu.",
+      "text": "1938’de Şirket-i Hayriye Küçüksu’da plaj kurmayı planladı. Ertesi yaz vapur yolculuğu, plaj ve üç kap yemek tek biletle satılıyordu.",
       "photo": {
         "caption": "Küçüksu Kasrı ve Boğaz kıyısı, 20 Nisan 2024. Boğaz’dan çekilmiş yakın dönem yer fotoğrafı.",
         "artist": "flowcomm · Wikimedia Commons",
@@ -152,17 +67,24 @@
       }
     },
     {
-      "image": "venedik-lagunu-okumak.png",
-      "title": "Venedik’te şehri kanaldan okumak",
-      "href": "https://yevmiye.org/#yevmiye-2026-12-30~haber-karti-venedik-lagunu-okumak",
-      "text": "Venedik ve lagünü tek bir Dünya Mirası alanı. Bir köprüden bakarak hem şehrin nasıl büyüdüğünü hem de ziyaret baskısını konuşabiliriz.",
-      "photo": {
-        "caption": "Venedik’te Büyük Kanal ve Rialto Köprüsü, 23 Eylül 2017. Arşiv fotoğrafı.",
-        "artist": "Martin Falbisoner",
-        "source": "https://commons.wikimedia.org/wiki/File:Panorama_of_Canal_Grande_and_Ponte_di_Rialto,_Venice_-_September_2017.jpg",
-        "license": "CC BY-SA 4.0",
-        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/"
-      }
+      "image": "paylasim/05-eski-gazete-arsivi.png",
+      "title": "Eski Gazete Arşivi",
+      "href": "https://yevmiye.org/gazete-arsivi/2026-12-30/",
+      "text": "Üç özgün kupür. Ahırkapı’da rehberlik dersi, Küçüksu’da plaj hazırlığı ve Mudanya’dan Uludağ’a yolculuk.",
+      "links": [
+        {
+          "title": "Ahırkapı’da rehberlik dersi",
+          "href": "https://yevmiye.org/gazete-arsivi/2026-12-30/#kupur-kurun-1935-01-04-s3"
+        },
+        {
+          "title": "Küçüksu’da plaj hazırlığı",
+          "href": "https://yevmiye.org/gazete-arsivi/2026-12-30/#kupur-aksam-1938-12-30-s3-kucuksu"
+        },
+        {
+          "title": "Vapurdan Uludağ’a",
+          "href": "https://yevmiye.org/gazete-arsivi/2026-12-30/#kupur-cumhuriyet-1939-01-03-s2"
+        }
+      ]
     }
   ]
 }

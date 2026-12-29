@@ -159,6 +159,10 @@ h2 { font-size: clamp(1.15rem, 4.5vw, 1.45rem); line-height: 1.25; }
   color: var(--muted);
 }
 
+.card-links { margin: .65rem 0 0; padding-inline-start: 1.2rem; }
+.card-links li + li { margin-top: .2rem; }
+.card-links a { overflow-wrap: anywhere; }
+
 .card-actions {
   display: flex;
   flex-wrap: wrap;

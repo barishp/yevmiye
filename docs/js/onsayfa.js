@@ -169,15 +169,21 @@
     try {
       const response = await fetch("mobil/" + date + "/kartlar.json", { cache: "no-cache" });
       if (!response.ok) return new Map();
-      const { date: publishedDate, cards } = await response.json();
+      const { date: publishedDate, cards, format } = await response.json();
       if (publishedDate !== date || !Array.isArray(cards)) return new Map();
       const prefix = "#yevmiye-" + date + "~";
-      return new Map(cards.flatMap(card => {
-        if (typeof card?.href !== "string" || !URL.canParse(card.href, document.baseURI)) return [];
+      const summary = format === "daily-summary";
+      const stories = summary ? cards.flatMap(card => Array.isArray(card?.links) ? card.links : []) : cards;
+      const targets = new Map();
+      for (const card of stories) {
+        if (typeof card?.href !== "string" || !URL.canParse(card.href, document.baseURI)) continue;
         const hash = new URL(card.href, document.baseURI).hash;
         const target = hash.slice(prefix.length);
-        return hash.startsWith(prefix) && issueTarget.test(target) ? [[target, card]] : [];
-      }));
+        if (hash.startsWith(prefix) && issueTarget.test(target) && (!summary || !targets.has(target))) {
+          targets.set(target, card);
+        }
+      }
+      return targets;
     } catch {
       return new Map();
     }

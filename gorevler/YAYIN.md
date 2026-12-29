@@ -24,7 +24,7 @@ Aynı sürüm başarıyla yayımlandıysa veya dağıtılıyorsa ikinci bir iste
 
 27 Aralık 2026 sayısından itibaren her haber kartının konuya uygun görselini, asıl kaynağını ve kullanım hakkını doğrula. İlk yaprağı ve haber PNG’lerini `araclar/mobil/README.md` içindeki güncel yazı karakterleriyle üret. Görseli doğrulanmayı bekleyen kartı ayrı takip et ve yazılı yayının olağan akışını sürdür.
 
-Her iki canlı adreste Mobil menüsünü, son sayı sayfasını, tarihli kalıcı adresi ve Mobil arşivini aç. PNG ve manifest dosyalarını kaynakla karşılaştır. Karttaki haber bağlantısı ilgili sayının doğru haberini, PNG bağlantısı aynı kartı açmalı. Haber kartlarının görsel künyelerini ve varsa eksik paketin durumunu kontrol et.
+Her iki canlı adreste Mobil menüsünü, son sayı sayfasını, tarihli kalıcı adresi ve Mobil arşivini aç. PNG ve manifest dosyalarını kaynakla karşılaştır. Haber bağlantıları sayıdaki doğru bölümü, arşiv bağlantıları aynı günün seçkisi ve ilgili kupürleri açmalı. PNG bağlantısı aynı kartı açmalı. Haber kartlarının görsel künyelerini ve varsa eksik paketin durumunu kontrol et.
 
 Yeni nüshalarda web, Nostalji ve indirilen Mobil ve paylaşım PNG’lerindeki editoryal görsellerin siyah-beyaz olduğunu denetle. Özgün arşiv belgeleri ve kupürlerde asıl renk ve görünümü kontrol et. [İşaretleme biçimi](yevmiye-birlesik.md#yeni-görsellerin-rengi--27-aralık-2026).
 
