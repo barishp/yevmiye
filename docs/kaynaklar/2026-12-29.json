@@ -359,7 +359,7 @@
         "deniz",
         "dalga"
       ],
-      "not": "29 Aralık raporunun 30 Aralık 03.00–09.00 TSİ diliminde Marmara dalga 1–1,5 m ve kuzey kesimde kuzeybatıdan 3–5 kuvvet."
+      "not": "29 Aralık raporunun 30 Aralık 03.00–09.00 TSİ diliminde Marmara dalga 1–1,5 m ve kuzey kesimde kuzeybatıdan 3–5 kuvvet. Sonraki 29 Aralık bülteni 21.00–ertesi gün 21.00 TSİ dönemini kapsıyor. 30 Aralık’a düşen bölümde dalga 1–1,5 m."
     },
     {
       "url": "https://www.kiyiemniyeti.gov.tr/bogaz_trafigi?Date=30-12-2026",
@@ -740,7 +740,7 @@
         "Süryani Kadim",
         "perhiz"
       ],
-      "not": "Doğuş ile 6 Ocak Vaftiz Bayramı arasında çarşamba ve cuma perhizinin tutulmayacağı duyuruluyor."
+      "not": "Doğuş ile 6 Ocak Vaftiz Bayramı arasında çarşamba ve cuma perhizinin tutulmayacağı duyuruluyor. 28 Aralık duyurusunda 30 Aralık’a özel ayin ilanı yok. Saat 16.00 akşam duası 31 Aralık’a ait."
     },
     {
       "url": "https://www.suryanikadim.org/images/takvim/2026-Takvim.pdf#page=6",
@@ -834,7 +834,7 @@
         "turistin-sağlığı",
         "sağlık-turizmi"
       ],
-      "not": "26 Nisan 2025, sayı 32882. M.2 yönetmeliğin kapsamını ve istisnalarını, m.4/1(a) yetkili aracı kuruluşu ve m.4/1(g) turistin sağlığı tanımını veriyor. 29 Aralık değişikliğiyle birlikte okunmalı."
+      "not": "26 Nisan 2025, sayı 32882. M.2 yönetmeliğin kapsamını ve istisnalarını, m.4/1(a) yetkili aracı kuruluşu ve m.4/1(g) turistin sağlığı tanımını veriyor. 29 Aralık değişikliğiyle birlikte okunmalı. M.10/3 acil kabul ve müdahaleden sonra tahsilatı, m.10/4 trafik kazası bedelinin kazazededen istenemeyeceğini ve SGK ile ilave seyahat sigortası usulünü belirliyor. M.12 hizmet dökümünü düzenliyor."
     },
     {
       "url": "https://www.tursab.org.tr/duyurular/camlihemsin-ayder-kis-festivali-hakkinda-duyuru",
@@ -1787,6 +1787,28 @@
         "müze"
       ],
       "not": "Ayasofya’nın Marmara tarafındaki yapının tarihi ve 1933 yangını için bağlam kontrol edildi."
+    },
+    {
+      "url": "https://vakithesaplama.diyanet.gov.tr/1332_kanun.php",
+      "baslik": "Diyanet, 1917 takvim düzenlemesinin kanun metni",
+      "erisim_tarihi": "2026-12-29",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rûmî takvim",
+        "takvim reformu"
+      ],
+      "not": "Madde 1, 16 Şubat 1332 diye başlayacak günü 1 Mart 1333 sayar ve gün ile ayı Batı takvimiyle hizalar. Rûmî yıl sayısı bu düzenlemeyle kaldırılmadı."
+    },
+    {
+      "url": "https://vakithesaplama.diyanet.gov.tr/rumiden_miladiye.php",
+      "baslik": "Diyanet, Rûmî ve Miladî tarih dönüşümü",
+      "erisim_tarihi": "2026-12-29",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rûmî takvim",
+        "takvim reformu"
+      ],
+      "not": "Dönüşüm tablosu, 1917 öncesindeki 13 günlük farkı sonraki hizalamadan ayırır. 30 Aralık 2026’ya eski Jülyen usulü uygulandığında 17 Kânunuevvel 1442 elde edilir."
     }
   ]
 }

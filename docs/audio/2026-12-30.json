@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-30",
   "voice": "Canora Turkish Emre · sentetik anlatıcı · 1,20×",
-  "source_sha256": "fe3c5df16c475271740b925982d5ae3375cc45d2ecbb2edc933a9383119f8b20",
+  "source_sha256": "fc55d366338059ea795a15987651e2dbac3e140f49e1ef99306db75db8612039",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -23,19 +23,19 @@
       "kind": "saha",
       "label": "İnanç takvimi",
       "file": "audio/2026-12-30-02.mp3",
-      "duration_seconds": 64.94
+      "duration_seconds": 69.48
     },
     {
       "kind": "saha",
       "label": "Denizden, Havadan · Bugünün Sahası",
       "file": "audio/2026-12-30-03.mp3",
-      "duration_seconds": 168.26
+      "duration_seconds": 176.9
     },
     {
       "kind": "gundem",
       "label": "Mesleğin Gündemi",
       "file": "audio/2026-12-30-04.mp3",
-      "duration_seconds": 130.85
+      "duration_seconds": 160.68
     },
     {
       "kind": "nostaljik",
@@ -45,5 +45,5 @@
     }
   ],
   "full_file": "audio/2026-12-30-tum.mp3",
-  "full_duration_seconds": 596.83
+  "full_duration_seconds": 639.84
 }
