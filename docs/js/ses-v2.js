@@ -237,7 +237,7 @@
         } else if (node.matches("#gunun-nostaljigi")) {
           add("Nostalji", "nostaljik", blocks(node));
         } else if (node.matches("#gunun-temasi")) {
-          add("Günün teması", "tema", blocks(node));
+          add("KONU", "tema", blocks(node));
         } else if (node.matches(".yv-h")) {
           flush();
           current = { label: cleanText(node), kind: "saha", blocks: blocks(node) };

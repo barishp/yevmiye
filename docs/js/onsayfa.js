@@ -66,26 +66,17 @@
     return node;
   }
 
-  async function readSelection(url) {
-    const response = await fetch(url);
+  async function readArchive() {
+    const response = await fetch(archiveUrl, { cache: "no-cache" });
     if (!response.ok) throw new Error("Gazete Arşivi açılmadı.");
     const page = new DOMParser().parseFromString(await response.text(), "text/html");
-    const cards = page.querySelectorAll(".archive-grid .press-card");
-    if (!cards.length) throw new Error("Gazete Arşivi kartları yüklenemedi.");
-    return { page, url, cards };
-  }
-
-  async function readArchive() {
-    const primary = await readSelection(archiveUrl);
-    const pages = new Set();
-    primary.page.querySelectorAll(".dates a[href]:not([aria-current='page'])").forEach(link => {
-      const url = new URL(link.getAttribute("href"), archiveUrl);
-      if (url.origin === archiveUrl.origin && url.pathname.startsWith(archiveUrl.pathname) &&
-          url.pathname !== archiveUrl.pathname) pages.add(url.href);
-    });
-    const results = await Promise.allSettled(Array.from(pages, url => readSelection(new URL(url))));
-    const available = results.filter(result => result.status === "fulfilled").map(result => result.value);
-    return { items: [primary, ...available], complete: available.length === pages.size };
+    const selections = Array.from(page.querySelectorAll(".archive-selection[data-selection-page]"), group => ({
+      label: group.querySelector(".selection-title").textContent.trim(),
+      url: new URL(group.dataset.selectionPage, archiveUrl),
+      cards: group.querySelectorAll(".archive-grid .press-card"),
+    }));
+    if (!selections.length) throw new Error("Gazete Arşivi seçkileri yüklenemedi.");
+    return selections;
   }
 
   function renderClipping(original, selectionUrl) {
@@ -93,7 +84,7 @@
     card.removeAttribute("id");
     card.querySelectorAll("a[href], img[src]").forEach(node => {
       const attribute = node.tagName === "IMG" ? "src" : "href";
-      node.setAttribute(attribute, new URL(node.getAttribute(attribute), selectionUrl).href);
+      node.setAttribute(attribute, new URL(node.getAttribute(attribute), archiveUrl).href);
     });
 
     const copy = card.querySelector(".press-copy");
@@ -115,8 +106,7 @@
 
   function renderSelection(selection) {
     const group = make("section", "front-archive-selection");
-    const label = selection.page.querySelector(".dates [aria-current='page']");
-    if (label) group.append(make("h3", "front-selection-title", label.textContent.trim()));
+    group.append(make("h3", "front-selection-title", selection.label));
     const list = make("ul", "front-clippings");
     selection.cards.forEach(card => {
       const item = make("li");
@@ -132,13 +122,9 @@
     if (archiveRequest) return archiveRequest;
     archiveStatus.hidden = false;
     archiveStatus.textContent = "Kupürler yükleniyor…";
-    archiveRequest = readArchive().then(({ items, complete }) => {
+    archiveRequest = readArchive().then(items => {
       selections.replaceChildren(...items.map(renderSelection));
-      archiveStatus.hidden = complete;
-      if (!complete) {
-        archiveStatus.textContent = "Bazı seçkiler yüklenemedi. Arşivden açabilirsiniz.";
-        archiveRequest = null;
-      }
+      archiveStatus.hidden = true;
       return items[0];
     }).catch(() => {
       archiveStatus.textContent = "Kupürler yüklenemedi. Arşivden açabilirsiniz.";
@@ -314,7 +300,7 @@
       section: "Gazete Arşivi",
       title,
       href: href.href,
-      image: image ? new URL(image, selection.url).href : null,
+      image: image ? new URL(image, archiveUrl).href : null,
       credit: [card.querySelector(".press-name"), figure?.querySelector("figcaption a")].filter(Boolean)
         .map(node => node.textContent.trim()).join(" · "),
       archive: figure?.dataset.gorselTuru !== "editorial",

@@ -470,7 +470,7 @@
       nodes.forEach(function(node){
         if(!node.id)node.id="yv-baslik-"+(++count);
         node.classList.add("yv-icindekiler-hedef");
-        var li=document.createElement("li"),a=document.createElement("a");a.href="#"+node.id;a.textContent=node.textContent.trim();
+        var li=document.createElement("li"),a=document.createElement("a");a.href="#"+node.id;a.textContent=(node.id==="tema-baslik"?"KONU · ":"")+node.textContent.trim();
         a.addEventListener("click",function(e){
           e.preventDefault();
           if(node.closest(".yv-detay"))setYvOpen(true);
@@ -570,6 +570,11 @@
         [[".birlesik-gun-baslik h2","GÜNCEL"],["#gunun-gundemi > .birlesik-etiket","GÜNDEM"],["#gunun-nostaljigi > .birlesik-etiket","NOSTALJİ"]].forEach(function(pair){
           var heading=yvBox.querySelector(pair[0]); if(heading)heading.textContent=pair[1];
         });
+        var topicLabel=yvBox.querySelector("#gunun-temasi > .birlesik-etiket");
+        if(topicLabel){
+          var theme=topicLabel.textContent.split("·")[1]?.trim();
+          topicLabel.textContent=theme?"KONU · "+theme:"KONU";
+        }
         var sahaHeading=Array.from(yvBox.querySelectorAll(".yv-h")).find(function(h){return h.textContent.indexOf("bugünün sahası")!==-1;});
         if(sahaHeading){sahaHeading.id="gunun-sahasi";sahaHeading.classList.add("yv-icindekiler-hedef");}
         assignArchiveTargets(yvBox,"gundem");assignArchiveTargets(yvBox,"nostaljik");

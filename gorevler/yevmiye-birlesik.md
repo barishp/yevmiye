@@ -76,6 +76,11 @@
 - Site, son sayının üst tanıtım bandını ve Kısa haber dizinini otomatik oluşturur. Aynı tarihli Mobil listesinde ilgili haberin özeti bulunuyorsa onu kullanır. Mobil liste gecikirse onaylı günlük HTML’deki başlık ve özetle devam eder. Gazete Arşivi tanıtımı yayımdaki arşivden gelir. Günlük HTML’e ikinci bir liste yazma.
 - Canlı kontrolde üst bandın ve kısa dizinin o sayının gerçek hedeflerine ulaştığını, geniş ekranda ana manşetin fotoğrafına alan açıldığını ve telefonda yatay taşma olmadığını denetle.
 
+## Günlük Gazete Arşivi seçkisi
+
+- Her sayının tarihine ayrıca [Gazete Arşivi seçkisi](gazete-arsivi.md) hazırla. Aynı yayın işleminde tarihli seçkiyi, izinli kupürleri, arşiv dizinini ve gerçekten okuduğun açık kaynak notlarını ekle. Sayı zaten varsa eksik seçkiyi o tarihe ekleyebilirsin. Ana sayfanın altındaki sıra, tarihli seçki ve özgün nüsha bağlantılarını iki adreste denetle.
+- Günlük sayı kabuğundaki bölüm düğmesinde, dinleme seçicisinde ve İçindekiler’de tema bölümü **KONU** adıyla görünür. Gelecek sayılarda `#gunun-temasi` bölüm etiketini `KONU` yaz. Bölümün kimliği arşiv bağlantıları için korunur.
+
 ## Mobil kart paketi
 
 - Her günlük sayı için onaylı girişten ilk manşetin hemen öncesine kadar tek ilk yaprak, ardından her paylaşılabilir haber için ayrı 1080×1350 PNG hazırla. İlk yaprak sayının açılışını, takvimini, gökyüzü bilgilerini ve İçindekiler'i izler.

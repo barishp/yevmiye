@@ -19,6 +19,8 @@ Bu bölüm 24 Aralık'ta Barış ile şekillenen geçerli kararların birleşik 
 
 Ana sayfanın sonundaki **Gazete Arşivi**, İstanbul’da basılmış tarihî gazetelerin özgün sayfalarına açılır. 1 Kasım 1831–22 Mayıs 1950 sınırı, hedef gün çevresindeki tarama aralığı ve rehberlik haberi önceliği için [Gazete Arşivi yayın talimatını](gorevler/gazete-arsivi.md) uygula.
 
+Her günlük sayı ile aynı tarihli bir Gazete Arşivi seçkisi çıkar. Arşiv açıldığından bu yana eksik kalan seçkiler, tarihli kalıcı adreslerinde tamamlanabilir. Arşiv ve ön sayfa, en yeni seçkiyi üstte gösterir. Menüde tema bölümünün adı **KONU**’dur.
+
 ### Gazete ön sayfası · 27 Aralık 2026
 
 - Üst tanıtım bandında İstanbul’dan bir haber, sayının Nostalji yazısı ve Gazete Arşivi’nden bir kupür görünür. İlk yapraktan sonraki Kısa haber dizini, en çok beş saha veya inanç haberini birer cümleyle ilgili yazısına bağlar. Sayının tek ana manşeti ve büyük fotoğrafı daha ferah sütunlarda öne çıkar. Dizini sayı metnine veya sesli nüshaya ayrıca ekleme.

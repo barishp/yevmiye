@@ -28,6 +28,10 @@ Her iki canlı adreste Mobil menüsünü, son sayı sayfasını, tarihli kalıc�
 
 Yeni nüshalarda web, Nostalji ve indirilen Mobil ve paylaşım PNG’lerindeki editoryal görsellerin siyah-beyaz olduğunu denetle. Özgün arşiv belgeleri ve kupürlerde asıl renk ve görünümü kontrol et. [İşaretleme biçimi](yevmiye-birlesik.md#yeni-görsellerin-rengi--27-aralık-2026).
 
+## Gazete Arşivi’nin günlük dağıtımı
+
+[Günlük seçki usulü](gazete-arsivi.md) ile üretilmiş yeni tarihli arşiv sayfasını, ilgili kupürleri ve güncellenen ana arşiv dizinini sayı ve Mobil paketiyle aynı commit ve dağıtıma ekle. Sonradan tamamlanan bir seçki için aynı sayının dosyalarını yeniden üretmeden yalnız arşiv ve doğrulanmış kaynak notlarını yayımla. Her iki adreste en yeni seçkiyi, eski seçki bağlantılarını, ön sayfa alt sırasını, görselleri ve özgün nüsha bağlantılarını denetle.
+
 ## Kalıcı görsel ve sayfa standardı (24 Aralık 2026)
 
 Mevcut kiremit–krem tasarım, özgün YEVMİYE logosu, mobil uyum, üstte Barış Partal ve @barisinsesiradyosu bağlantıları, tarih ve takvim → gün doğumu, gün batımı, Ay ve meteorlar → İçindekiler → İnanç Takvimi → saha sırasını koru. Haber fotoğraflarında tek ortak görsel dil: sağa hizalı standart kutuda yaklaşık 1/3 genişlik; ana haberlerde en fazla %40 ve mobilde tam genişlik. Normal görsel hedefi 4:3, ana görsel 16:9; arşiv belgesi, tarihî kare veya portreye anlam kaybettirecek kırpma uygulama, orijinal oranında ortala. Esnetme, yapay tamamlama ve gerçek olmayan fotoğraf kullanma. Aynı ince nötr çerçeve, aynı fotoğraf altyazısı ve küçük fakat okunabilir kaynak/lisans satırı; gerekirse temsilî/arşiv tarihini belirt. Sosyal görsellerde aynı 1080×1350 ölçü, aynı logo, renk, manşet hiyerarşisi, kısa siteye yönlendiren metin ve kaynak yerleşimi; haberin içeriğine göre gerçek fotoğraf değişir, ana şablon değişmez. Uygun haklı fotoğraf yoksa simge veya mevcut belgeli kaynakla devam et. Her sayı yayımlanmadan önce başlık–görsel uygunluğu, kesilme, taşma ve okunurluk kontrolü yap.
