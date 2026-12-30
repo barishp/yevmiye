@@ -99,6 +99,84 @@
         "TKTC"
       ],
       "not": "TKTC’nin medya kütüphanesindeki 2304×552 tipografik başlık. Dosya ve açık medya kaydı, bunun derginin logo görseli olduğunu doğruluyor."
+    },
+    {
+      "url": "https://www.atro.org.tr/egitim-gezileri/atro-biblical-ephesus-egitim-turu/",
+      "baslik": "ATRO · Biblical Ephesus Eğitim Turu",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ATRO",
+        "rehberlik eğitimi",
+        "Efes"
+      ],
+      "not": "14 Aralık eğitim turunun Oğuz Kutucu rehberliğinde İngilizce yapıldığını ve oda üyelerinin katıldığını doğrulayan gerçekleşme kaydı."
+    },
+    {
+      "url": "https://www.atro.org.tr/egitim-gezileri/atro-teos-ve-urla-karantina-adasi-egitim-gezisi-2/",
+      "baslik": "ATRO · Teos ve Urla Karantina Adası Eğitim Gezisi",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ATRO",
+        "rehberlik eğitimi",
+        "Teos",
+        "Urla"
+      ],
+      "not": "17 Aralık gezisinin Teos kazı ekibinden arkeolog Görkem Yenice eşliğinde, oda üyelerinin katılımıyla yapıldığını bildiriyor. Tamamlanan duraklar ayrı ayrı sıralanmıyor."
+    },
+    {
+      "url": "https://www.atro.org.tr/duyurular/atro-ingilizce-anlatimli-biblical-ephesus-egitim-turu/",
+      "baslik": "ATRO · İngilizce Efes eğitim turu ön duyurusu",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ATRO",
+        "rehberlik eğitimi",
+        "Efes",
+        "İngilizce rehberlik"
+      ],
+      "not": "8 Aralık duyurusu 14 Aralık turunun dili, rehberi ve Kuşadası hareketini açıklıyor. Duyuruda ziyaret durakları belirtilmiyor."
+    },
+    {
+      "url": "https://whc.unesco.org/en/list/1018/",
+      "baslik": "UNESCO · Efes Dünya Mirası kaydı",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "UNESCO",
+        "Efes",
+        "Ayasuluk",
+        "inanç mirası"
+      ],
+      "not": "Altıncı ölçüt Aziz Yuhanna Bazilikası ve Meryem Kilisesi kalıntıları ile Efes’te toplanan 431 ve 449 konsillerini kaydediyor."
+    },
+    {
+      "url": "https://www.atro.org.tr/duyurular/atro-teos-ve-urla-karantina-adasi-egitim-gezisi/",
+      "baslik": "ATRO · Teos ve Urla eğitim gezisi ön duyurusu",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "ATRO",
+        "rehberlik eğitimi",
+        "Teos",
+        "Urla",
+        "tahaffuzhane"
+      ],
+      "not": "11 Aralık programında Teos Örenyeri, Urla Karantina Adası Tahaffuzhanesi ve 360 Derece Tarih Araştırmaları Derneği bulunuyor. Bu kayıt ilan edilen rotayı gösteriyor."
+    },
+    {
+      "url": "https://www.urla.bel.tr/Urla/2/urla-karantina-adasi",
+      "baslik": "Urla Belediyesi · Karantina Adası",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Urla",
+        "Karantina Adası",
+        "tahaffuzhane",
+        "sağlık tarihi"
+      ],
+      "not": "Belediye, tahaffuzhaneye alınan yolcuların sağlık muayenesini ve giysilerinin dezenfekte edildiği düzeneği anlatıyor."
     }
   ]
 }
