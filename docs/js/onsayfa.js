@@ -6,7 +6,10 @@
   const selections = archive.querySelector(".front-archive-selections");
   const archiveStatus = archive.querySelector(".front-archive-status");
   const promo = document.getElementById("paper-promo");
+  const week = document.getElementById("front-week");
+  const weekDays = week.querySelector(".front-week-days");
   let archiveRequest;
+  let weekRun = 0;
 
   const december27 = {
     date: "2026-12-27",
@@ -198,6 +201,70 @@
 
   function firstSentence(text) {
     return sentenceBoundary?.segment(text).containing(0)?.segment.trim() || text.trim();
+  }
+
+  function weekDay(issue, article) {
+    const group = make("section", "front-week-day");
+    const issueLink = make("a");
+    const route = "#yevmiye-" + issue.tarih;
+    issueLink.href = route;
+    const date = make("time", "", issue.baslik.replace(", ", " "));
+    date.dateTime = issue.tarih;
+    issueLink.append(date);
+    const heading = make("h3", "front-selection-title");
+    heading.append(issueLink);
+    group.append(heading);
+
+    if (!article) {
+      group.append(make("p", "front-archive-status", "Haber başlıkları yüklenemedi. Sayının tamamını tarih bağlantısından açabilirsiniz."));
+      return group;
+    }
+
+    const list = make("ul", "front-week-stories");
+    const sections = [
+      ["Gündem", "#gunun-gundemi .birlesik-kart h3"],
+      ["Nostalji", "#gunun-nostaljigi h2, #gunun-nostaljigi h3, .yv-item:has(.yv-nostalji-devam) h4"],
+      ["Konu", "#tema-baslik"],
+    ];
+    for (const [label, selector] of sections) {
+      for (const title of article.querySelectorAll(selector)) {
+        const story = title.closest(".birlesik-kart, .yv-item, .birlesik-kose");
+        const target = label === "Konu" ? "gunun-temasi" : title.matches("h4") ? story?.id : title.id;
+        const link = make("a", "", title.textContent.trim());
+        link.href = target ? route + "~" + target : route;
+        const item = make("li");
+        const newsHeading = make("h4");
+        newsHeading.append(link);
+        item.append(make("p", "front-week-label", label), newsHeading);
+        const paragraph = story?.querySelector(":scope > p:not(.birlesik-etiket, .yv-not)");
+        let summary = firstSentence(textWithoutSources(paragraph));
+        if (summary.length > 200) summary = summary.slice(0, 200).replace(/\s+\S*$/, "") + "…";
+        if (summary) item.append(make("p", "front-week-summary", summary));
+        list.append(item);
+      }
+    }
+    if (list.childElementCount) group.append(list);
+    return group;
+  }
+
+  async function showWeek(issues, readIssue) {
+    const run = ++weekRun;
+    const latest = issues[0].tarih;
+    // Nüsha akşamdan çıkabilir. Haftayı ziyaretçinin saati yerine nüshanın tarihi belirler.
+    const monday = new Date(latest + "T00:00:00Z");
+    monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
+    const start = monday.toISOString().slice(0, 10);
+    const earlier = issues.filter(issue => issue.birlesik && issue.tarih >= start && issue.tarih < latest)
+      .sort((a, b) => b.tarih.localeCompare(a.tarih));
+    if (!earlier.length) return;
+
+    const days = await Promise.all(earlier.map(async issue => {
+      const article = await readIssue(issue).catch(() => null);
+      return weekDay(issue, article);
+    }));
+    if (run !== weekRun || location.hash) return;
+    weekDays.replaceChildren(...days);
+    week.hidden = false;
   }
 
   function addFieldPanel(root, body, field, before, jump) {
@@ -457,13 +524,17 @@
   function hide() {
     archive.hidden = true;
     promo.hidden = true;
+    weekRun++;
+    week.hidden = true;
+    weekDays.replaceChildren();
     if (!document.body.classList.contains("frontpage-on")) return false;
     document.body.classList.remove("frontpage-on");
     return true;
   }
 
-  function show(root, jump) {
+  function show(root, jump, issues, readIssue) {
     const selectionsReady = showArchive();
+    showWeek(issues, readIssue);
     const body = root.querySelector(".yv-birlesik > .yv-body");
     const agenda = body?.querySelector(":scope > #gunun-gundemi");
     const cards = agenda?.querySelectorAll(":scope > .birlesik-kart");

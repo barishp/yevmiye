@@ -411,7 +411,7 @@
     var nostalgiaTab=document.querySelector('.secnav a[href="#arsiv-haftalik"]');
     if (h==="arsiv-haftalik") nostalgiaTab.setAttribute("aria-current","page");
     else nostalgiaTab.removeAttribute("aria-current");
-    var archiveTarget = /^(arsiv-(gundem|nostaljik|haber)-\d+|hf-i-\d+|gunun-(sahasi|gundemi|nostaljigi)|nostaljik-baslik)$/;
+    var archiveTarget = /^(arsiv-(gundem|nostaljik|haber)-\d+|hf-i-\d+|gunun-(sahasi|gundemi|nostaljigi|temasi)|nostaljik-baslik)$/;
     var mobileTarget = /^(yv-baslik-\d+|yv-saha-ayrinti-\d+|haber-karti-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
     if(parts.length===2 && /^(yevmiye|haftalik|sayi)-\d{4}-\d{2}-\d{2}$/.test(parts[0]) && (archiveTarget.test(parts[1]) || (parts[0].startsWith("yevmiye-") && mobileTarget.test(parts[1])))){
       h=parts[0];scrollTarget=parts[1];
@@ -529,6 +529,15 @@
     var next=details.nextElementSibling;
     while(next){var following=next.nextElementSibling;details.appendChild(next);next=following;}
   }
+  function readFrontIssue(issue) {
+    return getText(issue.dosya).then(function (html) {
+      var article = new DOMParser().parseFromString(html, "text/html").querySelector(".yv-birlesik");
+      if (article?.dataset.tarih !== issue.tarih) throw new Error("Sayı tarihi uyuşmuyor.");
+      assignArchiveTargets(article, "gundem");
+      assignArchiveTargets(article, "nostaljik");
+      return article;
+    });
+  }
   function showYevmiye(tarih, scrollTo, scrollTarget) {
     if (!yv.data) { yvSection.hidden = true; return; }
     var list = yv.data.gunler, g = list[0], version = routeVersion;
@@ -587,7 +596,7 @@
       setYvOpen(!!g.birlesik || g.tarih !== list[0].tarih);
       if (frontPage && g.birlesik && g === list[0] && !location.hash) {
         requestAnimationFrame(function () {
-          if (version === routeVersion && !location.hash) frontPage.show(yvBox, jump);
+          if (version === routeVersion && !location.hash) frontPage.show(yvBox, jump, list, readFrontIssue);
         });
       }
       if (scrollTarget) {
