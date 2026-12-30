@@ -135,6 +135,54 @@
       "tur": "Eğitici eğitimi",
       "durum": "Başvuru süresi doldu",
       "ozet": "WFTGA, Nikšić’te 7–20 Mart 2027 için uygulamalı rehberlik, yetişkin eğitimi ve değerlendirme programı duyurdu."
+    },
+    {
+      "tarih": "2026-12-31",
+      "hedef": "#yevmiye-2026-12-31~haber-karti-atro-necmi-karul-tas-tepeler",
+      "baslik": "ATRO’da Necmi Karul’dan Göbeklitepe ve Taş Tepeler sunumu",
+      "tur": "Mesleki seminer",
+      "durum": "Gerçekleşti",
+      "ozet": "ATRO, Prof. Dr. Necmi Karul’un Göbeklitepe ve Taş Tepeler sunumunun 23 Aralık’ta üyeler ve misafirlerle gerçekleştiğini bildirdi.",
+      "gorsel": {
+        "dosya": "img/2026-12-31/gobeklitepe-2023.jpg",
+        "alt": "Göbeklitepe Ören Yeri, 31 Aralık 2023. Arşiv fotoğrafı, siyah-beyaz.",
+        "aciklama": "Göbeklitepe Ören Yeri, 31 Aralık 2023. Arşiv fotoğrafı, siyah-beyaz.",
+        "belge": false,
+        "kaynaklar": [
+          {
+            "metin": "Bjelica",
+            "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6beklitepe_%C3%96ren_Yeri_2023.jpg"
+          },
+          {
+            "metin": "CC BY 4.0",
+            "url": "https://creativecommons.org/licenses/by/4.0/"
+          }
+        ]
+      }
+    },
+    {
+      "tarih": "2026-12-31",
+      "hedef": "#yevmiye-2026-12-31~haber-karti-wftga-cetinje-uygulamali-rehberlik",
+      "baslik": "WFTGA’nın Cetinje programında yürüyüş, müze ve araçta rehberlik",
+      "tur": "Saha eğitimi",
+      "durum": "Planlandı · İlan edilen başvuru süresi doldu",
+      "ozet": "WFTGA 14–20 Mart 2027 için Cetinje’de Karadağ Turist Rehberleri Derneği üyelerine yönelik İngilizce uygulamalı eğitim planlıyor.",
+      "gorsel": {
+        "dosya": "img/2026-12-31/cetinje-manastiri.jpg",
+        "alt": "Karadağ’da Cetinje Manastırı, 6 Ağustos 2022. Arşiv fotoğrafı, siyah-beyaz.",
+        "aciklama": "Karadağ’da Cetinje Manastırı, 6 Ağustos 2022. Arşiv fotoğrafı, siyah-beyaz.",
+        "belge": false,
+        "kaynaklar": [
+          {
+            "metin": "Desemeus",
+            "url": "https://commons.wikimedia.org/wiki/File:The_Cetinje_Monastery.jpg"
+          },
+          {
+            "metin": "CC BY-SA 4.0",
+            "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ]
+      }
     }
   ],
   "tarihi": [
@@ -229,6 +277,31 @@
           {
             "metin": "İÜ Kütüphanesi",
             "url": "https://nek.istanbul.edu.tr/ekos/GAZETE/kurun/kurun_1934/kurun_1934_birincikanun_/kurun_1934_birincikanun_24_.pdf#page=3"
+          },
+          {
+            "metin": "Ticari olmayan kullanım",
+            "url": "https://nek.istanbul.edu.tr/ekos/GAZETE/"
+          }
+        ],
+        "belge": true
+      }
+    },
+    {
+      "tarih": "1934-12-26",
+      "hedef": "gazete-arsivi/2026-12-31/#kupur-haber-1934-12-26-s3-seyyah",
+      "baslik": "İlk derste üç ziyaretçi profili",
+      "kurum": "Haber — Akşam Postası · s. 3",
+      "tur": "Meslek kursu",
+      "durum": "Gerçekleşti",
+      "ozet": "Haber, 25 Aralık dersinde Mamburi’nin ziyaretçilerin farklı ilgi ve bilgi düzeylerini anlattığını kaydediyor. Kurun’un ilk ders haberine, hazırlıklı ziyaretçiye yeni bilgi verme yaklaşımını ekliyor.",
+      "gorsel": {
+        "dosya": "gazete-arsivi/kupurler/haber-1934-12-26-s3-seyyah-kupur.png",
+        "alt": "Haber Akşam Postası’nda “Kaç türlü seyyah vardır?” başlıklı 26 Aralık 1934 tarihli kupür",
+        "aciklama": "Özgün sayfadan kupür",
+        "kaynaklar": [
+          {
+            "metin": "İÜ Kütüphanesi",
+            "url": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1934/haber_1934_birincikanun_/haber_1934_birincikanun_26_.pdf#page=3"
           },
           {
             "metin": "Ticari olmayan kullanım",

@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-31",
+  "title": "31 Aralık 2026, Perşembe",
+  "format": "daily-summary",
+  "cards": [
+    {
+      "image": "paylasim/01-ilk-yaprak.png",
+      "title": "İlk Yaprak",
+      "href": "https://yevmiye.org/#yevmiye-2026-12-31",
+      "text": "Takvim, gökyüzü ve İstanbul’da günün haberleri."
+    },
+    {
+      "image": "paylasim/02-rehberligin-gundemi.png",
+      "title": "Rehberliğin Gündemi",
+      "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-havalimani-transfer-otopark-2027",
+      "text": "Havalimanı otopark tarifesi, ATRO’nun Taş Tepeler sunumu ve Cetinje’de saha eğitimi.",
+      "links": [
+        {
+          "title": "İstanbul Havalimanı’nda tur araçları için yeni otopark tarifesi",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-havalimani-transfer-otopark-2027"
+        },
+        {
+          "title": "ATRO’da Necmi Karul’dan Göbeklitepe ve Taş Tepeler sunumu",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-atro-necmi-karul-tas-tepeler"
+        },
+        {
+          "title": "WFTGA’nın Cetinje programında yürüyüş, müze ve araçta rehberlik",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-wftga-cetinje-uygulamali-rehberlik"
+        }
+      ],
+      "photo": {
+        "caption": "İstanbul Havalimanı terminali, 14 Aralık 2019. Arşiv fotoğrafı.",
+        "artist": "Kulttuurinavigaattori",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg"
+      }
+    },
+    {
+      "image": "paylasim/03-manset-ve-saha.png",
+      "title": "Manşet ve Saha",
+      "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-havalimani-transfer-otopark-2027",
+      "text": "Yeni transfer tarifesi, T1’de yılbaşı kısıtlaması, İBB’de kapanışlar ve Galata Köprüsü çevresinde deniz kısıtı.",
+      "links": [
+        {
+          "title": "İstanbul Havalimanı’nda tur araçları için yeni otopark tarifesi",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-havalimani-transfer-otopark-2027"
+        },
+        {
+          "title": "Yılbaşı akşamı T1’de kısıtlama",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-yilbasi-rayli-sistem"
+        },
+        {
+          "title": "İBB kütüphane ve müze ağında 31 Aralık’ta 17.00 kapanışı",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-yilbasi-kutuphaneler"
+        },
+        {
+          "title": "Galata Köprüsü çevresinde 1 Ocak sabahı deniz kısıtı",
+          "href": "https://yevmiye.org/#yevmiye-2026-12-31~haber-karti-galata-deniz-kisitlamasi"
+        }
+      ],
+      "photo": {
+        "caption": "İstanbul Havalimanı terminali, 14 Aralık 2019. Arşiv fotoğrafı.",
+        "artist": "Kulttuurinavigaattori",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:%C4%B0stanbul_Yeni_Havaliman%C4%B1_airport_Dec_2019.jpg"
+      }
+    },
+    {
+      "image": "paylasim/04-nostalji.png",
+      "title": "Nostalji",
+      "href": "https://yevmiye.org/#yevmiye-2026-12-31~nostaljik-baslik",
+      "text": "1935 tarihli kanun, yılbaşı tatilini 31 Aralık öğleden sonrasından başlatıyor ve 1 Ocak’ı kapsıyordu.",
+      "links": [],
+      "photo": {
+        "caption": "2739 sayılı kanunda yılbaşı tatilini düzenleyen bent, 1935.",
+        "artist": "Türkiye Büyük Millet Meclisi",
+        "license": "Resmî metin · FSEK m. 31",
+        "license_url": "https://www.mevzuat.gov.tr/MevzuatMetin/1.3.5846.pdf",
+        "source": "https://www5.tbmm.gov.tr/tutanaklar/KANUNLAR_KARARLAR/kanuntbmmc015/kanuntbmmc015/kanuntbmmc01502739.pdf"
+      }
+    },
+    {
+      "image": "paylasim/05-eski-gazete-arsivi.png",
+      "title": "Eski Gazete Arşivi",
+      "href": "https://yevmiye.org/gazete-arsivi/2026-12-31/",
+      "text": "İki özgün kupür. 1934’te ziyaretçi profilleri, 1936’da yılbaşı vapurları.",
+      "links": [
+        {
+          "title": "Kaç türlü seyyah vardır?",
+          "href": "https://yevmiye.org/gazete-arsivi/2026-12-31/#kupur-haber-1934-12-26-s3-seyyah"
+        },
+        {
+          "title": "Vesaiti nakliyede ilâve seferler",
+          "href": "https://yevmiye.org/gazete-arsivi/2026-12-31/#kupur-haber-1936-12-31-s6-sefer"
+        }
+      ],
+      "photo": {
+        "caption": "Özgün sayfadan kupür",
+        "artist": "Haber — Akşam Postası",
+        "license": "Ticari olmayan kullanım",
+        "license_url": "https://nek.istanbul.edu.tr/ekos/GAZETE/",
+        "source": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1934/haber_1934_birincikanun_/haber_1934_birincikanun_26_.pdf#page=3"
+      }
+    }
+  ]
+}

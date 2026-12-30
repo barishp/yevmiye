@@ -2,6 +2,12 @@
   "taslak": false,
   "gunler": [
     {
+      "tarih": "2026-12-31",
+      "baslik": "31 Aralık 2026, Perşembe",
+      "dosya": "yevmiye/2026-12-31.html",
+      "birlesik": true
+    },
+    {
       "tarih": "2026-12-30",
       "baslik": "30 Aralık 2026, Çarşamba",
       "dosya": "yevmiye/2026-12-30.html",
