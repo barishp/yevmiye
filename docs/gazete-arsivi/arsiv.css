@@ -105,15 +105,3 @@ article.press-card .press-source::after { content: ""; position: absolute; inset
 .selection-title a { text-decoration-thickness: 1px; text-underline-offset: .19em; }
 .archive-selection .archive-grid { margin-top: .75rem; }
 .press-copy a { position: relative; z-index: 1; }
-
-@media (min-width: 1000px) {
-  .archive-grid {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  .archive-grid > li { flex: 1 1 calc((100% - 2.1rem) / 3); }
-  .archive-grid:has(> li:nth-child(7):last-child) > li:nth-child(n + 4) {
-    flex-basis: calc((100% - 3.15rem) / 4);
-  }
-}

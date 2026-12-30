@@ -32,7 +32,7 @@ def page(main, title, *, dated=False):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)} · YEVMİYE</title>
-  <link rel="stylesheet" href="{archive}arsiv.css?v=20261230-masaustu-aralik">
+  <link rel="stylesheet" href="{archive}arsiv.css?v=20261230-seckiler">
   <link rel="stylesheet" href="{site}css/yayinci-seridi.css">
 </head>
 <body>
