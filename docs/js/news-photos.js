@@ -1,8 +1,13 @@
 /* Date-specific editorial photographs. The published issue text and audio SHA are untouched.
-   Image sources link to Wikimedia Commons descriptions; each image retains its own licence. */
+   Image credits link to original sources and show stated licences. */
 (function () {
   "use strict";
   const issueImages = {
+    "2026-12-30": [
+      ["TKTC, Kadıköy buluşmasında 2027 çalışma gündemini belirledi", ["tktc-koco-bulusmasi"], "compact"],
+      ["PERSPEKTİF 2027: 21 Şubat’tan 17 Nisan’a mesleki takdir süreci", ["tktc-perspektif-2027"], "medium"],
+      ["MİKROFON özel sayısı için katkı çağrısı", ["tktc-mikrofon-logo"], "compact"]
+    ],
     "2026-12-25": [
   [
     "Fener’den Noel mesajı",
@@ -185,6 +190,30 @@
 ]
   };
   const sources = {
+    "tktc-koco-bulusmasi": {
+      artist: "TKTC",
+      caption: "Koço’da yıl sonu buluşması, 28 Aralık 2026.",
+      page: "https://tktc.org.tr/kadikoyde-bir-gun-cemiyetle-bir-yila-veda/",
+      thumb: "img/2026-12-30/tktc-koco-bulusmasi.jpg",
+      width: 768,
+      height: 432
+    },
+    "tktc-perspektif-2027": {
+      artist: "TKTC",
+      caption: "PERSPEKTİF 2027 · Teşekkür ve Takdir Beratları afişi.",
+      page: "https://tktc.org.tr/cemiyetin-2027-gundemi-sekilleniyor/",
+      thumb: "img/2026-12-30/tktc-perspektif-2027.png",
+      width: 1024,
+      height: 683
+    },
+    "tktc-mikrofon-logo": {
+      artist: "TKTC",
+      caption: "MİKROFON dergisinin özgün logosu.",
+      page: "https://tktc.org.tr/mikrofon/",
+      thumb: "img/2026-12-30/tktc-mikrofon-logo.jpg",
+      width: 2304,
+      height: 552
+    },
   "aralik25-fener": {
     "title": "Church of St. George, Istanbul (August 2010).jpg",
     "artist": "Klearchos Kapoutsis",
@@ -451,6 +480,10 @@
     if (source.kind === "archive-document") figure.dataset.gorselTuru = "arsiv-belgesi";
     const a = document.createElement("a"); a.href = source.page; a.target="_blank"; a.rel="noopener noreferrer";
     const img = document.createElement("img"); img.src = source.thumb; img.alt=source.caption; img.loading="lazy"; img.decoding="async"; img.referrerPolicy="no-referrer";
+    if (source.width && source.height) {
+      img.width = source.width;
+      img.height = source.height;
+    }
     img.addEventListener("error", function () {
       const group=figure.closest(".yv-news-visual"); figure.remove();
       if(group && !group.querySelector(".yv-photo")) {group.closest(".yv-photo-card")?.classList.remove("yv-photo-card"); group.remove();}
@@ -459,8 +492,15 @@
     const cap=document.createElement("figcaption");
     cap.append(document.createTextNode(source.caption+" · "));
     const credit=document.createElement("a"); credit.href=source.page; credit.target="_blank";credit.rel="noopener noreferrer";credit.textContent=source.artist;
-    cap.append(credit,document.createTextNode(" · "));
-    const lic=document.createElement("a"); lic.href=licenseLinks[source.license]; lic.target="_blank";lic.rel="noopener noreferrer";lic.textContent=source.license==="PD"?"Kamu malı":source.license; cap.append(lic);
+    cap.append(credit);
+    if (licenseLinks[source.license]) {
+      const licence = document.createElement("a");
+      licence.href = licenseLinks[source.license];
+      licence.target = "_blank";
+      licence.rel = "noopener noreferrer";
+      licence.textContent = source.license === "PD" ? "Kamu malı" : source.license;
+      cap.append(document.createTextNode(" · "), licence);
+    }
     figure.append(cap);
     return figure;
   }
