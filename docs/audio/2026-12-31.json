@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-31",
   "voice": "Canora Turkish Emre · sentetik anlatıcı · 1,20×",
-  "source_sha256": "58e10710dccd56e8ae76604e358f6212e3f8e255e09ba7d4dd69f3395ae9f7d0",
+  "source_sha256": "cf59327e4b508716b286a1f7349756e27daccf3f293878991d9bb3c9dad3c907",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -29,7 +29,7 @@
       "kind": "saha",
       "label": "Denizden, Havadan · Bugünün Sahası",
       "file": "audio/2026-12-31-03.mp3",
-      "duration_seconds": 251.28
+      "duration_seconds": 304.61
     },
     {
       "kind": "gundem",
@@ -45,5 +45,5 @@
     }
   ],
   "full_file": "audio/2026-12-31-tum.mp3",
-  "full_duration_seconds": 758.88
+  "full_duration_seconds": 812.21
 }

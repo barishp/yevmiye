@@ -1112,7 +1112,7 @@
         "çocuk",
         "Fındıkkıran"
       ],
-      "not": "30 Aralık tarihli duyuruda Perşembe seansları 10.00 ve 18.00, 40 dakika, 7 Şubat’a kadar. Bilet Radar Türkiye veya DDM gişede, refakatçi girişi ve Dalí sergisi ayrı."
+      "not": "İBB’nin açık duyurusu 7 Şubat 2027 bitişini, yaklaşık 40 dakika süren gösterimi ve Radar Türkiye ile merkez gişesi satışını kaydediyor. Olağan perşembe çizelgesi 10.00 ve 18.00. 31 Aralık’a özgü saat için tarihli Radar kaydı esas alındı."
     },
     {
       "url": "https://www.dijitaldeneyimmerkezi.com/bilet-ve-ziyaret",
@@ -1125,7 +1125,7 @@
         "ziyaret koşulu",
         "Fındıkkıran"
       ],
-      "not": "Fındıkkıran 4 yaş ve üzeri, 10 dakika önce gelinmeli ve başladıktan sonra giriş yok. Refakatçi ve sergi için ayrı bilet. Ziyaret sayfasında sabah gösterimi okul grupları planı kapsamında ayrıca belirtiliyor."
+      "not": "Gösterim 4 yaş ve üzeri için. Katılımcıların 10 dakika önce gelmesi gerekiyor, başladıktan sonra kabul yok. Ebeveyn ve refakatçi merkez girişi ile Dalí sergisi gösterim biletinden ayrı."
     },
     {
       "url": "https://msgsu.edu.tr/etkinlikler/",
@@ -1628,6 +1628,58 @@
         "kamu duyurusu"
       ],
       "not": "Basın açıklamaları çeviri geçidinden tarandı. Yılbaşı tedbirlerinde ayrıntılar 2026-91 ve 2026-92 sayılı özgün metinlerinden alındı."
+    },
+    {
+      "url": "https://www.radarturkiye.com/etkinlik/findikkiran-360-surukleyici-deneyim-gXW7kr",
+      "baslik": "Radar Türkiye · 31 Aralık 10.00 Fındıkkıran seansı",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Sütlüce",
+        "Fındıkkıran",
+        "ziyaret koşulları"
+      ],
+      "not_": "31 Aralık 2026 Perşembe 10.00–10.40 TSİ, İBB Kültür AŞ Dijital Deneyim Merkezi. Kamuya açık etkinlik sayfasında planlı seans kaydı var."
+    },
+    {
+      "url": "https://www.radarturkiye.com/etkinlik-serisi/findikkiran-360-surukleyici-deneyim",
+      "baslik": "Radar Türkiye · Fındıkkıran gösterim dizisi",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Sütlüce",
+        "Fındıkkıran",
+        "ziyaret koşulları"
+      ],
+      "not_": "Erişilen seans dizisinde 31 Aralık için 10.00 listeleniyor. Saat 18.00 için tarihli bir seans görülmedi."
+    },
+    {
+      "url": "https://kultur.istanbul/etkinlik/findikkiran-360-surukleyici-deneyimi/",
+      "baslik": "İBB Kültür AŞ · Fındıkkıran 360° etkinlik kaydı",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Sütlüce",
+        "Fındıkkıran",
+        "ziyaret koşulları"
+      ],
+      "not_": "25 Aralık tarihli etkinlik kaydı 29 Aralık 2026–7 Şubat 2027 tarih aralığı, olağan seans çizelgesi, yaş ve ziyaret koşullarını gösteriyor."
+    },
+    {
+      "url": "https://kultur.istanbul/findikkiran-360-surukleyici-deneyimi-dijital-deneyim-merkezinde/",
+      "baslik": "İBB Kültür AŞ · Fındıkkıran 360° ilk duyuru",
+      "erisim_tarihi": "2026-12-30",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Sütlüce",
+        "Fındıkkıran",
+        "ziyaret koşulları"
+      ],
+      "not_": "25 Aralık tarihli kamu duyurusu Sütlüce’deki gösterimin 29 Aralık’ta başlayacağını, 7 Şubat 2027’ye kadar süreceğini ve Radar Türkiye ile gişe satışını bildiriyor."
     }
   ]
 }
