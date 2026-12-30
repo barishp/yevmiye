@@ -1,7 +1,7 @@
 {
   "tarih": "2026-12-30",
   "voice": "Canora Turkish Emre · sentetik anlatıcı · 1,20×",
-  "source_sha256": "d8c78ec239884b1196c5cd01a92ee34956012d2b132cf526655eaca91f65cab4",
+  "source_sha256": "2feac7af91aa2f8f8edf4012783f66f99164f912624199734b1e0fa3dde5043d",
   "attribution": {
     "model": "empiriolabsai/canora-turkish",
     "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
@@ -35,7 +35,7 @@
       "kind": "gundem",
       "label": "Mesleğin Gündemi",
       "file": "audio/2026-12-30-04.mp3",
-      "duration_seconds": 363.82
+      "duration_seconds": 360.0
     },
     {
       "kind": "nostaljik",
@@ -45,5 +45,5 @@
     }
   ],
   "full_file": "audio/2026-12-30-tum.mp3",
-  "full_duration_seconds": 842.98
+  "full_duration_seconds": 839.16
 }
