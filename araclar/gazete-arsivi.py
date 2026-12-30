@@ -148,17 +148,32 @@ def read_grid(text):
     return grid.replace('src="../kupurler/', 'src="./kupurler/').replace('href="../#kupur-', 'href="#kupur-')
 
 
-def archive_page(selections):
+def archive_page(selections, november_selection):
     navigation = ''.join(f'<a href="{route}/">{escape(label)}</a>' for route, label, _ in selections)
     groups = '\n'.join(f'''    <section class="archive-selection" data-selection-page="{route}/" aria-labelledby="secki-{route}">
       <h2 id="secki-{route}" class="selection-title"><a href="{route}/">{escape(label)}</a></h2>
       {GRID_START}{read_grid(html)}{GRID_END}
     </section>''' for route, label, html in selections)
+    archived_cards = re.findall(r'<article class="press-card" id="(kupur-[a-z0-9-]+)">.*?<h2>([^<]+)</h2>',
+                                read_grid(november_selection), re.S)
+    if not archived_cards:
+        raise ValueError('10 Kasım seçkisinin kupür bağlantıları okunamadı.')
+    archived_links = '\n'.join(f'          <li><a id="{ident}" href="10-kasim/#{ident}">{title}</a></li>'
+                               for ident, title in archived_cards)
     main = f'''    <header class="archive-head">
       <div><h1>Gazete Arşivi</h1><p>İstanbul gazetelerinden seçkiler. Başlıklar özgün nüshalarına açılır.</p></div>
     </header>
     <nav class="dates" aria-label="Gazete seçkileri">{navigation}</nav>
-{groups}'''
+{groups}
+    <section class="archive-selection" aria-labelledby="secki-10-kasim">
+      <h2 id="secki-10-kasim" class="selection-title"><a href="10-kasim/">10 Kasım 1938 · Arşivlenen özel seçki</a></h2>
+      <details>
+        <summary>Kupür bağlantıları</summary>
+        <ul>
+{archived_links}
+        </ul>
+      </details>
+    </section>'''
     return page(main, 'Gazete Arşivi')
 
 
@@ -182,8 +197,8 @@ def main():
         new_pages[route] = html
         selections[route] = (day_label(day), html)
     ordered = [(route, *selections[route]) for route in sorted(selections, reverse=True)]
-    ordered.append(('10-kasim', '10 Kasım 1938', (ARCHIVE / '10-kasim/index.html').read_text()))
-    index = archive_page(ordered)
+    november_selection = (ARCHIVE / '10-kasim/index.html').read_text()
+    index = archive_page(ordered, november_selection)
     ids = re.findall(r'\bid="(kupur-[^"]+)"', index)
     if len(ids) != len(set(ids)):
         raise ValueError('Aynı kupür birden fazla seçkide bulunuyor.')
@@ -195,7 +210,7 @@ def main():
         target.parent.mkdir(exist_ok=True)
         target.write_text(html)
     (ARCHIVE / 'index.html').write_text(index)
-    print(f'{len(ordered)} seçki, {len(ids)} kupür')
+    print(f'{len(ordered)} günlük seçki, 1 arşivlenen özel seçki, {len(ids)} kupür bağlantısı')
 
 
 if __name__ == '__main__':
