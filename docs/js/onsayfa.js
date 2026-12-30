@@ -543,8 +543,14 @@
     const [lead, ...support] = cards;
     lead.classList.add("paper-lead");
     if (support.length) {
+      const [secondary, ...remaining] = support;
       const column = make("div", "paper-support");
-      column.append(...support);
+      column.append(secondary);
+      if (remaining.length) {
+        const stories = make("div", "paper-story-columns");
+        stories.append(...remaining);
+        column.append(stories);
+      }
       agenda.append(column);
     }
     document.body.classList.add("frontpage-on");

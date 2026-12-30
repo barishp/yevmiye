@@ -93,3 +93,8 @@
   color: #674636;
   font: 600 .86rem/1.2 "Source Sans 3", system-ui, sans-serif;
 }
+
+@media (min-width: 1024px) {
+  .week-stories li { padding-block: .25rem .33rem; }
+  .week-stories p { margin-block: .14rem; }
+}
