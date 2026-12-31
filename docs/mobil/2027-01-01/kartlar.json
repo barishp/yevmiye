@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-01",
+  "title": "1 Ocak 2027, Cuma",
+  "format": "daily-summary",
+  "cards": [
+    {
+      "image": "paylasim/01-ilk-yaprak.png",
+      "title": "İlk Yaprak",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-01",
+      "text": "Takvim, gökyüzü ve İstanbul’da günün haberleri."
+    },
+    {
+      "image": "paylasim/02-rehberligin-gundemi.png",
+      "title": "Rehberliğin Gündemi",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-wftga-niksic-egitici-egitimi",
+      "text": "Nikšić’te eğitici eğitimi ve ITB Berlin için spor turizmi hazırlığı.",
+      "links": [
+        {
+          "title": "WFTGA’nın Nikšić programında rehberi eğitici olarak yetiştirmek",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-wftga-niksic-egitici-egitimi"
+        },
+        {
+          "title": "ITB Berlin için Türkiye’nin spor turizmi hazırlığı",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-itb-berlin-turkiye-spor-turizmi"
+        }
+      ],
+      "photo": {
+        "caption": "Karadağ’da Nikšić Özgürlük Meydanı, 12 Temmuz 2018. Arşiv fotoğrafı, siyah-beyaz.",
+        "artist": "Lothlorien12",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Freedom_Square_in_Niksic_as_seen_from_the_south.jpg"
+      }
+    },
+    {
+      "image": "paylasim/03-manset-ve-saha.png",
+      "title": "Manşet ve Saha",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-galata-1-ocak-vapur-iptalleri",
+      "text": "Galata çevresindeki vapur iptalleri, tramvay kısıtları ve müzelerin 1 Ocak programı.",
+      "links": [
+        {
+          "title": "Galata çevresinde on vapur seferi iptal",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-galata-1-ocak-vapur-iptalleri"
+        },
+        {
+          "title": "Tramvayda kesinti, ücretsiz ulaşımda koşullar",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-galata-kara-tramvay-1-ocak"
+        },
+        {
+          "title": "1 Ocak’ta müze ziyaretini teyit edin",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-01~haber-karti-istanbul-1-ocak-muze-saatleri"
+        }
+      ],
+      "photo": {
+        "caption": "Galata Köprüsü önünde Kaptan İlyas Mert vapuru, İstanbul, 25 Mart 2024. Arşiv fotoğrafı.",
+        "artist": "Calistemon",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower,_March_2024_01.jpg"
+      }
+    },
+    {
+      "image": "paylasim/04-nostalji.png",
+      "title": "Nostalji",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-01~nostaljik-baslik",
+      "text": "Hikmet Münir 1935’te İstanbul’a gelen yolculara bir sahne programı önerdi. Örnek gösterdiği Gardenbar’ın yeniden açılışı Cumhuriyet’te haber olmuştu.",
+      "links": [
+        {
+          "title": "Bir gemi dolusu ziyaretçi akşam ne yapar?",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-01~nostaljik-baslik"
+        },
+        {
+          "title": "Gardenbar yeniden açılıyor",
+          "href": "https://yevmiye.org/gazete-arsivi/2027-01-01/#kupur-cumhuriyet-1935-01-01-s3-gardenbar"
+        }
+      ],
+      "photo": {
+        "caption": "İstanbul’da bir seyyah grubu. Haber — Akşam Postası, 3 Ocak 1935, s. 6’dan özgün kupür.",
+        "artist": "İÜ Kütüphanesi",
+        "license": "Ticari olmayan kullanım",
+        "license_url": "https://nek.istanbul.edu.tr/ekos/GAZETE/",
+        "source": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1935/haber_1935_ikincikanun_/haber_1935_ikincikanun_3_.pdf#page=6"
+      }
+    },
+    {
+      "image": "paylasim/05-eski-gazete-arsivi.png",
+      "title": "Eski Gazete Arşivi",
+      "href": "https://yevmiye.org/gazete-arsivi/2027-01-01/",
+      "text": "İki özgün kupür. 1935’te Gardenbar’ın yeniden açılışı ve İstanbul ziyaretçilerine bir sahne programı önerisi.",
+      "links": [
+        {
+          "title": "Bu şehir, bir gecede bin lirayı nasıl kaybediyor?",
+          "href": "https://yevmiye.org/gazete-arsivi/2027-01-01/#kupur-haber-1935-01-03-s6-seyyah"
+        },
+        {
+          "title": "Gardenbar açıldı",
+          "href": "https://yevmiye.org/gazete-arsivi/2027-01-01/#kupur-cumhuriyet-1935-01-01-s3-gardenbar"
+        }
+      ],
+      "photo": {
+        "caption": "Haber — Akşam Postası, 1935-01-03, s. 6. Özgün kupür.",
+        "artist": "İÜ Kütüphanesi",
+        "license": "Ticari olmayan kullanım",
+        "license_url": "https://nek.istanbul.edu.tr/ekos/GAZETE/",
+        "source": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1935/haber_1935_ikincikanun_/haber_1935_ikincikanun_3_.pdf#page=6"
+      }
+    }
+  ]
+}

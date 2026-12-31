@@ -1,6 +1,30 @@
 {
   "guncel": [
     {
+      "tarih": "2027-01-01",
+      "hedef": "#yevmiye-2027-01-01~haber-karti-wftga-niksic-egitici-egitimi",
+      "baslik": "WFTGA’nın Nikšić programında rehberi eğitici olarak yetiştirmek",
+      "tur": "Eğitici eğitimi",
+      "durum": "Planlandı · En az 12 katılımcı koşulu var · İlan edilen başvuru süresi doldu",
+      "ozet": "WFTGA’nın Nikšić’te 7–20 Mart 2027 için planladığı eğitici eğitimi, yetişkin eğitimi ve program tasarımını yürüyüş, mekân ve araç içi uygulamayla birleştiriyor.",
+      "gorsel": {
+        "dosya": "img/2027-01-01/niksic-ozgurluk-meydani.jpg",
+        "alt": "Karadağ’da Nikšić Özgürlük Meydanı, 12 Temmuz 2018. Arşiv fotoğrafı, siyah-beyaz.",
+        "aciklama": "Karadağ’da Nikšić Özgürlük Meydanı, 12 Temmuz 2018. Arşiv fotoğrafı, siyah-beyaz.",
+        "kaynaklar": [
+          {
+            "metin": "Lothlorien12",
+            "url": "https://commons.wikimedia.org/wiki/File:Freedom_Square_in_Niksic_as_seen_from_the_south.jpg"
+          },
+          {
+            "metin": "CC BY-SA 4.0",
+            "url": "https://creativecommons.org/licenses/by-sa/4.0/"
+          }
+        ],
+        "belge": false
+      }
+    },
+    {
       "tarih": "2026-12-30",
       "hedef": "#yevmiye-2026-12-30~haber-karti-atro-efes-teos-egitim",
       "baslik": "Aydın Rehberler Odasından Efes, Teos ve Urla’da saha eğitimi",

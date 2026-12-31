@@ -1,0 +1,49 @@
+{
+  "tarih": "2027-01-01",
+  "voice": "Canora Turkish Emre · sentetik anlatıcı · 1,20×",
+  "source_sha256": "2d57bd2e22997641b6fb20df6cfc3ae1f400c2e82a0a7588292f8a401870898c",
+  "attribution": {
+    "model": "empiriolabsai/canora-turkish",
+    "model_url": "https://huggingface.co/empiriolabsai/canora-turkish",
+    "license": "Apache-2.0",
+    "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+    "voice": "emre",
+    "synthetic": true,
+    "revision": "26d21703451b577bd6f63a2e5f6895122dd59263",
+    "tempo_multiplier": 1.2
+  },
+  "chapters": [
+    {
+      "kind": "saha",
+      "label": "Açılış",
+      "file": "audio/2027-01-01-01.mp3",
+      "duration_seconds": 64.34
+    },
+    {
+      "kind": "saha",
+      "label": "İnanç takvimi",
+      "file": "audio/2027-01-01-02.mp3",
+      "duration_seconds": 104.52
+    },
+    {
+      "kind": "saha",
+      "label": "Denizden, Havadan · Bugünün Sahası",
+      "file": "audio/2027-01-01-03.mp3",
+      "duration_seconds": 336.41
+    },
+    {
+      "kind": "gundem",
+      "label": "Mesleğin Gündemi",
+      "file": "audio/2027-01-01-04.mp3",
+      "duration_seconds": 121.8
+    },
+    {
+      "kind": "nostaljik",
+      "label": "Nostalji",
+      "file": "audio/2027-01-01-05.mp3",
+      "duration_seconds": 177.53
+    }
+  ],
+  "full_file": "audio/2027-01-01-tum.mp3",
+  "full_duration_seconds": 804.6
+}
