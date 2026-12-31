@@ -670,7 +670,7 @@
         "Fatih",
         "hava"
       ],
-      "not": "Fatih 93407 günlük verisinde 1 Ocak satırı parçalı bulutlu ve 4–13 °C. 31 Aralık ve 1 Ocak satırları ayrı."
+      "not": "Fatih 93407 günlük verisinde 1 Ocak satırı parçalı bulutlu ve 4–13 °C. 31 Aralık ve 1 Ocak satırları ayrı. 23.07 TSİ yeniden erişiminde günlük aralık 4–13 °C."
     },
     {
       "url": "https://servis.mgm.gov.tr/web/tahminler/saatlik?istno=17060",
@@ -682,7 +682,7 @@
         "hava",
         "sıcaklık"
       ],
-      "not": "17060 istasyonu 31 Aralık 12.00 UTC model başlangıcı. 1 Ocak TSİ 06.00’da 4 °C az bulutlu, 09.00’da 6 °C, 12.00’de 10 °C, 15.00 ve 18.00’de 13 °C ve parçalı bulutlu."
+      "not": "17060 istasyonu 31 Aralık 12.00 UTC model başlangıcı. 1 Ocak TSİ 06.00’da 4 °C az bulutlu, 09.00’da 6 °C, 12.00’de 10 °C, 15.00 ve 18.00’de 13 °C ve parçalı bulutlu. 31 Aralık 23.07 TSİ erişiminde 1 Ocak 06.00, 09.00, 12.00 ve 15.00 için sırasıyla 4, 6, 11 ve 14 °C, dört saatte de parçalı bulutlu. İlk erişimde 12.00 ve 15.00 değerleri 10 ve 13 °C idi. İki yanıtta baslangicZamani 31 Aralık 12.00 UTC."
     },
     {
       "url": "https://mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=ISTANBUL&ilce=FATIH",
@@ -706,7 +706,7 @@
         "deniz",
         "rüzgâr"
       ],
-      "not": "31 Aralık 21.00–1 Ocak 21.00 TSİ bülteninde Marmara’da 1 Ocak TSİ 00.00–09.00 güney ve güneybatıdan 3–5, 1–1,5 m. 09.00–21.00 4–6, 1,5–2 m. Görüş iyi. Ham veri UTC’den çevrildi."
+      "not": "31 Aralık 21.00–1 Ocak 21.00 TSİ bülteninde Marmara’da 1 Ocak TSİ 00.00–09.00 güney ve güneybatıdan 3–5, 1–1,5 m. 09.00–21.00 4–6, 1,5–2 m. Görüş iyi. Ham veri UTC’den çevrildi. 23.07 TSİ sonrasındaki yeniden kontrolde Marmara deniz tahmininin aynı dönemleri görüldü."
     },
     {
       "url": "https://pirireis.mgm.gov.tr/tahmin-raporlari/ucgunluk-tahmin",
@@ -1553,6 +1553,34 @@
         "Doğuş"
       ],
       "not": "29 Aralık kurum duyurusu 6 Ocak 2027 Doğuş ile Teofani’nin birlikte anıldığını teyit ediyor. İstanbul’a özgü programı vermiyor."
+    },
+    {
+      "url": "https://istanbul.mgm.gov.tr/tahmin-gunluk.aspx",
+      "baslik": "MGM 1. Bölge Müdürlüğü · 31 Aralık 2026 tarihli 1460 sayılı bülten",
+      "erisim_tarihi": "2026-12-31",
+      "gorunurluk": "kamu",
+      "konular": [
+        "MGM",
+        "İstanbul",
+        "hava",
+        "saha",
+        "rüzgâr"
+      ],
+      "not": "31 Aralık 18.00–1 Ocak 18.00 TSİ geçerli. Fatih parçalı ve az bulutlu, 4–13 °C. Gece ve sabah bölge genelinde pus, yer yer sis. 1 Ocak öğleden itibaren Marmara’nın batısında güneyli rüzgâr zaman zaman 40–60 km/sa. Marmara deniz tahmini ayrı kutuda."
+    },
+    {
+      "url": "https://www.mgm.gov.tr/FTPDATA/bolgesel/istanbul/sonSOA.xml",
+      "baslik": "MGM · İstanbul 1460 sayılı bölgesel bülten, XML",
+      "erisim_tarihi": "2026-12-31",
+      "gorunurluk": "kamu",
+      "konular": [
+        "MGM",
+        "İstanbul",
+        "hava",
+        "saha",
+        "rüzgâr"
+      ],
+      "not": "Bölgesel bültenin kamuya açık XML çıktısında 1460 sayısı, geçerlilik dönemi ve kuvvetli rüzgâr uyarısı karşılaştırıldı."
     }
   ]
 }
