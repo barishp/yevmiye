@@ -531,7 +531,7 @@
     var fieldHeadings=fieldCards.map(function(card){return card.querySelector("h4");}).filter(Boolean);
     group(englishVisible?"DAILY BRIEFING":"GÜNCEL",all(".yv-inanc h4").concat(fieldHeadings, all("#tema-baslik, .yv-detay > .yv-items .yv-item h4")));
     group(englishVisible?"GUIDE NEWS":"GÜNDEM",all("#gunun-gundemi .birlesik-kart h3"));
-    group(englishVisible?"NOSTALGIA":"NOSTALJİ",all("#nostaljik-baslik"));
+    group(englishVisible?"FROM THE ARCHIVE":"NOSTALJİ",all("#nostaljik-baslik"));
     // Keep both navigation and the faith calendar near the beginning of the issue.
     // Move existing nodes, preserving sources, IDs and the article's content.
     var parent=saha.parentNode;
@@ -706,7 +706,7 @@
     }
     html += '<a class="yv-arch-go" href="#arsiv-yevmiye">' + (englishVisible ? "Daily archive →" : "Güncel arşivi →") + '</a>';
     if(list[0].birlesik)html += '<a class="yv-arch-go" href="#arsiv-gundem">' + (englishVisible ? "Guide news archive →" : "Gündem arşivi →") +
-      '</a> <a class="yv-arch-go" href="#arsiv-haftalik">' + (englishVisible ? "Nostalgia archive →" : "Nostalji arşivi →") + '</a>';
+      '</a> <a class="yv-arch-go" href="#arsiv-haftalik">' + (englishVisible ? "Historical features →" : "Nostalji arşivi →") + '</a>';
     yvArch.innerHTML = html;
   }
   yvToggle.addEventListener("click", function () { setYvOpen(!yvSection.classList.contains("yv-open")); });

@@ -26,7 +26,10 @@ DAYS = {
 
 def date_label(day, language):
     month = MONTHS[language][day.month - 1]
-    return f"{day.day} {month} {day.year}, {DAYS[language][day.weekday()]}"
+    weekday = DAYS[language][day.weekday()]
+    if language == "en":
+        return f"{weekday}, {day.day} {month} {day.year}"
+    return f"{day.day} {month} {day.year}, {weekday}"
 
 
 def absolute_assets(fragment):

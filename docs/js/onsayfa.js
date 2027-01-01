@@ -53,7 +53,7 @@
       fieldLink: "Weather and sea conditions in detail ↓",
       fish: "Seasonal fish",
       fishSource: "Meat and Milk Board",
-      fishNote: "The day’s catch and availability at fish counters can vary.",
+      fishNote: "The catch and what is on sale can vary from day to day.",
       fishArchive: "From the archive: Bluefish in the Bosphorus",
       events: /\bevents?\b/i,
       digest: "News in brief",
@@ -254,7 +254,10 @@
   }
 
   function firstSentence(text, language) {
-    return sentenceBoundaries[language]?.segment(text).containing(0)?.segment.trim() || text.trim();
+    // The full stop in names such as "60. Yıl Parkı" marks an ordinal.
+    const forSegmentation = text.replace(/(\d)\.(?=\s+Yıl\b)/g, "$1·");
+    const first = sentenceBoundaries[language]?.segment(forSegmentation).containing(0);
+    return (first ? text.slice(0, first.segment.length) : text).trim();
   }
 
   function displayDate(date, language, includeYear = false) {
