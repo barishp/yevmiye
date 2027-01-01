@@ -1,0 +1,55 @@
+.dil-nusha {
+  background: #f7f1e4;
+  overflow-wrap: anywhere;
+}
+.dil-nusha-baslik {
+  padding-block: 22px 17px;
+}
+.dil-nusha-marka {
+  color: #932e24;
+  font-family: var(--ui);
+  font-size: .83rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-decoration: none;
+}
+.dil-nusha-baslik h1 {
+  margin: 6px 0 8px;
+  font: 700 clamp(1.8rem, 4.5vw, 3rem)/1.15 var(--display);
+}
+.dil-nusha-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 20px;
+  align-items: center;
+  font-family: var(--ui);
+}
+.dil-nusha-nav a {
+  display: inline-flex;
+  align-items: center;
+  padding-block: 8px;
+  color: #932e24;
+  font-weight: 700;
+}
+.dil-nusha-main {
+  padding-bottom: 30px;
+}
+.dil-nusha-main .yv {
+  border-top-color: #9c291e;
+}
+.dil-nusha-main .yv-leaf {
+  display: grid;
+}
+.dil-nusha-sayilar {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.dil-nusha-sayilar a {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+  color: #252a29;
+  font: 700 1.1rem/1.4 var(--display);
+}

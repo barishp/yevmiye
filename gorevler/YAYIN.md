@@ -18,6 +18,12 @@ Aynı sürüm başarıyla yayımlandıysa veya dağıtılıyorsa ikinci bir iste
 6. **Künye ve imza:** Barış’ın adı ve kişisel e-postası hiçbir yerde künyeye yazılmaz. Yayını yapay zekâ aracı Lala hazırlar; hedef kitle profesyonel turist rehberleri ve sektör paydaşlarıdır.
 7. **Bitiş özeti:** Türkçe ve kısa olsun: yayımlanan tarih, öne çıkanlar, doğrulanamayanlar. Bir şey ters giderse yayımlama, nedenini yaz.
 
+## Günlük İngilizce nüshanın dağıtımı
+
+[Günlük İngilizce nüsha usulü](yevmiye-birlesik.md#günlük-ingilizce-nüsha--1-ocak-2027) ile üretilen `docs/en/YYYY-MM-DD/index.html`, `docs/en/index.html` ve `docs/dil/YYYY-MM-DD/index.html` dosyalarını günlük yayın ve dağıtıma kat. Yeni bir Türkçe sayı kaydı açmadan ilgili tarihin eksik İngilizce nüshasını tamamlayabilirsin. Türkçe düzeltmelerin karşılığını İngilizce sayfaya ve Türkçe okuma sayfasına uygula.
+
+İki canlı adreste kırmızı dil bağlantısının menüde ilk sırada göründüğünü, İngilizce seçeneğinin aynı tarihli nüshaya ve varsa seçili haberin kimliğine gittiğini, Türkçeye dönüşü ve İngilizce arşivini kontrol et. Masaüstü ve telefonda metni ve kaynakları aç. Okuma sayfalarının kaynak SHA kaydını ana depodaki Türkçe HTML ile karşılaştır. Otomatik dil seçiminin tarihli Türkçe sayfayı çevirdiğini doğrula.
+
 ## Mobil kartların dağıtımı
 
 `gorevler/yevmiye-birlesik.md` altındaki Mobil kart paketini günlük sayı ile aynı commit ve dağıtıma ekle. Yalnızca yeni tarihli `docs/mobil/YYYY-MM-DD/` dosyalarını, `docs/mobil/index.html` ve `docs/mobil/arsiv/index.html` çıktılarını gönder. Değişiklik kapsamını `git diff --check` ile denetle.

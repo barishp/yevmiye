@@ -34,6 +34,16 @@
 | Cumartesi | Mevsim, gastronomi ve İstanbul yaşamı |
 | Pazar | Haftanın değerlendirmesi ve gelecek hafta |
 
+## Günlük İngilizce nüsha · 1 Ocak 2027
+
+Her birleşik sayı için yayıma hazır Türkçe metnin tamamından aynı tarihli İngilizce nüsha hazırla. Takvim, saha, haberler, Nostalji, KONU, sohbet, görsel künyeleri ve kaynakların tamamı yer alsın. Bölüm ve haber kimliklerini, görselleri, kaynak numaralarını ve bağlantı hedeflerini koru. Onaysız içerik çeviriye girmez.
+
+İngilizceyi Türkçeyle bölüm bölüm karşılaştır. Özellikle kişi ve kurum adlarını, rehberlik terimlerini, tarihleri, yerel saatleri ve saat dilimlerini, sayıları, ücretleri, olumsuzlukları, alıntı atıflarını ve duyuru, tahmin, gerçekleşme ile teyit ayrımını kontrol et. Yazıyla verilen sayıları ve anlamı editoryal olarak kontrol et. Tespit edilen farkları düzeltip `python3 araclar/ingilizce-nusha.py YYYY-MM-DD --english /yol/ingilizce.html` komutuyla teknik karşılaştırmayı çalıştır ve tarihli iki okuma sayfasını üret.
+
+Her Türkçe düzeltmede İngilizce karşılığını yeniden denetle, çıkan sayfalardaki `yevmiye-source-sha256` kaydını güncel Türkçe HTML ile karşılaştır. İngilizce doğrulaması yetişmezse Türkçe sayıyı vaktinde yayımla ve İngilizce durumunu bildir. Yeni sayı için komutu `--english` olmadan çalıştırınca otomatik çeviri için Türkçe okuma sayfası üretilir. Onaylı İngilizceyi tamamlanınca aynı tarih altında yayımla.
+
+Ana sayfanın ilk menü öğesi kırmızı **DİL / LANGUAGE**. İngilizce seçeneği günün ya da açılan tarihin editoryal nüshasına gider. Diğer diller okurun seçimiyle destek varsa tarayıcıda, yoksa kamuya açık tarihli Türkçe sayfadan Google Çeviri’de açılır. [İki adresli doğrulama](YAYIN.md#günlük-ingilizce-nüshanın-dağıtımı) yayın kontrolünün parçasıdır.
+
 ## İnanç takvimi kaynakları
 
 Önce ilgili yerel cemaatin yayımladığı takvimi ve tarihli duyuruları kontrol et. Yerel takvim erişilemiyorsa aynı geleneğin yetkili üst kurumundan günün anlamını teyit et ve kaynak kurumunu açıkça adlandır. Takvimdeki yortu, oruç veya anma ile belirli bir kilise, sinagog, cemevi veya başka bir ibadet yerindeki duyuruyu ayrı ver. Olağan programı olağan program olarak yaz. Özel ayinin saatini, yerini ve ziyaret koşulunu yerel duyurudan teyit et. Ayin arifesini, gün batımında başlayan dinî günü ve farklı takvimle izlenen tarihleri belirt.

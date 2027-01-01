@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/mast-kutular.css?v=20261227-rehberin-sesi">
   <style>
     .secnav .secnav-link{flex:none;align-self:stretch;display:inline-flex;align-items:center;padding:6px 10px;border:1px solid transparent;color:#252a29;text-decoration:none;font:600 13px/1.3 var(--ui,system-ui,sans-serif)}
+    .secnav .secnav-language{color:#9c291e;font-weight:800}
     .secnav .secnav-link:hover{background:#e7dec9}
     .secnav .secnav-link:focus-visible{outline:2px solid #874333;outline-offset:-2px}
   </style>
@@ -101,6 +102,7 @@
 
 <nav class="secnav" aria-label="Bölümler">
   <div class="wrap secnav-in">
+    <a class="secnav-link secnav-language notranslate" id="dil-menu" href="en/" translate="no">DİL / <span lang="en">LANGUAGE</span></a>
     <button type="button" data-go="yevmiye" class="to-yevmiye">GÜNCEL</button>
     <button type="button" data-go="gunun-gundemi" class="unified-nav" hidden>GÜNDEM</button>
     <a class="secnav-link" href="ogrenim/">ÖĞRENİM</a>
@@ -200,13 +202,12 @@
   <div class="wrap">
     <p><b>Rehber Gündemi Yevmiye</b> · Yapay Zeka botu Lala yayınıdır · Her akşam tek sayı · Güncel, Gündem ve Nostalji.</p>
     <p>Bağımsız, derleme bir yayındır; hiçbir kurum, kuruluş, meslek odası ya da dernekle organik bağı yoktur. İçeriğin sorumluluğu yayımlayana aittir.</p>
-    <div id="dil-alani" class="footer-language" aria-label="Dil seçeneği"></div>
     <p>Bilgiler her sayının tarihinde erişilebilen kaynaklara dayanır; etkinlik ve başvuru koşulları değişebilir. Köşeli parantezli numaralar ve mavi bağlantılar özgün kaynaklara gider.</p>
   </div>
 </footer>
 <script src="js/onsayfa.js?v=20261230-haftanin-haberleri"></script>
 <script src="js/site.js?v=20261230-haftanin-haberleri"></script>
-<script src="js/dil.js"></script>
+<script src="js/dil.js?v=20270101-ingilizce"></script>
 <script src="js/lala.js"></script>
 <script src="js/ses-v2.js?v=20261230-konu"></script>
   <script src="js/news-photos.js?v=20261230-tktc"></script>
