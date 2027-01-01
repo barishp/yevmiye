@@ -11,6 +11,55 @@
   let archiveRequest;
   let weekRun = 0;
 
+  const frontCopy = {
+    tr: {
+      highlights: "Bu sayıdan seçmeler",
+      archive: "Gazete Arşivi",
+      loadingClippings: "Kupürler yükleniyor…",
+      clippingsUnavailable: "Kupürler yüklenemedi. Arşivden açabilirsiniz.",
+      headlinesUnavailable: "Haber başlıkları yüklenemedi. Sayının tamamını tarih bağlantısından açabilirsiniz.",
+      contents: "İçindekiler",
+      guideNews: "Gündem",
+      nostalgia: "Nostalji",
+      topic: "Konu",
+      field: "Saha ve takvim",
+      weatherTitle: "Hava ve deniz",
+      weather: "Hava tahmini",
+      marine: "Rüzgâr ve deniz",
+      marineReport: /rüzg[âa]r|Marmara|dalga/i,
+      fieldLink: "Hava ve deniz ayrıntıları ↓",
+      fish: "Mevsim balıkları",
+      fishSource: "Et ve Süt Kurumu",
+      fishNote: "Günün avı ve tezgâhtaki ürün değişebilir.",
+      fishArchive: "Arşivden: Boğaziçi lüferi",
+      events: /organizasyon/,
+      digest: "Kısa haber dizini",
+    },
+    en: {
+      highlights: "Highlights from this issue",
+      archive: "Newspaper archive",
+      loadingClippings: "Loading newspaper clippings…",
+      clippingsUnavailable: "The clippings could not be loaded. You can open them in the archive.",
+      headlinesUnavailable: "The headlines could not be loaded. Select the date to open the full issue.",
+      contents: "Contents",
+      guideNews: "Guide news",
+      nostalgia: "From the archive",
+      topic: "Topic",
+      field: "Field briefing and calendar",
+      weatherTitle: "Weather and sea conditions",
+      weather: "Weather forecast",
+      marine: "Wind and sea conditions",
+      marineReport: /wind|Marmara|waves?/i,
+      fieldLink: "Weather and sea conditions in detail ↓",
+      fish: "Seasonal fish",
+      fishSource: "Meat and Milk Board",
+      fishNote: "The day’s catch and availability at fish counters can vary.",
+      fishArchive: "From the archive: Bluefish in the Bosphorus",
+      events: /\bevents?\b/i,
+      digest: "News in brief",
+    },
+  };
+
   const december27 = {
     date: "2026-12-27",
     highlights: [
@@ -120,26 +169,28 @@
     return group;
   }
 
-  function showArchive() {
+  function showArchive(language) {
     archive.hidden = false;
+    selections.lang = "tr";
+    if (!archiveRequest || !archiveStatus.hidden) archiveStatus.textContent = frontCopy[language].loadingClippings;
     if (archiveRequest) return archiveRequest;
     archiveStatus.hidden = false;
-    archiveStatus.textContent = "Kupürler yükleniyor…";
     archiveRequest = readArchive().then(items => {
       selections.replaceChildren(...items.map(renderSelection));
       archiveStatus.hidden = true;
       return items[0];
     }).catch(() => {
-      archiveStatus.textContent = "Kupürler yüklenemedi. Arşivden açabilirsiniz.";
+      const copy = frontCopy[document.documentElement.lang] || frontCopy.tr;
+      archiveStatus.textContent = copy.clippingsUnavailable;
       archiveRequest = null;
       return null;
     });
     return archiveRequest;
   }
 
-  function foldContents(contents) {
+  function foldContents(contents, language) {
     const details = make("details", "paper-contents yv-icindekiler");
-    details.append(make("summary", "", "İçindekiler"));
+    details.append(make("summary", "", frontCopy[language].contents));
     contents.replaceWith(details);
     const heading = contents.querySelector(":scope > h3");
     if (heading) heading.remove();
@@ -161,11 +212,14 @@
   }
 
   const issueTarget = /^(nostaljik-baslik|yv-baslik-\d+|yv-saha-ayrinti-\d+|haber-karti-[a-z0-9]+(?:-[a-z0-9]+)*)$/;
-  const sentenceBoundary = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("tr", { granularity: "sentence" }) : null;
+  const sentenceBoundaries = typeof Intl.Segmenter === "function" ? {
+    tr: new Intl.Segmenter("tr", { granularity: "sentence" }),
+    en: new Intl.Segmenter("en", { granularity: "sentence" }),
+  } : {};
   const seasonalFish = [
-    { name: "Hamsi", months: ["11", "12", "01", "02"], source: "https://www.esk.gov.tr/tr/10976/HAMSI" },
-    { name: "İstavrit", months: ["11", "12", "01", "02"], source: "https://www.esk.gov.tr/tr/10984/ISTAVRIT" },
-    { name: "Lüfer", months: ["10", "11", "12", "01"], source: "https://www.esk.gov.tr/tr/10980/LUFER" },
+    { tr: "Hamsi", en: "Anchovy", months: ["11", "12", "01", "02"], source: "https://www.esk.gov.tr/tr/10976/HAMSI" },
+    { tr: "İstavrit", en: "Horse mackerel", months: ["11", "12", "01", "02"], source: "https://www.esk.gov.tr/tr/10984/ISTAVRIT" },
+    { tr: "Lüfer", en: "Bluefish", months: ["10", "11", "12", "01"], source: "https://www.esk.gov.tr/tr/10980/LUFER" },
   ];
 
   async function mobilStories(date) {
@@ -199,16 +253,25 @@
     return copy.textContent.replace(/\s+/g, " ").trim();
   }
 
-  function firstSentence(text) {
-    return sentenceBoundary?.segment(text).containing(0)?.segment.trim() || text.trim();
+  function firstSentence(text, language) {
+    return sentenceBoundaries[language]?.segment(text).containing(0)?.segment.trim() || text.trim();
   }
 
-  function weekDay(issue, article) {
+  function displayDate(date, language, includeYear = false) {
+    const formatter = new Intl.DateTimeFormat(language === "en" ? "en-GB" : "tr-TR", {
+      day: "numeric", month: "long", weekday: "long", timeZone: "UTC",
+      ...(includeYear && { year: "numeric" }),
+    });
+    return formatter.format(new Date(date + "T12:00:00Z"));
+  }
+
+  function weekDay(issue, article, language) {
+    const copy = frontCopy[language];
     const group = make("section", "front-week-day");
     const issueLink = make("a");
     const route = "#yevmiye-" + issue.tarih;
     issueLink.href = route;
-    const date = make("time", "", issue.baslik.replace(", ", " "));
+    const date = make("time", "", language === "en" ? displayDate(issue.tarih, language, true) : issue.baslik.replace(", ", " "));
     date.dateTime = issue.tarih;
     issueLink.append(date);
     const heading = make("h3", "front-selection-title");
@@ -216,30 +279,36 @@
     group.append(heading);
 
     if (!article) {
-      group.append(make("p", "front-archive-status", "Haber başlıkları yüklenemedi. Sayının tamamını tarih bağlantısından açabilirsiniz."));
+      group.append(make("p", "front-archive-status", copy.headlinesUnavailable));
       return group;
     }
 
     const list = make("ul", "front-week-stories");
     const sections = [
-      ["Gündem", "#gunun-gundemi .birlesik-kart h3"],
-      ["Nostalji", "#gunun-nostaljigi h2, #gunun-nostaljigi h3, .yv-item:has(.yv-nostalji-devam) h4"],
-      ["Konu", "#tema-baslik"],
+      [copy.guideNews, "#gunun-gundemi .birlesik-kart h3"],
+      [copy.nostalgia, "#gunun-nostaljigi h2, #gunun-nostaljigi h3, .yv-item:has(.yv-nostalji-devam) h4"],
+      [copy.topic, "#tema-baslik"],
     ];
+    const articleLanguage = article.lang === "en" ? "en" : "tr";
     for (const [label, selector] of sections) {
       for (const title of article.querySelectorAll(selector)) {
         const story = title.closest(".birlesik-kart, .yv-item, .birlesik-kose");
-        const target = label === "Konu" ? "gunun-temasi" : title.matches("h4") ? story?.id : title.id;
+        const target = title.id === "tema-baslik" ? "gunun-temasi" : title.matches("h4") ? story?.id : title.id;
         const link = make("a", "", title.textContent.trim());
         link.href = target ? route + "~" + target : route;
+        link.lang = articleLanguage;
         const item = make("li");
         const newsHeading = make("h4");
         newsHeading.append(link);
         item.append(make("p", "front-week-label", label), newsHeading);
         const paragraph = story?.querySelector(":scope > p:not(.birlesik-etiket, .yv-not)");
-        let summary = firstSentence(textWithoutSources(paragraph));
+        let summary = firstSentence(textWithoutSources(paragraph), articleLanguage);
         if (summary.length > 200) summary = summary.slice(0, 200).replace(/\s+\S*$/, "") + "…";
-        if (summary) item.append(make("p", "front-week-summary", summary));
+        if (summary) {
+          const excerpt = make("p", "front-week-summary", summary);
+          excerpt.lang = articleLanguage;
+          item.append(excerpt);
+        }
         list.append(item);
       }
     }
@@ -247,7 +316,7 @@
     return group;
   }
 
-  async function showWeek(issues, readIssue) {
+  async function showWeek(issues, readIssue, language) {
     const run = ++weekRun;
     const latest = issues[0].tarih;
     // Nüsha akşamdan çıkabilir. Haftayı ziyaretçinin saati yerine nüshanın tarihi belirler.
@@ -260,37 +329,36 @@
 
     const days = await Promise.all(earlier.map(async issue => {
       const article = await readIssue(issue).catch(() => null);
-      return weekDay(issue, article);
+      return weekDay(issue, article, language);
     }));
     if (run !== weekRun || location.hash) return;
     weekDays.replaceChildren(...days);
     week.hidden = false;
   }
 
-  function addFieldPanel(root, body, field, before, jump) {
+  function addFieldPanel(root, body, field, before, jump, language) {
     const date = body.closest("article[data-tarih]")?.dataset.tarih;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
 
-    const cards = field?.nextElementSibling?.querySelectorAll(".yv-item h4") || [];
-    const weatherHeading = Array.from(cards).find(node => node.textContent.trim() === "Hava ve deniz");
+    const copy = frontCopy[language];
+    const cards = field?.nextElementSibling?.querySelectorAll(":scope > .yv-item h4") || [];
+    const weatherHeading = Array.from(cards).find(node => node.textContent.trim() === copy.weatherTitle ||
+      (language === "en" && node.id.includes("-hava-")));
     const reports = weatherHeading?.parentElement.querySelectorAll(
       ":scope > p:not(.yv-etki, .yv-not), :scope > .yv-detay > p",
     ) || [];
-    const weather = firstSentence(textWithoutSources(reports[0]));
+    const weather = firstSentence(textWithoutSources(reports[0]), language);
     const wind = Array.from(reports).slice(1).map(textWithoutSources)
-      .find(text => /rüzg[âa]r|Marmara|dalga/i.test(text));
+      .find(text => copy.marineReport.test(text));
     const fish = seasonalFish.filter(item => item.months.includes(date.slice(5, 7)));
     if (!weather && !wind && !fish.length) return;
 
     const panel = make("nav", "paper-field-panel");
     panel.setAttribute("aria-labelledby", "paper-field-title");
     const header = make("header", "paper-field-heading");
-    const title = make("h3", "", "Saha ve takvim");
+    const title = make("h3", "", copy.field);
     title.id = "paper-field-title";
-    const label = new Intl.DateTimeFormat("tr-TR", {
-      day: "numeric", month: "long", weekday: "long", timeZone: "UTC",
-    }).format(new Date(date + "T12:00:00Z"));
-    const time = make("time", "", label);
+    const time = make("time", "", displayDate(date, language));
     time.dateTime = date;
     header.append(title, time);
     const grid = make("dl", "paper-field-grid");
@@ -302,21 +370,21 @@
       grid.append(item);
       return description;
     }
-    if (weather) entry("Hava tahmini", weather);
-    if (wind) entry("Rüzgâr ve deniz", wind);
+    if (weather) entry(copy.weather, weather);
+    if (wind) entry(copy.marine, wind);
     if (fish.length) {
       const choices = make("span");
       fish.forEach((item, index) => {
-        const source = make("a", "", item.name);
+        const source = make("a", "", item[language]);
         source.href = item.source;
-        source.setAttribute("aria-label", item.name + " · Et ve Süt Kurumu");
+        source.setAttribute("aria-label", item[language] + " · " + copy.fishSource);
         if (index) choices.append(", ");
         choices.append(source);
       });
-      const description = entry("Mevsim balıkları", choices);
-      description.append(make("span", "paper-field-note", "Günün avı ve tezgâhtaki ürün değişebilir."));
-      if (fish.some(item => item.name === "Lüfer")) {
-        const archive = make("a", "paper-field-note", "Arşivden: Boğaziçi lüferi");
+      const description = entry(copy.fish, choices);
+      description.append(make("span", "paper-field-note", copy.fishNote));
+      if (fish.some(item => item.tr === "Lüfer")) {
+        const archive = make("a", "paper-field-note", copy.fishArchive);
         archive.href = "#haftalik-2026-11-10~hf-i-13";
         description.append(archive);
       }
@@ -326,14 +394,14 @@
       const more = issueLink({ target: weatherHeading.id }, root, date, jump);
       if (more) {
         more.classList.add("paper-field-link");
-        more.textContent = "Hava ve deniz ayrıntıları ↓";
+        more.textContent = copy.fieldLink;
         panel.append(more);
       }
     }
     before.before(panel);
   }
 
-  function dailyStories(body, mobile) {
+  function dailyStories(body, mobile, language) {
     const field = body.querySelector("#gunun-sahasi")?.nextElementSibling;
     const items = [
       ...(field?.querySelectorAll(":scope > .yv-item") || []),
@@ -344,10 +412,10 @@
       if (!heading || !issueTarget.test(heading.id)) return [];
       const card = mobile.get(heading.id);
       const paragraph = item.querySelector(".yv-kisa") || item.querySelector("p:not(.yv-not)");
-      const summary = firstSentence(typeof card?.text === "string" && card.text.trim() ? card.text : textWithoutSources(paragraph));
+      const summary = firstSentence(typeof card?.text === "string" && card.text.trim() ? card.text : textWithoutSources(paragraph), language);
       if (!summary) return [];
       const title = typeof card?.title === "string" && card.title.trim() ? card.title.trim() : heading.textContent.trim();
-      return [{ title, summary, target: heading.id, visual: storyVisual(heading), event: heading.textContent.includes("organizasyon") }];
+      return [{ title, summary, target: heading.id, visual: storyVisual(heading), event: frontCopy[language].events.test(heading.textContent) }];
     });
   }
 
@@ -361,7 +429,7 @@
     return { image, credit, archive: figure.dataset.gorselTuru === "arsiv-belgesi" };
   }
 
-  function archiveHighlight(selection) {
+  function archiveHighlight(selection, language) {
     const card = selection?.cards[0];
     const title = card?.querySelector(".press-copy h2")?.textContent.trim();
     if (!title) return null;
@@ -370,8 +438,9 @@
     const figure = card.querySelector(".press-visual");
     const image = figure?.querySelector("img[src]")?.getAttribute("src");
     return {
-      section: "Gazete Arşivi",
+      section: frontCopy[language].archive,
       title,
+      titleLanguage: "tr",
       href: href.href,
       image: image ? new URL(image, archiveUrl).href : null,
       credit: [card.querySelector(".press-name"), figure?.querySelector("figcaption a")].filter(Boolean)
@@ -421,17 +490,19 @@
       link.classList.add("paper-promo-text");
     }
     const copy = make("span", "paper-promo-copy");
-    copy.append(make("span", "paper-kicker", item.section), make("strong", "", item.title));
+    const title = make("strong", "", item.title);
+    if (item.titleLanguage) title.lang = item.titleLanguage;
+    copy.append(make("span", "paper-kicker", item.section), title);
     if (item.credit) copy.append(make("small", "", item.credit));
     link.append(copy);
     promo.append(link);
     promo.hidden = false;
   }
 
-  function addDigest(briefs, root, date, lead, jump) {
+  function addDigest(briefs, root, date, lead, jump, language) {
     const digest = make("nav", "paper-digest");
     digest.setAttribute("aria-labelledby", "paper-digest-title");
-    const title = make("h3", "", "Kısa haber dizini");
+    const title = make("h3", "", frontCopy[language].digest);
     title.id = "paper-digest-title";
     const list = make("ul");
     briefs.forEach(item => {
@@ -480,14 +551,14 @@
     container.append(slot);
   }
 
-  async function showPrintDetails(root, body, lead, jump, selectionsReady) {
+  async function showPrintDetails(root, body, lead, jump, selectionsReady, language) {
     const edition = body.closest("article[data-tarih]");
     const date = edition?.dataset.tarih;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(date || "")) return;
     promo.replaceChildren();
-    if (date === december27.date) {
+    if (language === "tr" && date === december27.date) {
       december27.highlights.forEach(item => addPromo(item, root, date, jump));
-      const digest = addDigest(december27.briefs, root, date, lead, jump);
+      const digest = addDigest(december27.briefs, root, date, lead, jump, language);
       const photos = december27.marginPhotos;
       if (digest) {
         const column = make("div", "paper-digest-column");
@@ -501,23 +572,23 @@
     }
 
     const current = () => edition.isConnected && !location.hash && document.body.classList.contains("frontpage-on");
-    const mobile = await mobilStories(date);
+    const mobile = language === "en" ? new Map() : await mobilStories(date);
     if (!current()) return;
 
-    const stories = dailyStories(body, mobile);
+    const stories = dailyStories(body, mobile, language);
     const local = stories.find(item => item.event && item.visual) || stories.find(item => item.visual) || stories[0];
-    if (local) addPromo({ section: "İstanbul", ...local, ...local.visual }, root, date, jump);
+    if (local) addPromo({ section: language === "en" ? "Istanbul" : "İstanbul", ...local, ...local.visual }, root, date, jump);
 
     const nostalgia = body.querySelector("#nostaljik-baslik");
     if (nostalgia) addPromo({
-      section: "Nostalji",
+      section: frontCopy[language].nostalgia,
       title: mobile.get(nostalgia.id)?.title || nostalgia.textContent.trim(),
       target: nostalgia.id,
       ...storyVisual(nostalgia),
     }, root, date, jump);
 
-    addDigest(stories.filter(item => item !== local).slice(0, 5), root, date, lead, jump);
-    const clipping = archiveHighlight(await selectionsReady);
+    addDigest(stories.filter(item => item !== local).slice(0, 5), root, date, lead, jump, language);
+    const clipping = archiveHighlight(await selectionsReady, language);
     if (clipping && current()) addPromo(clipping, root, date, jump);
   }
 
@@ -532,16 +603,18 @@
     return true;
   }
 
-  function show(root, jump, issues, readIssue) {
-    const selectionsReady = showArchive();
-    showWeek(issues, readIssue);
+  function show(root, jump, issues, readIssue, english = false) {
+    const language = english ? "en" : "tr";
+    promo.setAttribute("aria-label", frontCopy[language].highlights);
+    const selectionsReady = showArchive(language);
+    showWeek(issues, readIssue, language);
     const body = root.querySelector(".yv-birlesik > .yv-body");
     const agenda = body?.querySelector(":scope > #gunun-gundemi");
     const cards = agenda?.querySelectorAll(":scope > .birlesik-kart");
     if (!cards?.length) return;
 
     const contents = body.querySelector(":scope > nav.yv-icindekiler");
-    if (contents) foldContents(contents);
+    if (contents) foldContents(contents, language);
 
     const faith = body.querySelector(":scope > .yv-inanc");
     const field = body.querySelector(":scope > #gunun-sahasi");
@@ -551,7 +624,7 @@
       else faith.after(agenda);
       agenda.setAttribute("data-paper-lead", "");
     }
-    addFieldPanel(root, body, field, agenda, jump);
+    addFieldPanel(root, body, field, agenda, jump, language);
     const [lead, ...support] = cards;
     lead.classList.add("paper-lead");
     if (support.length) {
@@ -560,7 +633,7 @@
       agenda.append(column);
     }
     document.body.classList.add("frontpage-on");
-    showPrintDetails(root, body, lead, jump, selectionsReady);
+    showPrintDetails(root, body, lead, jump, selectionsReady, language);
   }
 
   window.YevmiyeOnSayfa = { show, hide };

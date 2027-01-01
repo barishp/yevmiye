@@ -22,7 +22,7 @@ Aynı sürüm başarıyla yayımlandıysa veya dağıtılıyorsa ikinci bir iste
 
 [Günlük İngilizce nüsha usulü](yevmiye-birlesik.md#günlük-ingilizce-nüsha--1-ocak-2027) ile üretilen `docs/en/YYYY-MM-DD/index.html`, `docs/en/index.html` ve `docs/dil/YYYY-MM-DD/index.html` dosyalarını günlük yayın ve dağıtıma kat. Yeni bir Türkçe sayı kaydı açmadan ilgili tarihin eksik İngilizce nüshasını tamamlayabilirsin. Türkçe düzeltmelerin karşılığını İngilizce sayfaya ve Türkçe okuma sayfasına uygula.
 
-İki canlı adreste kırmızı dil bağlantısının menüde ilk sırada göründüğünü, İngilizce seçeneğinin aynı tarihli nüshaya ve varsa seçili haberin kimliğine gittiğini, Türkçeye dönüşü ve İngilizce arşivini kontrol et. Masaüstü ve telefonda metni ve kaynakları aç. Okuma sayfalarının kaynak SHA kaydını ana depodaki Türkçe HTML ile karşılaştır. Otomatik dil seçiminin tarihli Türkçe sayfayı çevirdiğini doğrula.
+İki canlı adreste ana menünün ilk sırasındaki kırmızı **English** ile açık sayının tarihini, adresini, gazete düzenini ve bağlantı hedeflerini koruyarak İngilizceye geçtiğini doğrula. **Türkçe** ile geri dön, telefonda ve masaüstünde takvim, manşet, içindekiler, kutular ve kaynakları aç. Okuma sayfalarının kaynak SHA kaydını ana depodaki Türkçe HTML ile karşılaştır. Alt bilgideki otomatik dil kutusunun yerini, İngilizce seçeneğinin bulunmadığını ve desteklenen tarayıcıda çevirinin aynı sayfada çalıştığını denetle.
 
 ## Mobil kartların dağıtımı
 

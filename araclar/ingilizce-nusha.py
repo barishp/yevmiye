@@ -107,11 +107,30 @@ def english_archive():
     write(DOCS / "en/index.html", layout("en", "English editions", "/en/", nav, contents))
 
 
+def check_review(path, day, source_hash, translation):
+    """Match the independent review to the exact issue files."""
+    review = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(review, dict):
+        raise ValueError("Bağımsız inceleme kaydı bir JSON nesnesi olmalı.")
+
+    if review.get("karar") != "onay":
+        raise ValueError("Bağımsız dil incelemesinde yayın onayı bulunamadı.")
+    if review.get("tarih") != day:
+        raise ValueError("Bağımsız dil incelemesinin tarihi sayı tarihiyle eşleşmiyor.")
+    if review.get("turkce_sha256") != source_hash:
+        raise ValueError("Türkçe metin değişmiş. Bu sürüm için bağımsız dil incelemesi gerekiyor.")
+    if review.get("ingilizce_sha256") != sha256(translation).hexdigest():
+        raise ValueError("İngilizce metin değişmiş. Bu sürüm için bağımsız dil incelemesi gerekiyor.")
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("day", type=date.fromisoformat)
     parser.add_argument("--english", type=Path, help="edited English HTML fragment")
+    parser.add_argument("--review", type=Path, help="approval JSON from the independent language review")
     args = parser.parse_args()
+    if bool(args.english) != bool(args.review):
+        parser.error("İngilizce nüsha için --english ve --review birlikte verilmeli.")
     day = args.day.isoformat()
     index = json.loads((DOCS / "yevmiye/liste.json").read_text(encoding="utf-8"))
     if index.get("taslak") is not False or not any(
@@ -124,9 +143,15 @@ def main():
     source_hash = sha256(original_bytes).hexdigest()
     english_path = DOCS / f"en/{day}/index.html"
     if args.english:
+        try:
+            translation = args.english.read_bytes()
+            check_review(args.review, day, source_hash, translation)
+        except (OSError, ValueError) as error:
+            parser.error(str(error))
         subprocess.run([sys.executable, str(VALIDATOR), str(original), str(args.english)], check=True)
-        translation = args.english.read_text(encoding="utf-8")
-        write(english_path, issue_page(args.day, "en", translation, source_hash, True))
+        if original.read_bytes() != original_bytes or args.english.read_bytes() != translation:
+            parser.error("Üretim sırasında metin değişti. İncelenen dosyalarla yeniden çalıştırın.")
+        write(english_path, issue_page(args.day, "en", translation.decode("utf-8"), source_hash, True))
     write(DOCS / f"dil/{day}/index.html", issue_page(
         args.day, "tr", original_bytes.decode("utf-8"), source_hash, english_path.exists()
     ))

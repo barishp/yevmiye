@@ -44,6 +44,7 @@
 
     function isOlderIssue() {
       return !!(issueSection && issueSection.classList.contains("yv-eski") &&
+        currentArticle()?.lang !== "en" &&
         /^#yevmiye-\d{4}-\d{2}-\d{2}/.test(window.location.hash));
     }
 
