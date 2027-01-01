@@ -1,0 +1,113 @@
+{
+  "date": "2027-01-02",
+  "title": "2 Ocak 2027, Cumartesi",
+  "format": "daily-summary",
+  "cards": [
+    {
+      "image": "paylasim/01-ilk-yaprak.png",
+      "title": "İlk Yaprak",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-02",
+      "text": "Takvim, gökyüzü ve İstanbul’da günün haberleri."
+    },
+    {
+      "image": "paylasim/02-rehberligin-gundemi.png",
+      "title": "Rehberliğin Gündemi",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-atro-pamukkale-aralik-denetimi",
+      "text": "Pamukkale denetimi, UNESCO’nun miras kampları çağrısı ve Antalya kongre turizmi toplantısı.",
+      "links": [
+        {
+          "title": "Pamukkale’de denetim, rehbersiz üç tur tespiti",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-atro-pamukkale-aralik-denetimi"
+        },
+        {
+          "title": "UNESCO 2027 miras kampları için proje çağrısını açtı",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-unesco-dunya-mirasi-gonulluleri-2027"
+        },
+        {
+          "title": "Antalya’da kongre turizmi için değerlendirme toplantısı",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-tursab-antalya-mice-13-ocak"
+        }
+      ],
+      "photo": {
+        "caption": "Pamukkale, Denizli, 4 Mart 2026. Arşiv fotoğrafı.",
+        "artist": "Biologg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg"
+      }
+    },
+    {
+      "image": "paylasim/03-manset-ve-saha.png",
+      "title": "Manşet ve Saha",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-atro-pamukkale-aralik-denetimi",
+      "text": "Pamukkale’deki denetim, İstanbul’un hava ve deniz tahmini, M12’nin ücretsiz döneminin son günü.",
+      "links": [
+        {
+          "title": "Pamukkale’de denetim, rehbersiz üç tur tespiti",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-atro-pamukkale-aralik-denetimi"
+        },
+        {
+          "title": "Fatih’te yağış, Marmara’da rüzgâr",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-fatih-hava-2-ocak"
+        },
+        {
+          "title": "M12’de ücretsiz dönemin son günü",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~haber-karti-m12-iki-ocak-ucretsiz-donem"
+        }
+      ],
+      "photo": {
+        "caption": "Pamukkale, Denizli, 4 Mart 2026. Arşiv fotoğrafı.",
+        "artist": "Biologg",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source": "https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg"
+      }
+    },
+    {
+      "image": "paylasim/04-nostalji.png",
+      "title": "Nostalji",
+      "href": "https://yevmiye.org/#yevmiye-2027-01-02~nostaljik-baslik",
+      "text": "1 Ocak 1935’te Haber, Boğaz’da uskumrunun bollaştığını yazdı. Ertesi gün gazete, balıkhanede kapalı satış salonu ve soğuk hava deposu önerisini gündeme taşıdı.",
+      "links": [
+        {
+          "title": "Boğaz’da uskumru bollaşınca balıkhane neye yetmedi?",
+          "href": "https://yevmiye.org/#yevmiye-2027-01-02~nostaljik-baslik"
+        },
+        {
+          "title": "Balıkhane için havuz ve soğuk oda",
+          "href": "https://yevmiye.org/gazete-arsivi/2027-01-02/#kupur-haber-1935-01-02-s3-balikhane"
+        }
+      ],
+      "photo": {
+        "caption": "Uskumru haberi, Haber — Akşam Postası, 1 Ocak 1935, s. 3. Özgün kupür.",
+        "artist": "İÜ Kütüphanesi",
+        "license": "Ticari olmayan kullanım",
+        "license_url": "https://nek.istanbul.edu.tr/ekos/GAZETE/",
+        "source": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1935/haber_1935_ikincikanun_/haber_1935_ikincikanun_1_.pdf#page=3"
+      }
+    },
+    {
+      "image": "paylasim/05-eski-gazete-arsivi.png",
+      "title": "Eski Gazete Arşivi",
+      "href": "https://yevmiye.org/gazete-arsivi/2027-01-02/",
+      "text": "İki özgün kupür. 1935’te Boğaz uskumrusunun bolluğu ve yeni balıkhane için hazırlanan öneri.",
+      "links": [
+        {
+          "title": "Uskumru bollaştı",
+          "href": "https://yevmiye.org/gazete-arsivi/2027-01-02/#kupur-haber-1935-01-01-s3-uskumru"
+        },
+        {
+          "title": "Yeni Balıkhane yapılacak",
+          "href": "https://yevmiye.org/gazete-arsivi/2027-01-02/#kupur-haber-1935-01-02-s3-balikhane"
+        }
+      ],
+      "photo": {
+        "caption": "Haber — Akşam Postası, 1 Ocak 1935, s. 3. Özgün kupür.",
+        "artist": "İÜ Kütüphanesi",
+        "license": "Ticari olmayan kullanım",
+        "license_url": "https://nek.istanbul.edu.tr/ekos/GAZETE/",
+        "source": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1935/haber_1935_ikincikanun_/haber_1935_ikincikanun_1_.pdf#page=3"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1313 @@
+{
+  "tarih": "2027-01-01",
+  "kaynaklar": [
+    {
+      "url": "https://namazvakitleri.diyanet.gov.tr/tr-TR/9541/istanbul-icin-namaz-vakti",
+      "baslik": "Diyanet · İstanbul namaz vakitleri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "takvim",
+        "İstanbul",
+        "İslam"
+      ],
+      "not": "2 Ocak 2027 satırı 24 Recep 1448. İmsak 06.50, öğle 13.13, ikindi 15.33, yatsı 19.20."
+    },
+    {
+      "url": "https://www.hebcal.com/converter?gd=2&gm=1&gy=2027&g2h=1",
+      "baslik": "Hebcal · 2 Ocak 2027 İbrânî tarih dönüşümü",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "takvim",
+        "İbrânî takvim"
+      ],
+      "not": "2 Ocak 2027 gün batımından önce 23 Tevet 5787."
+    },
+    {
+      "url": "https://dergipark.org.tr/tr/download/article-file/490546#page=15",
+      "baslik": "Belgin Tezcan Aksu · Sekizinci Yüzyıldan Günümüze Takvimlerimiz",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "takvim",
+        "Rûmî takvim",
+        "tarih"
+      ],
+      "not": "Eski usul Jülyen/Rûmî karşılık ile 1917 hizalaması ayrıldı. 2 Ocak 2027 eski usulde 20 Kânunuevvel 1442."
+    },
+    {
+      "url": "https://ssd.jpl.nasa.gov/planets/eph_export.html",
+      "baslik": "NASA JPL · Gezegen efemerisleri ve DE421",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "efemeris"
+      ],
+      "not": "Sultanahmet DE421 hesabı ve PyEphem çapraz kontrolü. Güneş 08.29–17.47. Ay 03.41–13.34, 09.00’da yaklaşık yüzde 26,2 aydınlık."
+    },
+    {
+      "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2027-01-02&coords=41.0086,28.9802&tz=3",
+      "baslik": "US Naval Observatory · 2 Ocak, Sultanahmet için Güneş ve Ay",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "İstanbul"
+      ],
+      "not": "Güneş 08.29–17.47, Ay 03.41–13.34. Sivil alacakaranlık 07.58–18.18 sınırları."
+    },
+    {
+      "url": "https://www.timeanddate.com/sun/turkey/istanbul?month=1&year=2027",
+      "baslik": "Timeanddate · İstanbul Ocak 2027 Güneş tablosu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "İstanbul"
+      ],
+      "not": "2 Ocak 08.29 ve 17.47, gündüz 9 saat 17 dakika 54 saniye, astronomik alacakaranlık sonu 19.25, güneş öğlesi 13.07."
+    },
+    {
+      "url": "https://www.timeanddate.com/moon/turkey/istanbul?month=1&year=2027",
+      "baslik": "Timeanddate · İstanbul Ocak 2027 Ay tablosu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "Ay"
+      ],
+      "not": "2 Ocak tablosunda doğuş 03.41, batış 13.34 ve aydınlık yüzde 26,4."
+    },
+    {
+      "url": "https://www.imo.net/files/meteor-shower/cal2027.pdf#page=4",
+      "baslik": "Uluslararası Meteor Örgütü · 2027 Quadrantid takvimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "meteor"
+      ],
+      "not": "28 Aralık–12 Ocak etkinliği. 4 Ocak 03.25 UTC zirve tahmini. Zirve saatinde yaklaşık 2,5 saat belirsizlik."
+    },
+    {
+      "url": "https://science.nasa.gov/solar-system/meteors-meteorites/quadrantids/",
+      "baslik": "NASA · Quadrantid meteor yağmuru",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "meteor"
+      ],
+      "not": "Quadrantidlerin genel izleme koşulları ve kısa zirvesi. Tarihli 2027 zirvesi IMO’dan."
+    },
+    {
+      "url": "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/",
+      "baslik": "NASA · What’s Up, January 2027",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "Ay",
+        "Venüs",
+        "meteor"
+      ],
+      "not": "31 Aralık tarihli Ocak rehberi, 3 Ocak sabahı hilal yakınındaki Venüs ve 3–4 Ocak Quadrantid etkinliğini duyuruyor. Sultanahmet için 3 Ocak 07.00’de azimutlar yaklaşık 145 ve 136 derece, aralık yaklaşık 10 derece."
+    },
+    {
+      "url": "https://aa.usno.navy.mil/api/seasons?year=2027&tz=3",
+      "baslik": "US Naval Observatory · 2027 mevsimler, günberi ve günöte tablosu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "mevsimler",
+        "günberi"
+      ],
+      "not": "UTC+3 tablosunda günberi 3 Ocak 05.33, günöte 5 Temmuz 08.06. Bunlar yörüngedeki konum zamanları."
+    },
+    {
+      "url": "https://aa.usno.navy.mil/data/Earth_Seasons",
+      "baslik": "US Naval Observatory · Earth’s Seasons",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "mevsimler"
+      ],
+      "not": "Yörünge uzaklığı uç değerleri ile gündönümü ve ekinoks olaylarının nasıl listelendiği kontrol edildi."
+    },
+    {
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "baslik": "NASA Space Place · What Causes the Seasons?",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "astronomi",
+        "mevsimler"
+      ],
+      "not": "Dünya ekseninin eğikliği, Güneş yüksekliği ve iki yarımkürenin farklı mevsimleri anlatılıyor."
+    },
+    {
+      "url": "https://ec-patr.org/oikoymeniko-patriarxeio/ekklisiastiko-imerologio/",
+      "baslik": "Fener Rum Ortodoks Patrikhanesi · Kilise takvimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rum Ortodoks",
+        "inanç"
+      ],
+      "not": "Patrikhane takvimi incelendi. 2 Ocak yerel ayin saatine dair tarihli duyuru saptanmadı."
+    },
+    {
+      "url": "https://ec-patr.org/category/anakoinoseis-k/",
+      "baslik": "Fener Rum Ortodoks Patrikhanesi · Duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rum Ortodoks",
+        "İstanbul"
+      ],
+      "not": "2027 duyuru dizini 2 Ocak yer ve saat bilgisi açısından tarandı."
+    },
+    {
+      "url": "https://ec-patr.org/tr/ibadet-mekanlari/patriklik-kilisesi/dua-ve-ayin-programi/",
+      "baslik": "Fener Patrikhanesi Aya Yorgi · Dua ve ayin programı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rum Ortodoks",
+        "İstanbul"
+      ],
+      "not": "Olağan program, tarihli özel ziyaret koşulu olarak kullanılmadı."
+    },
+    {
+      "url": "https://digitalchantstand.goarch.org/goa/dcs/h/s/2027/01/02/ma/en/index.html",
+      "baslik": "GOARCH · 2 Ocak 2027 sabah litürjisi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Rum Ortodoks",
+        "inanç"
+      ],
+      "not": "Teofani hazırlık dönemi ve Roma Piskoposu Aziz Silvestros anması."
+    },
+    {
+      "url": "https://bg-patriarshia.bg/calendar/2027-1",
+      "baslik": "Bulgar Ortodoks Patrikhanesi · Ocak 2027 takvimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Bulgar Ortodoks",
+        "inanç"
+      ],
+      "not": "2 Ocak satırında Teofani hazırlığı, Roma Piskoposu Silvestır ve Sarovlu Serafim anmaları."
+    },
+    {
+      "url": "https://www.suryanikadim.org/duyurular.php",
+      "baslik": "İstanbul ve Ankara Süryani Kadim Metropolitliği · 28 Aralık duyurusu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Süryani Ortodoks",
+        "İstanbul",
+        "inanç"
+      ],
+      "not": "2 Ocak’a özgü ayrı program yok. 3 Ocak Pazar Yeşilköy ayini, 6 Ocak Vaftiz Bayramı olarak duyurulmuş."
+    },
+    {
+      "url": "https://www.katolik-kilisesi.org/wp-content/uploads/2026/12/Noel-2026-2027.pdf#page=2",
+      "baslik": "İstanbul Papalık Vekilliği · Noel 2026–2027 programı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Latin Katolik",
+        "İstanbul",
+        "inanç"
+      ],
+      "not": "İkinci sayfa 1, 3, 5, 6 Ocak sütunlarını ayrı gösteriyor. 2 Ocak özel saat ilanı bu programda yok."
+    },
+    {
+      "url": "https://bible.usccb.org/bible/readings/010227.cfm",
+      "baslik": "USCCB · 2 Ocak 2027, Büyük Basileios ve Nazianzoslu Gregorios",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Latin Katolik",
+        "inanç"
+      ],
+      "not": "2 Ocak, Kayserili Basileios ve Nazianzoslu Gregorios anma günü olarak kayıtlı."
+    },
+    {
+      "url": "https://armenianprelacy.org/liturgical-calendar-of-the-armenian-apostolic-church/#2027-01-02",
+      "baslik": "Ermeni Apostolik Doğu Başrahipliği · 2 Ocak 2027 litürji takvimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Ermeni Apostolik",
+        "inanç"
+      ],
+      "not": "2 Ocak kaydı canlı tarayıcıda açıldı. Doğuş orucu kaydı var. İstanbul için yerel ayin saati vermiyor."
+    },
+    {
+      "url": "https://armeniancatholic.org/",
+      "baslik": "Ermeni Katolik Patrikhanesi · Kilise ve piskoposluklar",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Ermeni Katolik",
+        "İstanbul"
+      ],
+      "not": "İstanbul’un ayrı cemaat kaydı incelendi. 2 Ocak’a özgü yerel ayin programı doğrulanamadı."
+    },
+    {
+      "url": "https://www.agos.com.tr/tr/galeri/ermeni-toplumunda-yeni-yil-ve-noel-korolar-gelenekler-ve-ritueller-42939",
+      "baslik": "Agos · Ermeni toplumunda yeni yıl ve Noel",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Ermeni Apostolik",
+        "inanç"
+      ],
+      "not": "26 Aralık tarihli program açıklaması Ermeni Apostolik Noel’inin 6 Ocak’ta kutlandığını açıklıyor."
+    },
+    {
+      "url": "https://www.turkyahudileri.com/content-page.php?lang=tr&page=dini-bayramlar-ve-kutsal-gunler&category=",
+      "baslik": "Türk Yahudi Toplumu · Dinî bayramlar ve kutsal günler",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Yahudilik",
+        "İstanbul"
+      ],
+      "not": "Cemaatin kutsal günler dizini incelendi. 23 Tevet’e özgü yerel ziyaret duyurusu çıkarılmadı."
+    },
+    {
+      "url": "https://www.cemvakfi.org/",
+      "baslik": "Cem Vakfı · Kurum ve duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Alevi-Bektaşi",
+        "inanç"
+      ],
+      "not": "Kamuya açık duyurular incelendi. 2 Ocak İstanbul yer ve saat kaydı doğrulanamadı."
+    },
+    {
+      "url": "https://jesiden.org/",
+      "baslik": "Ezidi İşleri Kuruluşu · Kamuya açık duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Ezidilik",
+        "inanç"
+      ],
+      "not": "Duyuru dizini tarihli yerel inanç programı açısından tarandı."
+    },
+    {
+      "url": "https://protestankiliseler.org/duyurular-ve-haberler/",
+      "baslik": "Protestan Kiliseler Derneği · Duyurular ve haberler",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Protestan",
+        "inanç"
+      ],
+      "not": "Duyuru dizini 2 Ocak İstanbul saat ve yer bilgisi açısından tarandı."
+    },
+    {
+      "url": "https://www.sentantuan.com/ayin/ayin-saatleri/",
+      "baslik": "Sent Antuan Bazilikası · Olağan ayin saatleri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Latin Katolik",
+        "İstanbul"
+      ],
+      "not": "Kurum olağan programı incelendi. 2 Ocak özel ayin saati olarak aktarılmadı."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St._George,_Istanbul_(August_2010).jpg",
+      "baslik": "Fener Aya Yorgi Patrikhane Kilisesi, İstanbul, Ağustos 2010. Arşiv fotoğrafı.",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "görsel künye",
+        "İstanbul"
+      ],
+      "not": "Klearchos Kapoutsis. CC BY 2.0. Özgün kaynak ve hak kaydı denetlendi."
+    },
+    {
+      "url": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1935/haber_1935_ikincikanun_/haber_1935_ikincikanun_1_.pdf#page=3",
+      "baslik": "Haber — Akşam Postası, “Uskumru bollaştı”, 1 Ocak 1935, s. 3",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "nostalji",
+        "gazete-arşivi",
+        "uskumru",
+        "boğaziçi",
+        "gıda-ticareti"
+      ],
+      "not": "Özgün 1 İkincikânun tarihli şehir haberleri sayfasında Boğaz avı ve kilo başına 10 kuruşa kadar düşen fiyat bildiriliyor. Piyasa haberi ayrıca Yunanistan ve Bulgaristan’a genel balık ihracatı ve tuzlama notunu veriyor."
+    },
+    {
+      "url": "https://nek.istanbul.edu.tr/ekos/GAZETE/haber(aksam%20postasi)/haber(aksam%20postasi)_1935/haber_1935_ikincikanun_/haber_1935_ikincikanun_2_.pdf#page=3",
+      "baslik": "Haber — Akşam Postası, “Yeni Balıkhane yapılacak”, 2 Ocak 1935, s. 3",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "nostalji",
+        "gazete-arşivi",
+        "balıkhane",
+        "gıda-ticareti",
+        "soğuk-hava"
+      ],
+      "not": "Özgün 2 İkincikânun tarihli şehir haberleri sayfasında üç yıl önce beton masalar yaptırıldığı ve satış koşullarının eleştirildiği yazıyor. Keresteciler Yangın Yeri’nde sebze halinin yanındaki arsa, kapalı salon, suyu denizle temastaki havuz ve soğuk hava odası teklif olarak anlatılıyor."
+    },
+    {
+      "url": "https://nek.istanbul.edu.tr/ekos/GAZETE/",
+      "baslik": "İstanbul Üniversitesi Kütüphanesi · Gazete Arşivi kullanım koşulları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "gazete-arşivi",
+        "görsel-hakları"
+      ],
+      "not": "Telif Hakları Bilgilendirme Yazısı sayısallaştırılmış kaynakların ticari kullanımını yasaklıyor ve açık erişim koşullarını belirtiyor. Kupürler gösterilen asıl sayfalardan renk dönüştürülmeden kesildi."
+    },
+    {
+      "url": "https://www.atro.org.tr/denetimler/denetimlerimiz-24-12-2026/",
+      "baslik": "ATRO · Pamukkale’de 24 Aralık 2026 denetimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "rehberlik",
+        "saha-denetimi",
+        "denizli",
+        "pamukkale"
+      ],
+      "not": "ATRO, 24 Aralık Pamukkale denetimine İl Kültür ve Turizm Müdürlüğü, ATRO, TUREB ve TÜRSAB Pamukkale BTK’nın katıldığını bildiriyor. Üç rehbersiz tur faaliyeti, üç belgesiz acentacılık faaliyeti ve üç zorunlu sigorta eksikliği tespiti sayılıyor."
+    },
+    {
+      "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6326.pdf",
+      "baslik": "Mevzuat Bilgi Sistemi · 6326 sayılı Turist Rehberliği Meslek Kanunu, 6 ve 7. maddeler",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "rehberlik",
+        "mevzuat",
+        "denetim"
+      ],
+      "not": "Konsolide kanunun 6/4 fıkrası yazılı rehberlik sözleşmesini, 7/9 fıkrası denetim usulü ve TÜRSAB temsilcisinin katılımını düzenliyor."
+    },
+    {
+      "url": "https://whc.unesco.org/en/news/2946",
+      "baslik": "UNESCO Dünya Mirası Merkezi · Dünya Mirası Gönüllüleri 2027 proje çağrısı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "unesco",
+        "gönüllülük",
+        "kültürel-miras",
+        "saha-eğitimi"
+      ],
+      "not": "18 Aralık 2026 tarihli kurumsal proje çağrısı. Son başvuru 24 Ocak 2027, 23.59 Paris saati. Sayfada Şanlıurfa’nın Göbeklitepe ve Taş Tepeler miras eğitimi ve uluslararası gönüllülük çalışması örnek görselin künyesinde yer alıyor."
+    },
+    {
+      "url": "https://whc.unesco.org/document/228681",
+      "baslik": "UNESCO Dünya Mirası Merkezi · Dünya Mirası Gönüllüleri 2027 çağrı belgesi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "unesco",
+        "gönüllülük",
+        "başvuru-koşulları",
+        "saha-eğitimi"
+      ],
+      "not": "Çağrı belgesinin 3. sayfası, yasal kayıtlı kurum ve kâr amacı gütmeyen proje şartlarını, Dünya Mirası Listesi veya Geçici Liste alanıyla bağlantıyı, en az 10 günlük kampı, yerel yönetimle istişareyi ve uygulamalı eğitimi açıklıyor. 6–7. sayfalarda takvim ve son başvuru var."
+    },
+    {
+      "url": "https://www.tursab.org.tr/duyurular/tursab-antalya-mice-turizmi-ihtisas-baskanligi-degerlendirme-toplantisi-hakkinda-duyuru",
+      "baslik": "TÜRSAB · Antalya MICE turizmi değerlendirme toplantısı duyurusu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "türsab",
+        "antalya",
+        "kongre-turizmi"
+      ],
+      "not": "30 Aralık duyurusu, Antalya’da 13 Ocak 2027 saat 11.00’de Divan Talya Otel’de fiziki değerlendirme toplantısı ve TÜRSAB üyeleri için kayıt bağlantısı veriyor."
+    },
+    {
+      "url": "https://online.tursab.org.tr/lcv/miceantalya",
+      "baslik": "TÜRSAB · Antalya MICE değerlendirme toplantısı katılım formu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "türsab",
+        "antalya",
+        "kongre-turizmi",
+        "kayıt"
+      ],
+      "not": "Üyelere açık form, duyurudaki 13 Ocak Çarşamba 11.00 ve Divan Talya Otel bilgilerini yineliyor."
+    },
+    {
+      "url": "https://www.tursab.org.tr/haberler/mice-turizmi-ihtisas-baskanliginin-aylik-toplantisi-gerceklestirildi-2",
+      "baslik": "TÜRSAB · MICE Turizmi İhtisas Başkanlığının 28 Aralık toplantısı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "türsab",
+        "kongre-turizmi",
+        "belgelendirme"
+      ],
+      "not": "29 Aralık tarihinde yayımlanan haber, 28 Aralık İstanbul toplantısında MICE İhtisas Yetki Belgesi başvuru/belgelendirme süreçleri ile 2027 bölge toplantılarının görüşüldüğünü kaydediyor."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Pamukkale,_Denizli_2026_68.jpg",
+      "baslik": "Wikimedia Commons · Pamukkale, Denizli, 4 Mart 2026",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "görsel",
+        "açık-lisans"
+      ],
+      "not": "Fotoğrafın içeriği, tarihi, üreticisi ve değişikliğe izin veren CC BY-SA 4.0 lisansı özgün dosya sayfasından doğrulandı. Yayıma siyah-beyaz ve orijinal oranında hazırlandı."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:G%C3%B6bekli_Tepe,_Urfa.jpg",
+      "baslik": "Wikimedia Commons · Göbeklitepe, Şanlıurfa, 6 Eylül 2011",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "görsel",
+        "açık-lisans"
+      ],
+      "not": "Fotoğrafın içeriği, tarihi, üreticisi ve değişikliğe izin veren CC BY-SA 3.0 lisansı özgün dosya sayfasından doğrulandı. Yayıma siyah-beyaz ve orijinal oranında hazırlandı."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Antalya_kalei%C3%A7i_2.jpg",
+      "baslik": "Wikimedia Commons · Antalya Kaleiçi Yat Limanı, 30 Mayıs 2018",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "görsel",
+        "açık-lisans"
+      ],
+      "not": "Fotoğrafın içeriği, tarihi, üreticisi ve değişikliğe izin veren CC BY-SA 4.0 lisansı özgün dosya sayfasından doğrulandı. Yayıma siyah-beyaz ve orijinal oranında hazırlandı."
+    },
+    {
+      "url": "https://servis.mgm.gov.tr/web/tahminler/gunluk?istno=93407",
+      "baslik": "MGM · Fatih günlük tahmini",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Fatih",
+        "hava"
+      ],
+      "not": "2 Ocak için Fatih 93407 günlük istasyon satırı 12–17 °C, HY. 1 Ocak günlük verisi ayrı satır."
+    },
+    {
+      "url": "https://servis.mgm.gov.tr/web/tahminler/saatlik?istno=17060",
+      "baslik": "MGM · İstanbul merkez saatlik tahmini",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "hava",
+        "saatlik tahmin"
+      ],
+      "not": "1 Ocak 12.00 UTC başlangıçlı 17060 istasyonu. UTC dönüşümüyle 2 Ocak TSİ 06.00 10 °C (R), 09.00 11 ve 12.00 13 °C (CB), 15.00 15 °C (HY)."
+    },
+    {
+      "url": "https://istanbul.mgm.gov.tr/tahmin-gunluk.aspx",
+      "baslik": "MGM 1. Bölge Müdürlüğü · 1 Ocak tarihli 2 sayılı bülten",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Marmara",
+        "MGM"
+      ],
+      "not": "Görülen bölgesel bülten 1 Ocak 06.00–2 Ocak 06.00 TSİ dönemi. Gece bölge genelinde pus ve yer yer sis, batıda 40–60 km/sa güneyli rüzgâr. Bültenin bitişi 2 Ocak gündüz tahmininden ayrı."
+    },
+    {
+      "url": "https://www.mgm.gov.tr/FTPDATA/bolgesel/istanbul/sonSOA.xml",
+      "baslik": "MGM Bölgesel Günlük Tahmin · XML",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Marmara",
+        "MGM"
+      ],
+      "not": "HTML bülteninin yayın tarihi, numarası ve geçerlilik zamanı kamuya açık XML ile karşılaştırıldı."
+    },
+    {
+      "url": "https://www.mgm.gov.tr/tahmin/il-ve-ilceler.aspx?il=Istanbul&ilce=Fatih",
+      "baslik": "MGM · İstanbul-Fatih için ilçe tahmini sayfası",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Fatih",
+        "MGM"
+      ],
+      "not": "İlçe tahmini sayfasının açıklaması incelendi. Tarihli rakamlar kurumun günlük ve saatlik servisinden alındı."
+    },
+    {
+      "url": "https://pirireis.mgm.gov.tr/tahmin-raporlari/yirmidortsaatlik-tahmin",
+      "baslik": "MGM Piri Reis · 24 saatlik deniz tahmini",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Marmara",
+        "deniz",
+        "rüzgâr"
+      ],
+      "not": "HTML içindeki resmî verinin UTC saatleri çevrildi. Marmara 2 Ocak 00.00–09.00 TSİ güney ve güneybatı 4–6, dalga 1–1,5 m, görüş iyi. 24 saatlik erişilen tahmin 2 Ocak 09.00’da sona eriyor."
+    },
+    {
+      "url": "https://pirireis.mgm.gov.tr/tahmin-raporlari/ucgunluk-tahmin",
+      "baslik": "MGM Piri Reis · 2 Ocak Marmara deniz tahmini",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "Marmara",
+        "deniz",
+        "rüzgâr"
+      ],
+      "not": "HTML içindeki 2 Ocak satırında güney ve güneybatı 4–6 yer yer 7, dalga 1–2 m yer yer 2,5 m, batısı sağanak yağışlı, görüş yağışta orta. Genel bölüm Marmara için fırtınamsı rüzgâr öngörüyor."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/duyurular",
+      "baslik": "Şehir Hatları · Sefer duyuruları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "vapur",
+        "ulaşım"
+      ],
+      "not": "Son tarihli özel iptal duyurusu 1 Ocak. 2 Ocak’a özgü ayrı hat düzenlemesi erişilen dizinde görülmedi."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/duyurular/sehir-hatlari-kis-tarifesine-geciyor-3788",
+      "baslik": "Şehir Hatları · Kış tarifesi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "vapur",
+        "kış tarifesi"
+      ],
+      "not": "7 Eylül 2026–27 Haziran 2027 kış tarifesinin yürürlük aralığı doğrulandı."
+    },
+    {
+      "url": "https://sehirhatlari.istanbul/tr/seferler/ic-hatlar",
+      "baslik": "Şehir Hatları · İç hat seferleri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "vapur",
+        "ulaşım"
+      ],
+      "not": "İskele ve hat bazında tarife dizini erişilebilir, kalkış günü iptal bilgisini tek başına vermez."
+    },
+    {
+      "url": "https://www.denturavrasya.com/tr-TR/duyurular",
+      "baslik": "Dentur Avrasya · Duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "vapur",
+        "ulaşım"
+      ],
+      "not": "Kamuya açık tarihli duyurular okundu. 2 Ocak için yeni iptal görülmedi, Aralık tarihli iptaller ertesi güne aktarılmadı."
+    },
+    {
+      "url": "https://www.cruisetimetables.com/istanbul-turkey-cruise-ship-schedule-2027.html",
+      "baslik": "CruiseTimetables · İstanbul 2027 uğrak takvimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "Aroya"
+      ],
+      "not": "2 Ocak, Aroya 06.00 varış ve 17.00 kalkış olarak listeleniyor. Ticari üçüncü taraf takvimi, terminal teyidi değil."
+    },
+    {
+      "url": "https://www.cruisetimetables.com/cruisesonaroya-02jan2027.html",
+      "baslik": "CruiseTimetables · Aroya 2 Ocak güzergâhı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "Aroya"
+      ],
+      "not": "Aynı üçüncü tarafın açık güzergâh sayfasında 2 Ocak 17.00 İstanbul kalkışı. 9 Ocak 06.00 İstanbul dönüşü ayrı. Bağımsız liman teyidi değil."
+    },
+    {
+      "url": "https://www.cruisemapper.com/ports/istanbul-port-71?month=2027-01",
+      "baslik": "CruiseMapper · İstanbul Ocak 2027 uğrak takvimi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer"
+      ],
+      "not": "Açık Ocak tablosunda ilk görünür gemi 6 Ocak MSC Orchestra. 2 Ocak Aroya kaydı görülmedi."
+    },
+    {
+      "url": "https://galataport.com/tr/liman/liman-operasyonlari",
+      "baslik": "Galataport · Liman operasyonları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "liman"
+      ],
+      "not": "Yolcu ve grup kabul koşulları incelendi. Sayfada 2 Ocak Aroya’nın tarihli yanaşma ve kalkış saati gösterilmedi."
+    },
+    {
+      "url": "https://www.metro.istanbul/duyuru/detay/m12-60-yil-parki-kazim-karabekir-metro-hatti-hizmete-acildi",
+      "baslik": "Metro İstanbul · M12 açılış ve ücretsiz dönem ilanı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "M12",
+        "ulaşım"
+      ],
+      "not": "19 Aralık tarihli işletmeci ilanında 19 Aralık–2 Ocak aralığında M12 ücretsiz."
+    },
+    {
+      "url": "https://www.metro.istanbul/Hatlarimiz/HatDetay?hat=M12",
+      "baslik": "Metro İstanbul · M12 hat bilgisi",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "M12",
+        "ulaşım"
+      ],
+      "not": "9 açık istasyon, 2027’de açılması planlanan iki istasyon ayrı. Tütüncü Mehmet Efendi’de Marmaray, Yenisahra’da M4, Çarşı’da M5 aktarması."
+    },
+    {
+      "url": "https://www.metro.istanbul/",
+      "baslik": "Metro İstanbul · Anlık hizmet durumu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "raylı sistem",
+        "ulaşım"
+      ],
+      "not": "1 Ocak 16.44 TSİ durum kutusunda tüm hizmetlerin sorunsuz devam ettiği yazıyor. Bu genel kutu 2 Ocak’a özgü istasyon teyidi olarak kullanılmadı."
+    },
+    {
+      "url": "https://www.metro.istanbul/Home/Duyurular",
+      "baslik": "Metro İstanbul · Duyuru dizini",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "raylı sistem",
+        "ulaşım"
+      ],
+      "not": "1 Ocak kapanışları en güncel yerel tedbir ilanı. 2 Ocak tarihli yeni ayrı planlı kapatma elde edilmedi."
+    },
+    {
+      "url": "https://www.metro.istanbul/duyuru/detay/valilik-karari-ile-isletmeye-kapatilacak-istasyonlar-311226",
+      "baslik": "Metro İstanbul · 1 Ocak Haliç, T1 ve T5 tedbir duyurusu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Haliç",
+        "ulaşım"
+      ],
+      "not": "1 Ocak T1 ve T5 kısıtları etkinlik bitimine, M2 Haliç istasyonu duruşu ise ikinci bir duyuruya bağlandı."
+    },
+    {
+      "url": "https://www.metro.istanbul/duyuru/detay/t3-kadikoy-moda-tramvay-hattinda-sefer-duzenlemesi-250926",
+      "baslik": "Metro İstanbul · T3 Kadıköy–Moda geçici düzeni",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Kadıköy",
+        "ulaşım"
+      ],
+      "not": "13 Ekim ilanı 19 Ekimde yenileme, elektrikli İETT ve üç durak istisnası içeriyor. 2 Ocak için güncel bitiş teyidi bulunmadığı için günün kesin düzeni olarak aktarılmadı."
+    },
+    {
+      "url": "https://www.istanbulmodern.org/ziyaret/muze",
+      "baslik": "İstanbul Modern · Ziyaret bilgileri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Karaköy",
+        "müze"
+      ],
+      "not": "Cumartesi 10.00–18.00, giriş kapanıştan 30 dakika önce biter. Grup tarifesi 10 kişi ve üzeri, yerli ve uluslararası bilet tabloları ayrı."
+    },
+    {
+      "url": "https://www.peramuzesi.org.tr/ziyaret",
+      "baslik": "Pera Müzesi · Ziyaret bilgileri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "Beyoğlu",
+        "müze"
+      ],
+      "not": "Cumartesi 10.00–19.00 olağan saat. Grup 10 ve üzeri biletin tek seferde alınması koşuluyla ayrı tarife. Yılbaşı kapanışı 1 Ocak."
+    },
+    {
+      "url": "https://akmistanbul.gov.tr/tr/etkinlik/yeni-yil-konseri",
+      "baslik": "AKM · 2 Ocak Yeni Yıl Konseri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "AKM",
+        "etkinlik"
+      ],
+      "not": "Tarihli etkinlik takvimi 2 Ocak 20.00, Türk Telekom Opera Salonu, 90 dakika. Kurallar biletlilerin en az bir saat önce kapıda bulunmasını ve başladıktan sonra giriş olmamasını belirtiyor."
+    },
+    {
+      "url": "https://biletinial.com/tr-tr/opera-bale/yeni-yil-konseri-istanbul-dob",
+      "baslik": "Biletinial · AKM Yeni Yıl Konseri 2 Ocak seansı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "AKM",
+        "bilet"
+      ],
+      "not": "AKM’nin yönlendirdiği ekrandaki 2 Ocak 20.00 satırı 1 Ocak 16.49 TSİ erişiminde “TÜKENDİ” durumunda. Aynı satırda 92 koltuğun 24 saat önce açılacağı notu bulunuyor. Yeniden satış gerçekleşmesi teyit edilmedi."
+    },
+    {
+      "url": "https://anamed.ku.edu.tr/anamed-etkinlikler/yavuz-sezer-anma-konusmalari-on-dokuzuncu-yuzyilda-saray-kutuphanesinde-antik-cag-yazmalarinin-pesinde/",
+      "baslik": "ANAMED · 7 Ocak Yavuz Sezer Anma Konuşmaları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "akademik etkinlik",
+        "tarih"
+      ],
+      "not": "Kurumun tarihli duyurusu çeviri geçidi üzerinden okundu. Edhem Eldem, 7 Ocak 18.30–20.00 ANAMED Oditoryumu, yüz yüze, ücretsiz, kayıtsız, İngilizce ve Türkçeye simultane çeviri. İlk ilan tarihi görünür metinde belirtilmiyor. 31 Aralık YEVMİYE’sinde yayımlanan ileri program, yeni bir etkinlik diye yinelenmedi."
+    },
+    {
+      "url": "https://anamed.ku.edu.tr/etkinlikler/",
+      "baslik": "ANAMED · Etkinlikler",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "akademik tarama"
+      ],
+      "not": "Kurum etkinlik dizini çeviri geçidiyle okundu. 2027 Kütüphane Konuşmaları genel seri kutusu tek başına tarihli program sayılmadı."
+    },
+    {
+      "url": "https://www.iro.org.tr/2027-calisma-karti-basvurulari",
+      "baslik": "İRO · 2027 çalışma kartı başvuruları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "rehberlik",
+        "çalışma kartı"
+      ],
+      "not": "25 Kasım 2026 tarihli kamusal duyuru. 2026 kartı 31 Ocak 2027’ye kadar geçerli, 1 Şubat itibarıyla 2027 kartı gerekli. Başvuru ve durum kontrolü TUREB RBS üzerinden, kart geldiğinde SMS."
+    },
+    {
+      "url": "https://itbf.yeditepe.edu.tr/tr/duyurular",
+      "baslik": "Yeditepe Üniversitesi · İnsan ve Toplum Bilimleri Fakültesi duyuruları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "akademik tarama"
+      ],
+      "not": "Son yedi günün duyuru dizini sınav ve bölüm takvimleri açısından okundu. 2–9 Ocak için dış ziyaretçiye yönelik yeni kültürel etkinlik teyidi elde edilmedi."
+    },
+    {
+      "url": "https://etkinlikler.medeniyet.edu.tr/Home/Kategori/akademik-etkinlikler",
+      "baslik": "İstanbul Medeniyet Üniversitesi · Akademik etkinlikler",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "akademik tarama"
+      ],
+      "not": "1 Ocak görünümü ve 16 Ocak anesteziyoloji sempozyumu kontrol edildi. 2–9 Ocak’a özgü tarih ve kültür araştırması etkinliği açık dizinden teyit edilmedi."
+    },
+    {
+      "url": "https://msgsu.edu.tr/etkinlikler/",
+      "baslik": "MSGSÜ · Etkinlikler",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "akademik tarama"
+      ],
+      "not": "5 Ocak Qualia sergisi ve konservatuvar konseri takvimde. 1 Ocak YEVMİYE’sinde verilmiş Qualia yeniden yeni ilan sayılmadı."
+    },
+    {
+      "url": "https://msgsu.edu.tr/tum-duyurular/",
+      "baslik": "MSGSÜ · Tüm duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "akademik tarama"
+      ],
+      "not": "Etkinlik takvimi dışında okulun duyuru dizini tarandı. Kayıt ve öğrenci duyuruları kültürel ziyaret fırsatı olarak kullanılmadı."
+    },
+    {
+      "url": "https://msgsu.edu.tr/etkinlikler/viyolonselin-renkleri-indira-mas-viyolonsel-sinifi-konseri/",
+      "baslik": "MSGSÜ · Viyolonselin Renkleri",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "etkinlik",
+        "konservatuvar"
+      ],
+      "not": "5 Ocak 15.00, Sedad Hakkı Eldem Oditoryumu. Üniversite duyurusunda dış ziyaretçiye giriş ve kayıt şartı belirtilmiyor."
+    },
+    {
+      "url": "https://www.millisaraylar.gov.tr/Lokasyon/2/Topkapi-Sarayi",
+      "baslik": "Millî Saraylar · Topkapı Sarayı",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "müze",
+        "saray"
+      ],
+      "not": "Kurumun saray tanıtımı ve ziyaret sekmesi kontrol edildi. Önceki sayının özel tur fiyatları burada yeni açıklama diye kullanılmadı."
+    },
+    {
+      "url": "https://yerebatansarnici.gov.tr/tr/ziyaretci-kurallari/",
+      "baslik": "Yerebatan Sarnıcı · Ziyaretçi kuralları",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "müze",
+        "grup"
+      ],
+      "not": "Hafta sonu ve resmî tatil için okul grubu istisnası ve rehberli tur koşulları yerinde okundu."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Ferry_Kaptan_Ilyas_Mert_in_front_of_the_Galata_Bridge_and_tower,_March_2024_01.jpg",
+      "baslik": "Calistemon · Galata Köprüsü, Kaptan İlyas Mert vapuru",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "arşiv fotoğrafı",
+        "görsel künye"
+      ],
+      "not": "25 Mart 2024, İstanbul, CC BY-SA 4.0. Siyah-beyaz arşiv fotoğrafı, güncel hava veya tekne konumu kanıtı olarak kullanılmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.tureb.org.tr/Duyuru",
+      "baslik": "TUREB · Duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "eğitim",
+        "tarama"
+      ],
+      "not": "Görünen liste yeni saha eğitimi ilanını doğrulamadı. Duyuru dizini ve ana sayfa birlikte tarandı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.tureb.org.tr/",
+      "baslik": "TUREB · Ana sayfa",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "meslek",
+        "tarama"
+      ],
+      "not": "Başvuru ve ruhsatname bağlantıları açılan ana sayfada görüldü, 2 Ocak’a özgü eğitim kaydı doğrulanmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.iro.org.tr/",
+      "baslik": "İRO · Kamusal ana sayfa",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "istanbul",
+        "tarama"
+      ],
+      "not": "Ana sayfada 2027 taban ücretleri ve çalışma kartı duyurularına bağlantı var, 2 Ocak tarihli yeni saha kursu saptanmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.iro.org.tr/etkinlikler/education",
+      "baslik": "İRO · Eğitimler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "istanbul",
+        "eğitim"
+      ],
+      "not": "Erişilebilen liste yeni başvuru tarihi vermedi."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.izro.org.tr/duyurular",
+      "baslik": "İZRO · Duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "izmir",
+        "eğitim"
+      ],
+      "not": "Listede önceki dönem saha gezileri bulundu, 2 Ocak için açık yeni saha eğitimi teyit edilmedi."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.atro.org.tr/duyurular/",
+      "baslik": "ATRO · Duyurular ve son haberler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "mesleki-denetim",
+        "aydın"
+      ],
+      "not": "Son denetimlerden 24 Aralık Pamukkale kaydı özgün sayfadan incelendi."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.aro.org.tr/",
+      "baslik": "Antalya Rehberler Odası · Haberler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "antalya",
+        "eğitim"
+      ],
+      "not": "Açılan ana sayfada Çanakkale eğitim gezisi ve geçmiş Termessos programı vardı. Yeni Ocak 2027 eğitimi doğrulanmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.anro.org.tr/",
+      "baslik": "Ankara Turist Rehberleri Odası · Haberler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "ankara",
+        "eğitim"
+      ],
+      "not": "Kamuya açık ana sayfada eski Yunanca eğitim programı ve 2026 gezileri görüldü. 2 Ocak için yeni ilan teyidi yok."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://caro.org.tr/",
+      "baslik": "ÇARO · Kamusal faaliyetler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "çanakkale",
+        "eğitim"
+      ],
+      "not": "Troya kongresi ve önceki dönem gezi/ilk yardım eğitim kayıtları tarandı. Yeni Ocak 2027 programı doğrulanmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://suro.org.tr/",
+      "baslik": "ŞURO · Ana sayfa",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "şanlıurfa",
+        "eğitim"
+      ],
+      "not": "Sitedeki Doğu Anadolu Zap ve Botan uzmanlık eğitimi bağlantısının tarihini özgün sayfada kontrol ettim."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://suro.org.tr/dogu-anadolu-zapbotan-havzalari-uzmanlik-egitimi/",
+      "baslik": "ŞURO · Doğu Anadolu Zap ve Botan Havzaları Uzmanlık Eğitimi",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "rehberlik",
+        "şanlıurfa",
+        "uzmanlık"
+      ],
+      "not": "13 Ekim 2022 tarihli sayfa 11–16 Kasım 2022 için planlanan programı aktarıyor. Güncel başvuru olarak kullanılmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.tursab.org.tr/duyurular",
+      "baslik": "TÜRSAB · Duyurular",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "türsab",
+        "turizm",
+        "tarama"
+      ],
+      "not": "En yeni listede 30 Aralık Topkapı özel tur ve Antalya MICE toplantısı duyuruları ile 28 Aralık Ayder kaydı görülüyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.tursab.org.tr/haberler",
+      "baslik": "TÜRSAB · Haberler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "türsab",
+        "turizm",
+        "tarama"
+      ],
+      "not": "Yeni yıl öncesindeki son kamusal haberler arasında 30 Aralık ITB hazırlığı ve 29 Aralık MICE yıllık değerlendirmesi listeleniyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.tursab.org.tr/haberler/tursab-ve-sakarya-uygulamali-bilimler-universitesi-subu-is-birligiyle-turizm-yuzyili-panelinin-ikincisi-gerceklestirildi",
+      "baslik": "TÜRSAB · Sakarya’daki Turizm Yüzyılı paneli",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "turizm-eğitimi",
+        "sakarya",
+        "türsab"
+      ],
+      "not": "22 Aralık tarihinde yapılan panelde yerel değerler, sürdürülebilir turizm ile üniversite ve sektör iş birliği konuşulmuş. Geçmiş etkinlik."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.tursab.org.tr/duyurular/topkapi-sarayinin-1-ocak-2027-tarihinde-ziyaret-saatleri-hakkinda-duyuru",
+      "baslik": "TÜRSAB · Topkapı Sarayı’nın 1 Ocak ziyaret saati duyurusu",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "müze",
+        "topkapı",
+        "ziyaret"
+      ],
+      "not": "25 Aralık tarihli duyuru 1 Ocak’a özel saat bilgisini aktarıyor. 2 Ocak’a uygulanmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://wftga.org/",
+      "baslik": "WFTGA · Ana sayfa",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "wftga",
+        "rehberlik",
+        "eğitim"
+      ],
+      "not": "Ana sayfada son haberler ile 21 Şubat rehberler günü ve Mart Bar eğitici konferansı listelendi."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://wftga.org/events/wftga/international-tourist-guide-day-2027",
+      "baslik": "WFTGA · 21 Şubat Dünya Turist Rehberleri Günü",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "wftga",
+        "rehberlik",
+        "etkinlik"
+      ],
+      "not": "Federasyonun etkinlik kaydında 21 Şubat 2027 tarihi var. Türkiye’deki yerel program ayrıntısı bu kayıtta yer almıyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://wftga.org/news/wftga/427",
+      "baslik": "WFTGA · Dört bölgeden meslek vakaları",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "wftga",
+        "rehberlik",
+        "eğitim"
+      ],
+      "not": "25 Aralık haberi yapay zekâda doğrulama, ücret hesabı, mesleki yeterlilik ve hibrit eğitimi bölgesel ekip önerileri olarak ele alıyor. Önceki sayılarda kullanıldı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.feg-touristguides.com/webinars.php",
+      "baslik": "FEG · Kış Akademisi seminerleri",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "feg",
+        "meslek-eğitimi",
+        "webinar"
+      ],
+      "not": "Kış Akademisi 2027 oturumlarının konuları ve kayıt bilgilerinin daha sonra açıklanacağı yazılı. Yeni bir son başvuru tarihi görülmedi."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://whc.unesco.org/en/news/",
+      "baslik": "UNESCO Dünya Mirası Merkezi · Haberler",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "unesco",
+        "kültürel-miras",
+        "tarama"
+      ],
+      "not": "Haber dizininde gönüllülük programı ve Hindistan doğal miras eğitimi ilanları görüldü."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://whc.unesco.org/en/whvolunteers/",
+      "baslik": "UNESCO · Dünya Mirası Gönüllüleri girişimi",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "unesco",
+        "gönüllülük",
+        "saha-eğitimi"
+      ],
+      "not": "Programın sahada koruma, farkındalık ve gençlerin aktif katılımı amaçlarını açıklıyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://whc.unesco.org/en/news/2889",
+      "baslik": "UNESCO · Dehradun doğal miras yönetimi sertifika çağrısı",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "unesco",
+        "doğal-miras",
+        "eğitim"
+      ],
+      "not": "7 Aralık duyurusunda 1–26 Şubat Dehradun kursu, ITEC anlaşmalı ülke koşulu ve en az bir ay önce başvuru tavsiyesi var. Türkiye’den uygunluk doğrulanmadan başvuru fırsatı diye yayımlanmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://whc.unesco.org/en/list/1572/",
+      "baslik": "UNESCO · Göbeklitepe Dünya Mirası kaydı",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "göbeklitepe",
+        "arkeoloji",
+        "unesco"
+      ],
+      "not": "Şanlıurfa’daki alanın Dünya Mirası kaydı ve Neolitik anıtsal yapıların tanımı doğrulandı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://whc.unesco.org/en/list/485/",
+      "baslik": "UNESCO · Hierapolis-Pamukkale Dünya Mirası kaydı",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "pamukkale",
+        "hierapolis",
+        "unesco"
+      ],
+      "not": "Pamukkale’nin travertenleri ve Hierapolis kalıntılarının ortak Dünya Mirası alanı oluşturduğu açıkça anlatılıyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270101.htm",
+      "baslik": "Resmî Gazete · 1 Ocak 2027 kaydı",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "mevzuat",
+        "resmî-gazete"
+      ],
+      "not": "Kamuya açık gün kaydı, Resmî Gazete Hakkında Cumhurbaşkanlığı Kararnamesi uyarınca o gün sayı yayımlanmadığını bildiriyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://tarim.ibb.istanbul/",
+      "baslik": "İBB Tarımsal Hizmetler Dairesi Başkanlığı",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "istanbul",
+        "gıda",
+        "su-ürünleri"
+      ],
+      "not": "Dairenin ana sayfasında su ürünleri hal fiyatları ve Tarım ve Su Ürünleri Şube Müdürlüğü bağlantıları yer alıyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://tarim.ibb.istanbul/tarim-ve-su-urunleri-mudurlugu/",
+      "baslik": "İBB Tarım ve Su Ürünleri Şube Müdürlüğü",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "istanbul",
+        "su-ürünleri",
+        "balık"
+      ],
+      "not": "Kurum sayfası tüketim rehberi, tür tanıtımı ve hal fiyatı dizinlerini ayrı gösteriyor."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://tarim.ibb.istanbul/tr/istatistik/178/hal-fiyatlari.html",
+      "baslik": "İBB Su Ürünleri Hal Fiyatları",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "istanbul",
+        "su-ürünleri",
+        "hal"
+      ],
+      "not": "Bağlantının başlığı ve künye görüldü. Erişilen metinde 2 Ocak 2027 için fiyat tablosu bulunmadığı için güncel fiyat alınmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://tarim.ibb.istanbul/tarim-ve-su-urunleri-mudurlugu/su-urunleri-tuketim-rehberi.html",
+      "baslik": "İBB Su Ürünleri Tüketim Rehberi",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "istanbul",
+        "gastronomi",
+        "mevsimsel-balığa-bakış"
+      ],
+      "not": "Dizindeki aylık su ürünleri rehberleri ve Ocak sunusuna bağlantı görüldü."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://tarim.ibb.istanbul/img/827513122018__25356692082.pdf#page=13",
+      "baslik": "İBB · Ocak ayında tüketilebilecek bazı deniz balıkları",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "istanbul",
+        "gastronomi",
+        "ocak",
+        "balık"
+      ],
+      "not": "PDF s.12–13 koşullu mevsim listesi. Hamsi, kolyoz, levrek, sardalya, çipura, istavrit, lüfer, tekir, kefal, mezgit ve tirsi yer alıyor. Canlı av ve bugünkü pazar kaydı değil. Eski 2/1 tebliğine dayanan cm tablosu mevzuat için kullanılmadı."
+    },
+    {
+      "gorunurluk": "kamu",
+      "url": "https://tarim.ibb.istanbul/tarim-ve-su-urunleri-mudurlugu/deniz-baliklari.html",
+      "baslik": "İBB · Deniz Balıkları",
+      "erisim_tarihi": "2027-01-01",
+      "konular": [
+        "istanbul",
+        "su-ürünleri",
+        "balık-türleri"
+      ],
+      "not": "Tür tanıtımları tarandı. Sayfanın güncel mevzuatı belirlemek yerine tür ve adlandırma için kullanılabileceği not edildi."
+    },
+    {
+      "url": "https://www.vesselfinder.com/vessels/details/9733117",
+      "baslik": "VesselFinder · AROYA AIS, 1 Ocak 16.49 TSİ konumu",
+      "erisim_tarihi": "2027-01-01",
+      "gorunurluk": "kamu",
+      "konular": [
+        "İstanbul",
+        "kruvaziyer",
+        "Aroya",
+        "AIS"
+      ],
+      "not": "1 Ocak 16.50 TSİ erişiminde son AIS konumu 13.49 UTC. IMO 9733117 AROYA Ege Denizi’nde seyirde, bildirdiği hedef İstanbul. Bu kayıt yanaşmayı veya terminal saatini doğrulamıyor."
+    }
+  ]
+}
