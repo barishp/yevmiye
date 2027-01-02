@@ -1,10 +1,10 @@
 # YEVMİYE sesli nüsha
 
-2 Ocak 2027 kararıyla, yeni sayıların **Lala’dan Dinle** kaydı bağlı ElevenLabs hesabındaki **Barış** sesiyle hazırlanır. Kullanıcının kendi sesini referans alan bu kayıt yapay sestir. Oynatıcıda **Barış · ElevenLabs** olarak gösterilir. Üretim modeli, Türkçe ve uzun metin destekleyen `eleven_multilingual_v2` modelidir.
+2 Ocak 2027 kararıyla, yeni sayıların **Lala’dan Dinle** kaydı bağlı ElevenLabs hesabındaki **Barış** sesiyle hazırlanır. Oynatıcıdaki anlatıcı adı **Barış’ın Sesi**, ayarlardaki açıklama ise kaydın yapay ses olduğunu belirtir. Üretim modeli, Türkçe ve uzun metin destekleyen `eleven_multilingual_v2` modelidir. Sağlayıcı adı olmadan yapılacak yayın için kayıt üretildiği sırada geçerli [ElevenLabs yayın koşullarının](https://elevenlabs.io/docs/help-center/legal/can-i-publish-the-content-i-generate-on-the-platform) buna izin verdiğini doğrula.
 
 ## Yeni günlük kayıt
 
-1. Yayıma hazır Türkçe günlük HTML’yi tamamla. Açılış, İnanç Takvimi, Bugünün Sahası, Mesleğin Gündemi ve Nostalji’yi mevcut günlük kapsamla hazırla. Miladî tarih yalnız bir kez okunur. Ses metnini bölüm sırası, Türkçe telaffuz, tarih ve saatler yönünden gözden geçir.
+1. Yayıma hazır Türkçe günlük HTML’yi tamamla. Açılış, İnanç Takvimi, Bugünün Sahası, Mesleğin Gündemi ve Nostalji’yi mevcut günlük kapsamla hazırla. Miladî tarih yalnız bir kez okunur. Ses metnini bölüm sırası, Türkçe telaffuz, tarih ve saatler yönünden gözden geçir. Atıfsız yayın hakkı belirsizse yazılı sayıyı olağan saatinde yayımla ve sesli nüshanın izin durumunu bildir.
 2. Kullanıcı hesabına bağlı ElevenLabs araçlarından **kullanıcıya ait sesler** listesini aç. Adı **Barış** olan klonlanmış ve kullanıma hazır kayıtla aynı kimliği doğrula. Yalnız kamusal seslendirme metnini, bölüm bölüm bu kayıtla üret. Her bölümün tamamlanmış çıktı bağlantısını aynı çalıştırmanın sonucu üzerinden al.
 3. Ağ veya üretim sorunu yaşandığında gönderilmiş işi kendi çalıştırma kimlikleriyle izle. Yazılı sayı olağan hedefte yayımlanır. Hazır olmayan sesli nüshayı yayın özetinde belirt.
 4. Bölüm MP3’lerinin ve aynı bölümlerden birleşen tam MP3’ün oynatılabilirliğini, sürelerini ve manifestin Türkçe HTML özetiyle eşleşmesini kontrol et. Yeni sayı ile aynı normal commit’te gerekli `docs/audio/DATE.json`, bölüm MP3’leri ve `DATE-tum.mp3` dosyaları yayımlanır. İki canlı yayın adresinde anlatıcı adı, yapay ses açıklaması, bölüm geçişi ve tam MP3 doğrulanır.
@@ -22,13 +22,13 @@ ses_calismasi="/workspace/scratch/yevmiye-ses-$sayi"
 
 `plan.json` içindeki her parçanın `text_file` içeriğini bağlı ElevenLabs konuşma üretimi aracına aynı model ve doğrulanmış sesle ver. Aynı parça isteği için tamamlanmış sonucu bekle. Üretilen sesin başını ve sonunu kontrol et. Bir tamamlanmış MP3’ü plandaki `audio_file` adıyla yerel çalışma dizinine kaydet.
 
-Yerel `verified.json` kaydında planın `source_sha256`, `model` ve `voice` değerleri ile her parça için `file` (MP3 adı), `text_sha256` (plan değeri), `sha256` (indirilen MP3’ün özeti) ve `generation_id` (o MP3’ün üretim kimliği) bulunur. Paketleyici bu kayıtları ve MP3’leri denetler, 1,20× tempoda bölüm kayıtlarını ve tam MP3’ü hazırlar.
+Yerel `verified.json` kaydında planın `source_sha256`, `model` ve `voice` değerleri ile her parça için `file` (MP3 adı), `text_sha256` (plan değeri), `sha256` (indirilen MP3’ün özeti) ve `generation_id` (o MP3’ün üretim kimliği) bulunur. Kayıtların sağlayıcı atfı olmadan yayımlanabildiği doğrulanınca `public_attribution` alanına `"not_required"` yaz. Paketleyici bu kayıtları ve MP3’leri denetler, 1,20× tempoda bölüm kayıtlarını ve tam MP3’ü hazırlar.
 
 ```bash
 "$ses_python" araclar/elevenlabs-ses.py paketle "docs/yevmiye/$sayi.html" --work "$ses_calismasi" --output docs/audio
 ```
 
-Plan, üretim kimlikleri, indirme bağlantıları ve doğrulama kaydı özel çalışma dizininde tutulur. Yayımlanan manifest anlatıcının görünen adını, model künyesini, kaynak HTML özetini ve MP3 yollarını taşır.
+Plan, sağlayıcı, üretim kimlikleri, indirme bağlantıları ve doğrulama kaydı özel çalışma dizininde tutulur. Yayımlanan manifest **Barış’ın Sesi** anlatıcı adını, yapay ses bilgisini, kaynak HTML özetini ve MP3 yollarını taşır.
 
 ## Arşiv kayıtları
 

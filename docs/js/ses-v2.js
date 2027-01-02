@@ -65,18 +65,17 @@
         voice: "baris-referansli", record_label: "Barış Partal · doğal ve yapay ses",
         introduction: "Barış Partal’ın sesi esas alındı; kayıtta yapay ses kullanılmıştır: "
       },
-      "elevenlabs/eleven_multilingual_v2": {
-        label: "ElevenLabs Multilingual v2", model_url: "https://elevenlabs.io/docs/overview/models",
-        license: "ElevenLabs kullanım koşulları", license_url: "https://elevenlabs.io/terms-of-use",
-        voice: "baris", record_label: "Barış · ElevenLabs", usage_terms: true,
-        introduction: "Barış’ın sesi referans alınarak üretilmiş yapay ses: "
+      "yevmiye/baris": {
+        voice: "baris", record_label: "Barış’ın Sesi", synthetic_only: true,
+        introduction: "Barış’ın sesi referans alınarak üretilmiş yapay ses."
       }
     };
     var shownNarrator = null;
     function verifiedNarrator(a) {
       if (!a || typeof a.model !== "string" || !Object.prototype.hasOwnProperty.call(knownNarrators, a.model)) return null;
       var n = knownNarrators[a.model];
-      return a.synthetic === true && a.voice === n.voice && a.model_url === n.model_url &&
+      return a.synthetic === true && (!n.synthetic_only || a.synthetic_only === true) &&
+        a.voice === n.voice && a.model_url === n.model_url &&
         a.license === n.license && a.license_url === n.license_url ? n : null;
     }
     function isFullySynthetic22() {
@@ -94,11 +93,12 @@
       var n = recording ? verifiedNarrator(recording.attribution) : null;
       attribution.hidden = !n;
       var synthetic22 = !!isFullySynthetic22();
-      var narratorKey = n && (n.model_url + (synthetic22 ? "|2026-12-22-synthetic" : ""));
+      var narratorKey = n && (recording.attribution.model + (synthetic22 ? "|2026-12-22-synthetic" : ""));
       if (!n || shownNarrator === narratorKey) return;
       shownNarrator = narratorKey;
       attribution.textContent = synthetic22 ? "Barış Partal’ın sesi referans alındı; kaydın tamamı yapay sestir: " :
         (n.introduction || "Sentetik anlatıcı: ");
+      if (!n.model_url) return;
       function link(url, label) {
         var a = document.createElement("a");
         a.href = url; a.textContent = label; a.target = "_blank"; a.rel = "noopener";
@@ -107,7 +107,7 @@
       link(n.model_url, n.label);
       attribution.appendChild(document.createTextNode(" · "));
       link(n.license_url, n.license);
-      attribution.appendChild(document.createTextNode(n.usage_terms ? "." : " lisansı."));
+      attribution.appendChild(document.createTextNode(" lisansı."));
     }
 
     function dateLabel(article) {

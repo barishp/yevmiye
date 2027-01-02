@@ -73,7 +73,7 @@
       document.documentElement.lang = english ? "en" : "tr";
     }
     englishVisible = english;
-    englishButton.textContent = english ? "Türkçe" : "English";
+    englishButton.textContent = english ? "Türkçe" : "ENGLISH";
     englishButton.lang = english ? "tr" : "en";
   }
   async function englishArticle(issue, original) {

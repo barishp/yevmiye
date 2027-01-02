@@ -16,10 +16,7 @@ VOICE = "baris"
 PART_LIMIT = 8500
 TEMPO = 1.20
 ATTRIBUTION = {
-    "model": f"elevenlabs/{MODEL}",
-    "model_url": "https://elevenlabs.io/docs/overview/models",
-    "license": "ElevenLabs kullanım koşulları",
-    "license_url": "https://elevenlabs.io/terms-of-use",
+    "model": "yevmiye/baris",
     "voice": VOICE,
     "synthetic": True,
     "synthetic_only": True,
@@ -119,6 +116,8 @@ def verified_parts(work, plan):
     receipt = json.loads((work / "verified.json").read_text(encoding="utf-8"))
     if any(receipt.get(key) != plan[key] for key in ("source_sha256", "model", "voice")):
         raise ValueError("Doğrulama kaydı güncel sayı, model ve sesle eşleşmiyor.")
+    if receipt.get("public_attribution") != "not_required":
+        raise ValueError("Bu kayıt için sağlayıcı atfı olmadan yayın izni doğrulanmalıdır.")
     parts = receipt["parts"]
     by_name = {part["file"]: part for part in parts}
     expected = {part["audio_file"]: part for chapter in plan["chapters"] for part in chapter["parts"]}
@@ -170,7 +169,7 @@ def encode_chapter(parts, work, stage, target, evidence):
         if codec != "mp3" or reader["mp3_duration"](source) < 1:
             raise ValueError(f"Geçerli bir ElevenLabs MP3 kaydı bekleniyor: {name}")
         wav = source.with_suffix(".wav")
-        ffmpeg("-i", source, "-map", "0:a:0", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", wav)
+        ffmpeg("-i", source, "-map", "0:a:0", "-map_metadata", "-1", "-ac", "1", "-ar", "24000", "-c:a", "pcm_s16le", wav)
         inputs.append("file '" + wav.name + "'")
     playlist = stage / "parts.txt"
     playlist.write_text("\n".join(inputs) + "\n", encoding="ascii")
@@ -211,7 +210,7 @@ def package(args):
         manifest = stage / f"{day}.json"
         write_json(manifest, {
             "tarih": day,
-            "voice": "ElevenLabs Barış · yapay ses · 1,20×",
+            "voice": "Barış’ın Sesi",
             "source_sha256": plan["source_sha256"],
             "attribution": ATTRIBUTION,
             "chapters": chapters,
