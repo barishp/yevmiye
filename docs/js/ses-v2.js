@@ -64,6 +64,12 @@
         license: "Coqui Public Model License 1.0.0", license_url: "https://huggingface.co/coqui/XTTS-v2/blob/v2.0.2/LICENSE.txt",
         voice: "baris-referansli", record_label: "Barış Partal · doğal ve yapay ses",
         introduction: "Barış Partal’ın sesi esas alındı; kayıtta yapay ses kullanılmıştır: "
+      },
+      "elevenlabs/eleven_multilingual_v2": {
+        label: "ElevenLabs Multilingual v2", model_url: "https://elevenlabs.io/docs/overview/models",
+        license: "ElevenLabs kullanım koşulları", license_url: "https://elevenlabs.io/terms-of-use",
+        voice: "baris", record_label: "Barış · ElevenLabs", usage_terms: true,
+        introduction: "Barış’ın sesi referans alınarak üretilmiş yapay ses: "
       }
     };
     var shownNarrator = null;
@@ -101,7 +107,7 @@
       link(n.model_url, n.label);
       attribution.appendChild(document.createTextNode(" · "));
       link(n.license_url, n.license);
-      attribution.appendChild(document.createTextNode(" lisansı."));
+      attribution.appendChild(document.createTextNode(n.usage_terms ? "." : " lisansı."));
     }
 
     function dateLabel(article) {
@@ -358,7 +364,8 @@
         mp3Link.hidden = !(recording && recording.full_file);
         if (!mp3Link.hidden) {
           mp3Link.setAttribute("href", recording.full_file);
-          mp3Link.textContent = (recording.attribution.model === "coqui/XTTS-v2" ? "1,20× · " : "Erkek anlatıcı · ") + "Tam ses kaydını aç (MP3)";
+          var label = recording.attribution.model === "coqui/XTTS-v2" ? "1,20×" : recordLabel();
+          mp3Link.textContent = label + " · Tam ses kaydını aç (MP3)";
         }
         else mp3Link.removeAttribute("href");
       }
